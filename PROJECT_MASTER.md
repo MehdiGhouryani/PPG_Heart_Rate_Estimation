@@ -75,6 +75,7 @@ matlab/
 - [x] Verify paper's Method IV text and Table 2 pseudocode.
 - [x] Implement validated loader for six PPG channels and ECG.
 - [x] Implement paper-based detector and retain intermediate signals for diagnostics.
+- [x] Implement generic one-to-one PPG peak evaluation (TP/FP/FN, SE, +P, paper score); synthetic tests only until genuine PPG labels are available.
 - [x] Implement peak-to-BPM calculation and ECG/PPG HR comparison over aligned 10-second windows.
 - [x] Run the detector on all six PPG channels and export channel-level HR diagnostics without auto-selecting a channel.
 - [x] Implement compact plots and CSV/MAT result export.
