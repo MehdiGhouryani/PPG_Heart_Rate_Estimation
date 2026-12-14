@@ -1,6 +1,10 @@
 function checkProjectEnvironment()
 %CHECKPROJECTENVIRONMENT Fail early when MATLAB dependencies are missing.
 
+if verLessThan('matlab','9.7')
+    error('MATLAB R2019b or newer is required by the import-options API.');
+end
+
 required = {'readtable','table','writetable','movmean','butter','filtfilt', ...
     'detectImportOptions','isfile','sgtitle'};
 missing = {};
