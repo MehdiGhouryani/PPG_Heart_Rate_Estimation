@@ -2,6 +2,8 @@
 
 ## 1. Project definition
 
+The detailed program analysis, dataset audit, testing strategy, and phased MATLAB implementation plan are documented in [MATLAB_IMPLEMENTATION_PLAN.md](MATLAB_IMPLEMENTATION_PLAN.md).
+
 **Project title:** PPG-Based Heart Rate Estimation Using MATLAB
 
 **Main objective:** estimate heart rate from PPG recordings by detecting systolic peaks, calculating the time between consecutive beats, and evaluating the detected peaks against reference annotations when available.
