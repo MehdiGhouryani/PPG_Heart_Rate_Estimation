@@ -18,6 +18,8 @@ The starter record is s1_sit.csv from the [PhysioNet Pulse Transit Time PPG Data
 
 Dataset source, license, and details: [data/README.md](data/README.md).
 
+Peak-level scoring is available through `evaluatePeakDetection.m` for datasets with true PPG systolic-peak annotations. The starter CSV has ECG R-peak labels only, so this scorer is tested synthetically but is not applied to the starter record.
+
 ## Run
 
 From the repository root, in MATLAB:
