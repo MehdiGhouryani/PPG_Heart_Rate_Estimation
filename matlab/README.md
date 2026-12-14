@@ -18,6 +18,8 @@ The program loads the starter CSV, displays all six PPG channels, detects systol
 
 **Preflight:** the main script checks required MATLAB functions before running tests.
 
+**Environment:** MATLAB R2019b or newer.
+
 **Dependency:** MATLAB Signal Processing Toolbox (butter, filtfilt).
 
 **Annotation limitation:** the CSV peaks column contains ECG R peaks, not PPG systolic-peak labels. The program therefore does not report PPG peak-level sensitivity or positive predictivity.
