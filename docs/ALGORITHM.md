@@ -14,7 +14,7 @@ The paper's method section and pseudocode call this **Method IV / Algorithm IV**
 4. Compute centered moving averages of \(q[n]\):
    - \(MA_{peak}\), using the systolic-duration window \(W_1=111\) ms.
    - \(MA_{beat}\), using the beat-duration window \(W_2=667\) ms.
-5. Compute \(\bar q=\operatorname{mean}(q)\), \(\alpha=\beta\bar q\), with \(\beta=0.02\).
+5. For each recording, compute \(\bar q=\operatorname{mean}(q)\) and \(\alpha=\beta\bar q\), with \(\beta=0.02\). For the longer starter record, the implementation estimates this mean separately within each near-20-second core segment.
 6. Form the dynamic threshold \(THR_1[n]=MA_{beat}[n]+\alpha\).
 7. Mark samples for which \(MA_{peak}[n]>THR_1[n]\), then group consecutive marked samples into blocks.
 8. Set \(THR_2=W_1\). Accept a block when its width is greater than or equal to \(W_1\); reject narrower blocks.
