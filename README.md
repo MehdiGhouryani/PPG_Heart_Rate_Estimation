@@ -44,6 +44,8 @@ PPG_Heart_Rate_Estimation/
 │   ├── MATLAB_IMPLEMENTATION_PLAN.md
 │   ├── PAPER_REFERENCE_GUIDE.md
 │   └── PROJECT_PLAN.md
+├── tests/
+│   └── run_tests.m
 └── matlab/
     ├── main.m
     └── functions/
