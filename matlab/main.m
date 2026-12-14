@@ -27,6 +27,8 @@ cfg.algorithm = struct( ...
 
 %% Load and validate the dataset
 addpath(fullfile(projectRoot,'matlab','functions'));
+addpath(fullfile(projectRoot,'tests'));
+run_tests();
 record = loadPPGRecord(cfg.dataFile,cfg.Fs);
 
 channelIndex = find(strcmp(record.ppgChannels,cfg.ppgChannel),1);
