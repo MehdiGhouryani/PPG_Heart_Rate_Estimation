@@ -38,6 +38,7 @@ The complete workflow runs the same detector on all six PPG channels and saves a
 
 ~~~text
 PPG_Heart_Rate_Estimation/
+├── .github/workflows/matlab-tests.yml
 ├── PROJECT_MASTER.md
 ├── README.md
 ├── data/
@@ -69,7 +70,8 @@ PPG_Heart_Rate_Estimation/
 - [x] Compact MATLAB pipeline implemented.
 - [x] Channel overview, detection diagnostics, HR comparison, peak-evaluation helper, and result export implemented.
 - [x] Manual source review of indexing, empty detections, and main workflow.
-- [ ] First full MATLAB run and review of actual outputs.
+- [x] MATLAB GitHub Actions workflow configured for core tests.
+- [ ] First CI run and full MATLAB analysis review.
 
 **Runtime validation is pending. No measured PPG detection performance is claimed.**
 
