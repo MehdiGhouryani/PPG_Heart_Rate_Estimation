@@ -19,7 +19,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Generic PPG peak evaluation metrics | Implemented; synthetic tests added |
 | BPM estimation and HR-level comparison | Implemented; manually reviewed |
 | Figures and result export | Implemented; manually reviewed |
-| Core detector/HR tests | Added; awaiting MATLAB execution |
+| Core detector/HR/peak-metric tests | Added; awaiting MATLAB execution |
 | Full MATLAB execution | Not yet performed |
 | Review of real outputs and channel choice | Pending first full run |
 
@@ -61,7 +61,6 @@ matlab/
     ├── estimateHeartRate.m
     ├── compareHeartRate.m
     ├── evaluatePeakDetection.m
-    ├── compareHeartRate.m
     └── plotProjectResults.m
 ~~~
 
@@ -108,26 +107,10 @@ matlab/
 
 ## Latest log — 2026-12-15
 
-- Added five focused MATLAB functions and integrated them through main.m.
-- Replaced the one-channel inspection-only script with a full workflow: six-channel overview, selected-channel detection, BPM estimation, HR-level comparison, plots, and result exports.
-- Verified the detector sequence against the original paper's Method IV text and Table 2 pseudocode.
-- Corrected peak localization to the maximum absolute filtered-PPG amplitude inside accepted blocks, matching the paper's final description.
-- Reconciled the 500 Hz moving-average windows as 55 and 333 samples using nearest-odd rounding.
-- Adapted long-record thresholding to evenly partitioned near-20-second core segments; moving averages and candidate blocks remain continuous across the full record to avoid boundary artifacts and duplicate detections.
-- Added a compact test runner for a synthetic PPG train with pulses near both segment boundaries, 500 Hz window conversion, flat-signal rejection, HR arithmetic, aligned comparison, and empty detections; main.m runs it before analysis.
-- Updated the channel overview to show all six PPG channels over the configured time segment, making visual channel comparison clearer.
-- Added per-channel detector runs and a compact channel_comparison.csv with peak count, median HR, valid comparison windows, HR MAE/RMSE/bias, and positive-energy fraction. This supports channel inspection but does not establish peak-level accuracy.
-- Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
-- Reworked long-record detection so moving averages and candidate blocks remain continuous across the full record while alpha is local to near-20-second segments; added tests for pulses near segment boundaries and flat-signal rejection.
-- Split raw and filtered PPG into separate diagnostic axes and added a generic one-to-one peak evaluator with synthetic metric tests; the ECG annotation column is not used as PPG ground truth.
-- Reworked long-record detection so moving averages and candidate blocks remain continuous across the full record while alpha is local to near-20-second segments; added tests for pulses near segment boundaries and flat-signal rejection.
-- Added HR bias to the per-channel and selected-channel exports.
-- Independently sanity-checked the continuous-block detector logic with a synthetic pulse train in Python (24 expected detections and 60 BPM median, including boundary-adjacent pulses); this is not MATLAB runtime validation.
-- Identified CapnoBase as a candidate held-out dataset with expert PPG pulse labels; access terms remain to be confirmed and it must not be used for tuning.
-- Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
-- Added evaluatePeakDetection.m for one-to-one peak matching, TP/FP/FN, sensitivity, positive predictivity, paper score, and timing error; tests use synthetic labels only.
-- Reworked detection diagnostics to show raw PPG, filtered PPG, threshold, and ECG in separate axes.
-- Documented the PhysioNet PPG hardware-rate versus CSV/WFDB-rate discrepancy; the CSV workflow uses 500 Hz.
-- Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
-- Rechecked PhysioNet v1.1.0 metadata: its hardware and channel descriptions conflict on red/infrared assignments. Kept channel IDs neutral and removed unverified wavelength labels from the code.
-- MATLAB execution has deliberately not been performed; runtime validation remains pending.
+- Implemented the six-channel MATLAB workflow, Elgendi detector, BPM calculation, HR-level ECG comparison, plots, and CSV/MAT exports.
+- Added generic one-to-one peak evaluation (TP/FP/FN, SE, +P, paper score, timing error); tested synthetically only.
+- Improved long-record handling: continuous moving averages/blocks with local near-20-second alpha segments.
+- Improved plots by separating raw PPG, filtered PPG, threshold, and ECG views.
+- Documented the PhysioNet PPG hardware-rate discrepancy; the CSV/WFDB record uses 500 Hz. Channel labels remain neutral due conflicting wavelength descriptions.
+- CapnoBase is a candidate held-out PPG-annotation benchmark; access terms are not confirmed.
+- MATLAB/Octave execution remains pending. No real-data detection metrics are claimed.
