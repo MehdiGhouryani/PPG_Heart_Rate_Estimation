@@ -21,6 +21,10 @@ The paper's method section and pseudocode call this **Method IV / Algorithm IV**
 9. For each accepted block, select the index of the maximum absolute filtered-PPG amplitude within that block, following the paper's final peak-localization instruction. The squared, clipped signal is used for candidate-block generation; the filtered waveform is used to locate the systolic maximum.
 10. Return the detected systolic-peak sample indices.
 
+## Long-record adaptation
+
+The original study evaluated 20-second PPG recordings. The supplied starter record is approximately 508 seconds, so the implementation calculates the offset \(\alpha=\beta\bar q\) independently for consecutive 20-second core segments rather than calculating one mean over the entire long record. Each core segment is processed with one moving-average-window of context on either side (at least \(W_2\)) so centered moving averages do not introduce artificial edges at segment boundaries. A detected peak is retained only by the core segment containing its sample index. This is a documented long-record adaptation; the per-segment thresholding is not a separate parameter optimization.
+
 The sequence above follows the article's Method IV text and Table 2 pseudocode (PDF pages 3–6). The moving-average equations are centered windows. The block width is counted inclusively as end - start + 1.
 
 ## Parameters and conversion for the supplied record
