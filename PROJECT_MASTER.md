@@ -28,6 +28,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 
 - Source: [PhysioNet Pulse Transit Time PPG Dataset v1.1.0](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/).
 - Record: data/raw/s1_sit.csv; 254,026 samples; 500 Hz; six PPG channels; ECG; 613 ECG R-peak markers.
+- PhysioNet's hardware overview says 1000 Hz for PPG multi-LED operation, but the CSV channel table and `s1_sit` WFDB header report 500 Hz; use 500 Hz for this CSV and preserve the discrepancy in the report.
 - The peaks column marks **ECG R peaks**, not PPG systolic peaks.
 - ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level only. They are not PPG peak labels.
 - Do not report PPG peak-level TP/FP/FN, Sensitivity, or Positive Predictivity without PPG systolic-peak annotations.
