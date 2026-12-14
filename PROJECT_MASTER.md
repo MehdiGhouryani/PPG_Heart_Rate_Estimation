@@ -98,5 +98,8 @@ matlab/
 - Replaced the one-channel inspection-only script with a full workflow: six-channel overview, selected-channel detection, BPM estimation, HR-level comparison, plots, and result exports.
 - Verified the detector sequence against the original paper's Method IV text and Table 2 pseudocode.
 - Reconciled the 500 Hz moving-average windows as 55 and 333 samples using nearest-odd rounding.
+- Added a compact test runner for BPM arithmetic, aligned HR comparison, and empty detections; main.m runs it before analysis.
+- Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
+- Independently sanity-checked the detector logic with a synthetic 1 Hz pulse train in Python (20 detected pulses and 60 BPM); this is not MATLAB runtime validation.
 - Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
 - MATLAB execution has deliberately not been performed; runtime validation remains pending.
