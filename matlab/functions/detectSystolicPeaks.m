@@ -8,20 +8,24 @@ function [peakIndices, out] = detectSystolicPeaks(ppg, Fs, params)
 % The local alpha is calculated per core segment; moving averages use contextual samples
 % on both sides to avoid artificial segment-edge effects.
 
+if ~isstruct(params) || ~isscalar(params)
+    error('params must be a scalar struct.');
+end
 required = {'lowHz','highHz','filterOrder','w1Sec','w2Sec','beta','segmentSec'};
 for k = 1:numel(required)
     if ~isfield(params, required{k})
         error('Missing detector parameter: %s', required{k});
     end
     value = params.(required{k});
-    if ~isnumeric(value) || ~isscalar(value) || ~isfinite(value)
+    if ~isnumeric(value) || ~isreal(value) || ~isscalar(value) || ~isfinite(value)
         error('Detector parameter %s must be a finite numeric scalar.', required{k});
     end
 end
-if ~isnumeric(Fs) || ~isscalar(Fs) || ~isfinite(Fs) || Fs <= 0
+if ~isnumeric(Fs) || ~isreal(Fs) || ~isscalar(Fs) || ~isfinite(Fs) || Fs <= 0
     error('Fs must be a positive finite scalar.');
 end
-if ~isvector(ppg) || isempty(ppg) || ~isnumeric(ppg) || any(~isfinite(ppg(:)))
+if ~isvector(ppg) || isempty(ppg) || ~isnumeric(ppg) || ...
+        ~isreal(ppg) || any(~isfinite(ppg(:)))
     error('PPG input must be a non-empty finite numeric vector.');
 end
 if params.lowHz <= 0 || params.highHz >= Fs/2 || ...
