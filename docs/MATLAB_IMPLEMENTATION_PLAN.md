@@ -20,7 +20,7 @@ No GUI, machine learning, mobile app, or unrelated feature is in scope.
 
 The reference method has been checked against Method IV and Table 2, Algorithm IV in Elgendi et al. (2013). Exact sequence and sample-rate conversion are recorded in ALGORITHM.md.
 
-For the 500 Hz starter record: 0.5–8 Hz zero-phase Butterworth bandpass; 111 ms / 667 ms centered moving-average windows become 55 / 333 samples using nearest-odd rounding; offset coefficient 0.02; accept candidate blocks whose inclusive width is at least W1.
+For the 500 Hz starter record: 0.5–8 Hz zero-phase Butterworth bandpass using the paper's second-order design setting (MATLAB butter(2)); 111 ms / 667 ms centered moving-average windows become 55 / 333 samples using nearest-odd rounding; offset coefficient 0.02; accept candidate blocks whose inclusive width is at least W1.
 
 The code uses the maximum of the input PPG within each accepted block, consistent with the input named in Table 2. This assumes the selected channel has upright systolic pulses; inspect the six-channel overview before final channel selection.
 
