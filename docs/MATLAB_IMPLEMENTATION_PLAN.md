@@ -34,6 +34,7 @@ tests/
 matlab/
 ├── main.m
 └── functions/
+    ├── checkProjectEnvironment.m
     ├── loadPPGRecord.m
     ├── detectSystolicPeaks.m
     ├── estimateHeartRate.m
@@ -42,14 +43,15 @@ matlab/
     └── plotProjectResults.m
 ~~~
 
-- main.m: one configuration section and the complete workflow.
+- main.m: one configuration section, environment preflight, tests, and the complete workflow.
+- checkProjectEnvironment.m: fail early when required MATLAB and Signal Processing Toolbox functions are unavailable.
 - loadPPGRecord.m: validates and loads only six PPG channels, ECG, and ECG R-peak markers.
 - detectSystolicPeaks.m: filter, clipping, squaring, moving averages, dynamic threshold, block filtering, peak selection.
 - estimateHeartRate.m: peak times, IBI, BPM, mean and median summaries.
 - evaluatePeakDetection.m: one-to-one peak matching and TP/FP/FN, Sensitivity, Positive Predictivity, and paper score when true PPG annotations are available.
 - compareHeartRate.m: aligned time-window comparison of PPG-derived and ECG-derived HR.
 - plotProjectResults.m: channel overview, detection diagnostics, and HR comparison figures.
-- tests/run_tests.m: synthetic checks for detector boundaries, BPM arithmetic, HR comparison, one-to-one peak metrics, and empty detections.
+- tests/run_tests.m: synthetic checks for detector boundaries, BPM arithmetic, HR comparison, one-to-one peak metrics, empty detections, and invalid input handling.
 
 ## Outputs created by the completed run
 
