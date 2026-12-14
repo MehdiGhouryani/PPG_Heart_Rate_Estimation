@@ -43,6 +43,7 @@ PPG_Heart_Rate_Estimation/
 │   └── README.md
 ├── docs/
 │   ├── ALGORITHM.md
+│   ├── PAPER_REFERENCE_GUIDE.md
 │   └── PROJECT_PLAN.md
 └── matlab/
     └── README.md
