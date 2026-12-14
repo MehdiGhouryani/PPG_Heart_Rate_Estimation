@@ -98,6 +98,7 @@ This follows the handwritten project outline:
 ## 7. Important scope and source notes
 
 - The paper's core method detects systolic peaks; BPM calculation is added to meet this project's heart-rate-estimation objective.
+- The article title uses the term “Acceleration Photoplethysmograms (APG)”, while its data-collection and proposed-method sections describe PPG recordings and systolic-peak detection. Because the assignment specifies PPG, the implementation plan follows the PPG signal described in the method; confirm with the supervisor if they intend APG (the second derivative of PPG) instead.
 - The article describes a study-specific PPG-CBR dataset but does not provide a direct public download link for the signal and annotation files in the article. Dataset access remains an open prerequisite.
 - The paper uses inconsistent method labels in places: the section and pseudocode call the proposed detector Method IV / Algorithm IV, while some figure and results captions say Method VI. This project identifies the method by its name, **Event-Related Moving Averages with Dynamic Threshold**, and follows Algorithm IV's pseudocode.
 - The abstract and conclusion reverse the reported sensitivity and positive-predictivity values. Do not copy a headline result as a project result; use the table definitions and independently calculated metrics.
