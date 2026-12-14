@@ -8,7 +8,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 
 ## Current status
 
-<badge>In implementation — runtime not yet validated</badge>
+**In implementation — runtime not yet validated**
 
 | Area | Status |
 |---|---|
