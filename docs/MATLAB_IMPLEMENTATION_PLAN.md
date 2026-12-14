@@ -98,4 +98,4 @@ From the repository root:
 run('matlab/main.m')
 ~~~
 
-MATLAB Signal Processing Toolbox is required for butter and filtfilt. Runtime execution has not yet been performed; do not treat the current code as runtime-validated until the user runs the completed project.
+MATLAB R2019b or newer is required for the import-options API. MATLAB Signal Processing Toolbox is required for butter and filtfilt. Runtime execution has not yet been performed; do not treat the current code as runtime-validated until the user runs the completed project.
