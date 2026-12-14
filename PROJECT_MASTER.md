@@ -125,5 +125,9 @@ matlab/
 - Independently sanity-checked the continuous-block detector logic with a synthetic pulse train in Python (24 expected detections and 60 BPM median, including boundary-adjacent pulses); this is not MATLAB runtime validation.
 - Identified CapnoBase as a candidate held-out dataset with expert PPG pulse labels; access terms remain to be confirmed and it must not be used for tuning.
 - Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
+- Added evaluatePeakDetection.m for one-to-one peak matching, TP/FP/FN, sensitivity, positive predictivity, paper score, and timing error; tests use synthetic labels only.
+- Reworked detection diagnostics to show raw PPG, filtered PPG, threshold, and ECG in separate axes.
+- Documented the PhysioNet PPG hardware-rate versus CSV/WFDB-rate discrepancy; the CSV workflow uses 500 Hz.
+- Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
 - Rechecked PhysioNet v1.1.0 metadata: its hardware and channel descriptions conflict on red/infrared assignments. Kept channel IDs neutral and removed unverified wavelength labels from the code.
 - MATLAB execution has deliberately not been performed; runtime validation remains pending.
