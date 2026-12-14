@@ -99,7 +99,7 @@ matlab/
 - [x] Extend CI to run the full six-channel analysis and upload generated results.
 - [x] Run the complete six-channel MATLAB workflow in GitHub Actions and review its CSV/plot outputs.
 - [x] Identify pleth_2 as the best HR-agreement channel for this one starter record (MAE 0.300 BPM); do not generalize this to other subjects or claim peak-level accuracy.
-- [ ] Confirm the latest Node 24 action-version workflow run passes.
+- [x] Pass the full-analysis workflow with Node 24-compatible checkout/upload actions.
 - [ ] User performs the local MATLAB run after implementation is finalized.
 - [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
 
@@ -130,7 +130,7 @@ matlab/
 - Corrected the Butterworth bandpass to a second-order designed transfer function, matching the paper's stated order; added a regression assertion.
 - Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
 - An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median.
-- Core tests and the full six-channel pipeline passed in MATLAB R2021a CI with Signal Processing Toolbox.
+- Core tests and the full six-channel pipeline passed in MATLAB R2021a CI with Signal Processing Toolbox; the Node 24-compatible workflow also passed.
 - Starter-record result: pleth_2 detected 613 peaks; PPG/ECG median HR both 72.289 BPM; 51 windows; MAE 0.300, RMSE 0.398, bias 0.025 BPM. These are HR-level diagnostics, not PPG peak-detection metrics.
 - Reviewed CI plots and channel table; pleth_2 had the lowest HR MAE/RMSE among the six channels in this record.
-- Results were uploaded as the `ppg-analysis-results` Actions artifact. CapnoBase access/usage remains unresolved; no peak-level accuracy is claimed.
+- Results were uploaded as the `ppg-analysis-results` Actions artifact. The HR plot title was shortened after reviewing the CI image; a concurrency guard now cancels superseded runs. CapnoBase access/usage remains unresolved; no peak-level accuracy is claimed.
