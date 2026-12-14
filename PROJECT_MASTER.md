@@ -8,7 +8,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 
 ## Current status
 
-**In implementation — runtime not yet validated**
+**In implementation — MATLAB CI runtime validated; PPG peak-level validation pending**
 
 | Area | Status |
 |---|---|
@@ -20,12 +20,12 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | BPM estimation and HR-level comparison | Implemented; manually reviewed |
 | Figures and result export | Implemented; manually reviewed |
 | Core detector/HR/peak-metric/input-validation tests | Passed in MATLAB R2021a CI |
-| Full six-channel MATLAB workflow | CI configured; first integration run pending |
-| Full MATLAB execution | Not yet performed |
-| GitHub Actions CI | Core tests passed; full-analysis CI configured |
-| Review of real outputs and channel choice | Pending first full run |
+| Full six-channel MATLAB workflow | Passed in MATLAB CI; outputs reviewed |
+| Full MATLAB execution | Passed in GitHub CI; local run pending |
+| GitHub Actions CI | Full-analysis run passed; latest action update run pending |
+| Review of CI outputs and channel choice | Complete for starter record |
 
-**Important:** code has been committed, but MATLAB has not been run. No runtime success, measured BPM result, or PPG peak-detection performance is claimed.
+**Important:** the full workflow and core tests passed on MATLAB R2021a in GitHub Actions. Local execution is still pending. The starter dataset supports HR-level comparison only; no PPG peak-level performance is claimed.
 
 ## Dataset facts and constraints
 
@@ -35,6 +35,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 - The peaks column marks **ECG R peaks**, not PPG systolic peaks.
 - ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level only. They are not PPG peak labels.
 - Do not report PPG peak-level TP/FP/FN, Sensitivity, or Positive Predictivity without PPG systolic-peak annotations.
+- First full CI result on pleth_2: 613 detected peaks; median PPG HR 72.289 BPM; median ECG HR 72.289 BPM; 51 valid 10-second windows; HR MAE 0.300 BPM, RMSE 0.398 BPM, bias 0.025 BPM. This is HR-level agreement only.
 - The paper evaluated 40 responders across 160 physician-labelled 20-second recordings; the starter file is one 508-second sitting record without PPG peak labels, so direct reproduction of its headline score is not possible on this file.
 - The paper's abstract and conclusion reverse the headline Sensitivity / Positive Predictivity values; resolve this source inconsistency before stating a single target.
 - Build time from sample index: t=(0:N-1)'/Fs. The CSV datetime field is unsuitable due to its date shift and backward jump.
@@ -96,8 +97,10 @@ matlab/
 - [x] Configure GitHub Actions to run core MATLAB tests on pushes, pull requests, and manual dispatch.
 - [x] Pass the core MATLAB test suite on MATLAB R2021a with Signal Processing Toolbox.
 - [x] Extend CI to run the full six-channel analysis and upload generated results.
-- [ ] Review the first integrated CI run and its output artifacts.
-- [ ] User performs the first full MATLAB run after implementation is ready.
+- [x] Run the complete six-channel MATLAB workflow in GitHub Actions and review its CSV/plot outputs.
+- [x] Identify pleth_2 as the best HR-agreement channel for this one starter record (MAE 0.300 BPM); do not generalize this to other subjects or claim peak-level accuracy.
+- [ ] Confirm the latest Node 24 action-version workflow run passes.
+- [ ] User performs the local MATLAB run after implementation is finalized.
 - [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
 
 ## Execution policy
@@ -126,7 +129,8 @@ matlab/
 - CapnoBase is a candidate held-out PPG-annotation benchmark; access terms are not confirmed.
 - Corrected the Butterworth bandpass to a second-order designed transfer function, matching the paper's stated order; added a regression assertion.
 - Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
-- An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median; this is not MATLAB runtime validation.
-- Core tests passed in MATLAB R2021a CI with Signal Processing Toolbox.
-- Extended CI to execute the full six-channel analysis headlessly and upload result artifacts; first integrated run is pending.
-- MATLAB execution remains pending; no real-data detection metrics are claimed.
+- An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median.
+- Core tests and the full six-channel pipeline passed in MATLAB R2021a CI with Signal Processing Toolbox.
+- Starter-record result: pleth_2 detected 613 peaks; PPG/ECG median HR both 72.289 BPM; 51 windows; MAE 0.300, RMSE 0.398, bias 0.025 BPM. These are HR-level diagnostics, not PPG peak-detection metrics.
+- Reviewed CI plots and channel table; pleth_2 had the lowest HR MAE/RMSE among the six channels in this record.
+- Results were uploaded as the `ppg-analysis-results` Actions artifact. CapnoBase access/usage remains unresolved; no peak-level accuracy is claimed.
