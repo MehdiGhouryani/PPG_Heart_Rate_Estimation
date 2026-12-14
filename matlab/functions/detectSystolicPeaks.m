@@ -43,10 +43,16 @@ end
 % MATLAB's bandpass transformation makes butter(2) fourth order overall.
 [b, a] = butter(params.filterOrder, [params.lowHz params.highHz] / (Fs/2), 'bandpass');
 filtered = filtfilt(b, a, ppg);
+if any(~isfinite(filtered))
+    error('Bandpass filtering produced non-finite values; check the signal scale.');
+end
 
 % Clipping and squaring construct the candidate-block signal.
 clipped = max(filtered, 0);
 squared = clipped .^ 2;
+if any(~isfinite(squared))
+    error('Squaring the filtered PPG produced non-finite values; check the signal scale.');
+end
 
 % Convert the paper's moving-average durations to odd sample counts.
 W1 = nearestOddWindow(params.w1Sec * Fs);
