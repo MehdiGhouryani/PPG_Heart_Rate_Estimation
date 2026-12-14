@@ -65,6 +65,7 @@ matlab/
 - [x] Implement paper-based detector and retain intermediate signals for diagnostics.
 - [x] Implement peak-to-BPM calculation and ECG/PPG HR comparison over aligned 10-second windows.
 - [x] Implement compact plots and CSV/MAT result export.
+- [x] Add core calculation checks and run them at startup.
 - [ ] Complete static review of all MATLAB files, indexing, edge cases, and dependencies.
 - [ ] Check consistency of documentation and run instructions.
 - [ ] User performs the first full MATLAB run after implementation is ready.
