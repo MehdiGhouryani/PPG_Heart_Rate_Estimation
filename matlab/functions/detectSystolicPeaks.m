@@ -3,8 +3,8 @@ function [peakIndices, out] = detectSystolicPeaks(ppg, Fs, params)
 % Implements Method IV / Algorithm IV: bandpass, clip, square, two
 % centered moving averages, dynamic threshold, block-width rejection.
 %
-% Peak locations are selected from the input PPG within accepted blocks,
-% following the paper pseudocode's PPG_signal input.
+% Peak locations are selected from the squared, clipped filtered signal
+% within accepted blocks, consistent with the paper's y[n] processing path.
 
 required = {'lowHz','highHz','filterOrder','w1Sec','w2Sec','beta'};
 for k = 1:numel(required)
@@ -70,7 +70,7 @@ for k = 1:size(blocks,1)
 
     if width >= W1
         accepted(k) = true;
-        [~, localMax] = max(ppg(first:last));
+        [~, localMax] = max(squared(first:last));
         peakIndices(end+1,1) = first + localMax - 1; %#ok<AGROW>
     end
 end
