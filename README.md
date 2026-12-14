@@ -28,7 +28,7 @@ From the repository root, in MATLAB:
 run('matlab/main.m')
 ~~~
 
-The script configuration at the top of main.m controls the PPG channel, displayed time segment, and HR comparison window. MATLAB Signal Processing Toolbox is required.
+The script configuration at the top of main.m controls the PPG channel, displayed time segment, and HR comparison window. A preflight check verifies required MATLAB functions before tests start. MATLAB Signal Processing Toolbox is required.
 
 The complete workflow runs the same detector on all six PPG channels and saves a channel-level HR diagnostic table, selected-channel figures, CSV summaries, and a MAT results file in results/. The ECG comparison is HR-level only; it is not PPG peak-level ground truth.
 
@@ -51,6 +51,7 @@ PPG_Heart_Rate_Estimation/
 └── matlab/
     ├── main.m
     └── functions/
+        ├── checkProjectEnvironment.m
         ├── loadPPGRecord.m
         ├── detectSystolicPeaks.m
         ├── estimateHeartRate.m
