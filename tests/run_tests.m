@@ -11,10 +11,10 @@ assert(abs(knownHR.meanBpm - 60) < 1e-9, ...
 assert(abs(knownHR.medianBpm - 60) < 1e-9, ...
     'Median heart-rate calculation failed.');
 
-% Synthetic positive-going pulse train: 60 BPM for 22 beats.
+% Synthetic train includes beats close to both alpha-segment boundaries.
 t = (0:1/Fs:25-1/Fs)';
 syntheticPpg = zeros(size(t));
-pulseTimes = 2:23;
+pulseTimes = [2:8,8.33,9:16,16.67,17:23];
 for k = 1:numel(pulseTimes)
     syntheticPpg = syntheticPpg + ...
         exp(-0.5 * ((t-pulseTimes(k))/0.06).^2);
@@ -32,8 +32,8 @@ assert(max(diagnostics.alphaBySegment(:,2)-diagnostics.alphaBySegment(:,1)+1) - 
     'Segment lengths should be balanced to within one sample.');
 assert(all(diff(syntheticPeaks) > 0), ...
     'Detected peak indices must be unique and strictly increasing.');
-assert(abs(numel(syntheticPeaks)-numel(pulseTimes)) <= 1, ...
-    'Synthetic pulse detector count is outside the expected tolerance.');
+assert(numel(syntheticPeaks) == numel(pulseTimes), ...
+    'Segment-boundary pulses were missed or duplicated.');
 assert(abs(syntheticHR.medianBpm-60) < 3, ...
     'Synthetic pulse train should produce approximately 60 BPM.');
 
