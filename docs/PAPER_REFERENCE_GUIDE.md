@@ -32,6 +32,7 @@ Use this guide when reviewing the original article with the supervisor. The page
 
 ## Source cautions
 
+- The article title uses “Acceleration Photoplethysmograms (APG)”, while its data-collection and proposed-method sections describe PPG recordings and systolic-peak detection. Since the project brief specifies PPG, follow the PPG input described in the method, but confirm with the supervisor if APG (the second derivative of PPG) is intended.
 - The paper's proposed method is called Method IV / Algorithm IV in the section and pseudocode, but Figure 8 and some results text use Method VI. Refer to it by its full method name when presenting it.
 - The abstract and conclusion reverse the sensitivity and positive-predictivity headline values. Do not quote either pair as a reproduced project result.
 - The article describes the PPG-CBR study data and physician annotations but does not provide a direct public download link for the actual signal and annotation files. Dataset access must be confirmed separately.
