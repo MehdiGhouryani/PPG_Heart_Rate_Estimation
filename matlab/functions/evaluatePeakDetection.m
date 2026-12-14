@@ -75,7 +75,8 @@ evaluation.timingErrorSec = timingErrorSec;
 end
 
 function indices = validateIndices(indices,name)
-if ~isempty(indices) && (~isnumeric(indices) || ~isreal(indices) || ~isvector(indices))
+if ~isnumeric(indices) || ~isreal(indices) || ...
+        (~isempty(indices) && ~isvector(indices))
     error('%s must be a real numeric vector.',name);
 end
 indices = double(indices(:));
