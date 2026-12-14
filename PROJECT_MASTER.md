@@ -117,6 +117,8 @@ matlab/
 - Added per-channel detector runs and a compact channel_comparison.csv with peak count, median HR, valid comparison windows, HR MAE/RMSE/bias, and positive-energy fraction. This supports channel inspection but does not establish peak-level accuracy.
 - Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
 - Reworked long-record detection so moving averages and candidate blocks remain continuous across the full record while alpha is local to near-20-second segments; added tests for pulses near segment boundaries and flat-signal rejection.
+- Split raw and filtered PPG into separate diagnostic axes and added a generic one-to-one peak evaluator with synthetic metric tests; the ECG annotation column is not used as PPG ground truth.
+- Reworked long-record detection so moving averages and candidate blocks remain continuous across the full record while alpha is local to near-20-second segments; added tests for pulses near segment boundaries and flat-signal rejection.
 - Added HR bias to the per-channel and selected-channel exports.
 - Independently sanity-checked the continuous-block detector logic with a synthetic pulse train in Python (24 expected detections and 60 BPM median, including boundary-adjacent pulses); this is not MATLAB runtime validation.
 - Identified CapnoBase as a candidate held-out dataset with expert PPG pulse labels; access terms remain to be confirmed and it must not be used for tuning.
