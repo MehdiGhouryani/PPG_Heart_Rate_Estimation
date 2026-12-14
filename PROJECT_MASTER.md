@@ -87,7 +87,7 @@ matlab/
 - [x] Reconcile documentation, file structure, and run instructions.
 - [x] Identify CapnoBase as a candidate held-out PPG peak-label benchmark; do not use it for parameter tuning.
 - [ ] Confirm CapnoBase access/usage terms and add an evaluation adapter only after approval.
-- [ ] Execute the integrated workflow and automatic core tests in MATLAB.
+- [x] Configure GitHub Actions to run core MATLAB tests on pushes, pull requests, and manual dispatch.\n- [ ] Confirm the first GitHub Actions run passes.\n- [ ] Execute the integrated six-channel workflow in MATLAB and review actual outputs.
 - [ ] User performs the first full MATLAB run after implementation is ready.
 - [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
 
