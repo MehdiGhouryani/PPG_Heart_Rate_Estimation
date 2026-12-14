@@ -71,9 +71,10 @@ PPG_Heart_Rate_Estimation/
 - [x] Channel overview, detection diagnostics, HR comparison, peak-evaluation helper, and result export implemented.
 - [x] Manual source review of indexing, empty detections, and main workflow.
 - [x] MATLAB GitHub Actions workflow configured for full six-channel analysis and result artifacts.
-- [ ] Review first integrated CI run and exported analysis results.
+- [x] Core tests and full six-channel MATLAB analysis passed in GitHub Actions.
+- [x] Analysis outputs and diagnostic plots uploaded as a workflow artifact.
 
-**Runtime validation is pending. No measured PPG detection performance is claimed.**
+**MATLAB CI runtime validation passed. PPG peak-level accuracy is still unmeasured because the starter dataset contains ECG, not PPG, peak annotations.**
 
 ## References
 
