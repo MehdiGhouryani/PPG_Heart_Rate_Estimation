@@ -66,6 +66,8 @@ The output directory is generated at runtime and is not committed.
 
 ECG R-R intervals are an indirect HR reference only. Comparing HR over aligned 10-second windows can produce MAE, RMSE, and bias, but this does not measure individual PPG peak-detection accuracy. Peak-level SE and +P require true PPG systolic-peak labels and one-to-one matching within the paper's ±50 ms tolerance.
 
+A held-out peak-level evaluation dataset is still required for SE/+P. CapnoBase is the leading candidate because it provides expert-labelled PPG pulse peaks across 42 eight-minute records; its description says not to use it for tuning. Confirm its access/usage terms before integrating it. Keep the current PhysioNet PTT record for multi-channel HR diagnostics, not peak-level ground truth.
+
 ## Current progress
 
 - [x] Scope and starter dataset documented.
