@@ -118,4 +118,4 @@ matlab/
 - Corrected the Butterworth bandpass to a second-order designed transfer function, matching the paper's stated order; added a regression assertion.
 - Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
 - An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median; this is not MATLAB runtime validation.
-- No GitHub Actions workflow is configured. MATLAB execution remains pending; no real-data detection metrics are claimed.
+- Added GitHub Actions CI using MATLAB R2021a and Signal Processing Toolbox; first run is pending.\n- MATLAB execution remains pending; no real-data detection metrics are claimed.
