@@ -114,5 +114,5 @@ matlab/
 - Improved plots by separating raw PPG, filtered PPG, threshold, and ECG views.
 - Documented the PhysioNet PPG hardware-rate discrepancy; the CSV/WFDB record uses 500 Hz. Channel labels remain neutral due conflicting wavelength descriptions.
 - CapnoBase is a candidate held-out PPG-annotation benchmark; access terms are not confirmed.
-- Added a MATLAB dependency preflight and stricter validation for empty/non-numeric peak inputs and mismatched HR vectors.
+- Added a MATLAB R2019b+ / toolbox preflight and stricter validation for empty/non-numeric peak inputs and mismatched HR vectors.
 - MATLAB execution remains pending. No real-data detection metrics are claimed.
