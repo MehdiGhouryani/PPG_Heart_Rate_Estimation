@@ -29,7 +29,7 @@ The sequence above follows the article's Method IV text and Table 2 pseudocode (
 |---|---:|---:|
 | Sampling frequency | 367 Hz in paper dataset | 500 Hz in selected PhysioNet record |
 | Bandpass | 0.5–8 Hz | 0.5–8 Hz |
-| Butterworth order | Second-order, zero-phase | Second-order bandpass via butter(1,...) + filtfilt |
+| Butterworth order | Second-order, zero-phase | Second-order Butterworth design via butter(2,...) + filtfilt |
 | W1 | 111 ms | 55 samples |
 | W2 | 667 ms | 333 samples |
 | beta | 0.02 | 0.02 |
