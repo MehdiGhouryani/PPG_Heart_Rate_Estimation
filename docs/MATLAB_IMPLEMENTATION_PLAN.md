@@ -44,6 +44,7 @@ matlab/
 - loadPPGRecord.m: validates and loads only six PPG channels, ECG, and ECG R-peak markers.
 - detectSystolicPeaks.m: filter, clipping, squaring, moving averages, dynamic threshold, block filtering, peak selection.
 - estimateHeartRate.m: peak times, IBI, BPM, mean and median summaries.
+- evaluatePeakDetection.m: one-to-one peak matching and TP/FP/FN, Sensitivity, Positive Predictivity, and paper score when true PPG annotations are available.
 - compareHeartRate.m: aligned time-window comparison of PPG-derived and ECG-derived HR.
 - plotProjectResults.m: channel overview, detection diagnostics, and HR comparison figures.
 - tests/run_tests.m: small automatic checks for BPM arithmetic, HR comparison, empty detections, and multi-segment detector behavior.
