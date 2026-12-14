@@ -23,7 +23,7 @@ if any(~isfinite(parameterValues)) || ~isscalar(Fs) || Fs <= 0 || ...
     error('Invalid sampling frequency or bandpass limits.');
 end
 if params.filterOrder ~= 2
-    error('This implementation is configured for a second-order bandpass.');
+    error('This implementation uses the paper second-order Butterworth design setting.');
 end
 
 ppg = double(ppg(:));
