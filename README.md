@@ -55,6 +55,7 @@ PPG_Heart_Rate_Estimation/
         ├── detectSystolicPeaks.m
         ├── estimateHeartRate.m
         ├── compareHeartRate.m
+        ├── evaluatePeakDetection.m
         └── plotProjectResults.m
 ~~~
 
@@ -63,7 +64,7 @@ PPG_Heart_Rate_Estimation/
 - [x] Starter dataset audit and project scope.
 - [x] Reference Method IV / Algorithm IV checked against the article text and pseudocode.
 - [x] Compact MATLAB pipeline implemented.
-- [x] Channel overview, detection diagnostics, HR comparison, and result export implemented.
+- [x] Channel overview, detection diagnostics, HR comparison, peak-evaluation helper, and result export implemented.
 - [x] Manual source review of indexing, empty detections, and main workflow.
 - [ ] First full MATLAB run and review of actual outputs.
 
