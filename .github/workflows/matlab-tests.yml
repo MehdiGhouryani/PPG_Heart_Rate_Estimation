@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  core-tests:
+  full-analysis:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,7 +23,21 @@ jobs:
           release: R2021a
           products: Signal_Processing_Toolbox
 
-      - name: Run core tests
+      - name: Start virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          Xvfb :99 -screen 0 1920x1080x24 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+
+      - name: Run full six-channel analysis and tests
         uses: matlab-actions/run-command@v3
         with:
-          command: addpath('matlab/functions'); addpath('tests'); checkProjectEnvironment(); run_tests();
+          command: set(0,'DefaultFigureVisible','off'); run('matlab/main.m');
+
+      - name: Upload analysis outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppg-analysis-results
+          path: results/
+          if-no-files-found: error
