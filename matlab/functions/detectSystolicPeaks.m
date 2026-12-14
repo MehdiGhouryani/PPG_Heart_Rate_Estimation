@@ -4,7 +4,8 @@ function [peakIndices, out] = detectSystolicPeaks(ppg, Fs, params)
 % candidate-block generation. Accepted blocks are localized on the
 % maximum absolute filtered-PPG amplitude.
 %
-% Long records are processed in fixed-duration segments. The local alpha
+% Long records are split into near-equal segments around a target duration.
+% The local alpha
 % is calculated per core segment; moving averages use contextual samples
 % on both sides to avoid artificial segment-edge effects.
 
@@ -70,6 +71,7 @@ peakIndices = zeros(0,1);
 acceptedBlocks = zeros(0,2);
 segmentAlpha = zeros(0,3);
 
+% Balance segment lengths so the final segment is not an unusually short tail.
 nSegments = ceil(N / segmentSamples);
 segmentEdges = round(linspace(1,N+1,nSegments+1));
 for segmentIndex = 1:nSegments
