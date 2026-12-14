@@ -42,11 +42,11 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 
 Elgendi et al. (2013), Method IV / Algorithm IV: [PLOS ONE article](https://doi.org/10.1371/journal.pone.0076585).
 
-Verified sequence: zero-phase 0.5–8 Hz Butterworth bandpass (MATLAB butter(2) design setting) → clip at zero → square → centered moving averages → dynamic threshold → contiguous candidate blocks → reject blocks narrower than W1 → select the maximum absolute filtered-PPG amplitude in each accepted block.
+Verified sequence: zero-phase second-order 0.5–8 Hz Butterworth bandpass (`butter(1,...,'bandpass')`) → clip at zero → square → centered moving averages → dynamic threshold → contiguous candidate blocks → reject blocks narrower than W1 → select the maximum absolute filtered-PPG amplitude in each accepted block.
 
 Paper settings: W1=111 ms, W2=667 ms, beta=0.02. At 500 Hz, nearest-odd window sizes are 55 and 333 samples. The original study used 20-second PPG recordings; the 508-second starter record therefore uses evenly partitioned near-20-second core segments for local alpha, while moving averages and candidate blocks remain continuous across the record. The paper's PPG annotation matching tolerance is ±50 ms; it cannot be applied to the ECG R peaks in our starter record.
 
-Detailed mapping and filter-order interpretation: [docs/ALGORITHM.md](docs/ALGORITHM.md). The paper's “second-order” wording is not coefficient-level specific; the MATLAB implementation uses butter(2), whose realized bandpass transfer function is fourth order. Confirm the intended interpretation if the supervisor requires strict total order two.
+Detailed mapping: [docs/ALGORITHM.md](docs/ALGORITHM.md). The paper specifies a second-order bandpass but does not publish coefficients; MATLAB's bandpass order doubling is handled by using a first-order prototype to produce a second-order designed bandpass.
 
 ## Compact code structure
 
@@ -115,6 +115,7 @@ matlab/
 - Improved plots by separating raw PPG, filtered PPG, threshold, and ECG views.
 - Documented the PhysioNet PPG hardware-rate discrepancy; the CSV/WFDB record uses 500 Hz. Channel labels remain neutral due conflicting wavelength descriptions.
 - CapnoBase is a candidate held-out PPG-annotation benchmark; access terms are not confirmed.
+- Corrected the Butterworth bandpass to a second-order designed transfer function, matching the paper's stated order; added a regression assertion.
 - Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
 - An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median; this is not MATLAB runtime validation.
 - No GitHub Actions workflow is configured. MATLAB execution remains pending; no real-data detection metrics are claimed.
