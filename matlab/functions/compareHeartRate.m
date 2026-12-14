@@ -11,6 +11,8 @@ if ~isnumeric(durationSec) || ~isreal(durationSec) || ...
         ~isscalar(durationSec) || ~isfinite(durationSec) || durationSec <= 0
     error('durationSec must be a positive scalar.');
 end
+validateHeartRate(ppgHR,'ppgHR');
+validateHeartRate(ecgHR,'ecgHR');
 
 nWindows = ceil(durationSec / windowSec);
 starts = (0:nWindows-1)' * windowSec;
@@ -57,4 +59,26 @@ end
 
 comparison = struct('windows', windows, 'metrics', metrics, ...
     'windowDurationSec', windowSec);
+end
+
+function validateHeartRate(hr,name)
+required = {'intervalTimesSec','bpm'};
+if ~isstruct(hr) || ~isscalar(hr) || ~all(isfield(hr,required))
+    error('%s must contain intervalTimesSec and bpm.',name);
+end
+times = hr.intervalTimesSec;
+bpm = hr.bpm;
+if ~isnumeric(times) || ~isreal(times) || ...
+        (~isempty(times) && ~isvector(times)) || ...
+        ~isnumeric(bpm) || ~isreal(bpm) || ...
+        (~isempty(bpm) && ~isvector(bpm))
+    error('%s interval times and BPM must be real numeric vectors.',name);
+end
+times = times(:);
+bpm = bpm(:);
+if numel(times) ~= numel(bpm) || any(~isfinite(times)) || ...
+        any(~isfinite(bpm)) || any(times < 0) || any(bpm <= 0) || ...
+        any(diff(times) <= 0)
+    error('%s contains invalid or misaligned HR intervals.',name);
+end
 end
