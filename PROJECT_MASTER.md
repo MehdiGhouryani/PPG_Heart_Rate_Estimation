@@ -108,7 +108,7 @@ matlab/
 ## Latest log — 2026-12-15
 
 - Implemented the six-channel MATLAB workflow, Elgendi detector, BPM calculation, HR-level ECG comparison, plots, and CSV/MAT exports.
-- Added generic one-to-one peak evaluation (TP/FP/FN, SE, +P, paper score, timing error); tested synthetically only.
+- Added generic one-to-one peak evaluation (TP/FP/FN, SE, +P, paper score, timing error); synthetic tests include duplicate detections and the inclusive ±50 ms boundary.
 - Improved long-record handling: continuous moving averages/blocks with local near-20-second alpha segments.
 - Improved plots by separating raw PPG, filtered PPG, threshold, and ECG views.
 - Documented the PhysioNet PPG hardware-rate discrepancy; the CSV/WFDB record uses 500 Hz. Channel labels remain neutral due conflicting wavelength descriptions.
