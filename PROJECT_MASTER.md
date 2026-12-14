@@ -21,6 +21,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Figures and result export | Implemented; manually reviewed |
 | Core detector/HR/peak-metric/input-validation tests | Added; awaiting MATLAB execution |
 | Full MATLAB execution | Not yet performed |
+| GitHub Actions CI | Not configured |
 | Review of real outputs and channel choice | Pending first full run |
 
 **Important:** code has been committed, but MATLAB has not been run. No runtime success, measured BPM result, or PPG peak-detection performance is claimed.
@@ -114,5 +115,6 @@ matlab/
 - Improved plots by separating raw PPG, filtered PPG, threshold, and ECG views.
 - Documented the PhysioNet PPG hardware-rate discrepancy; the CSV/WFDB record uses 500 Hz. Channel labels remain neutral due conflicting wavelength descriptions.
 - CapnoBase is a candidate held-out PPG-annotation benchmark; access terms are not confirmed.
-- Added a MATLAB R2019b+ / toolbox preflight and stricter validation for empty/non-numeric peak inputs and mismatched HR vectors.
-- MATLAB execution remains pending. No real-data detection metrics are claimed.
+- Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
+- An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median; this is not MATLAB runtime validation.
+- No GitHub Actions workflow is configured. MATLAB execution remains pending; no real-data detection metrics are claimed.
