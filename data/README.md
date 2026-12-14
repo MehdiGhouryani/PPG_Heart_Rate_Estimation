@@ -24,7 +24,7 @@ The supplied s1_sit.csv file was inspected locally:
 | ECG reference annotation column | peaks |
 | Annotated ECG R peaks | 613 |
 
-The time field is date-shifted. For consistent signal plots, derive relative time from the sample index and the documented 500 Hz sampling frequency:
+The time field is date-shifted. Inspection of this supplied record also found one backward jump in its datetime values, while sample intervals otherwise remain approximately 2 ms. For consistent signal plots, do not use the datetime column as the x-axis; derive relative time from the sample index and the documented 500 Hz sampling frequency:
 
 t = (0:N-1) / 500
 
@@ -34,7 +34,7 @@ This avoids relying on date/time strings as the plotting axis.
 
 The CSV peaks column marks **ECG R peaks**, not systolic peaks in the PPG waveform. It can be used as an ECG-based reference for a preliminary heart-rate comparison, but it must not be presented as ground-truth PPG systolic-peak annotations.
 
-The PPG systolic peaks must be detected from a selected PPG channel. A direct evaluation of PPG systolic-peak detection requires appropriate PPG annotations or a carefully documented ECG-to-PPG timing/matching procedure.
+The PPG systolic peaks must be detected from a selected PPG channel. The ECG R peaks occur at a different physiological event and have a pulse arrival delay relative to the peripheral PPG pulse. For this reason, compare ECG-derived and PPG-derived heart-rate series for the initial evaluation; do not count ECG R peaks as direct PPG systolic-peak ground truth. A direct evaluation of PPG systolic-peak detection requires appropriate PPG annotations or a separately justified reference-labeling procedure.
 
 ## Selected PPG channel
 
@@ -46,7 +46,7 @@ Place the downloaded CSV at:
 
 data/raw/s1_sit.csv
 
-The CSV has been received and inspected in this conversation, but the 39.8 MB binary file has not yet been committed to GitHub. The available GitHub connection can create and update text files but does not provide a binary-file upload operation. The file can be added with a normal git clone/add/commit/push workflow; it is below GitHub's 100 MB single-file limit. Redistribution must comply with the dataset's ODbL v1.0 license and attribution requirements.
+The CSV has been committed to this repository at [raw/s1_sit.csv](raw/s1_sit.csv). The commit was pushed to the `main` branch. Redistribution must comply with the dataset's ODbL v1.0 license and attribution requirements.
 
 ## Required visualization
 
