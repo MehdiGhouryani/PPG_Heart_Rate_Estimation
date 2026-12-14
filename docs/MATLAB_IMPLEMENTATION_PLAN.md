@@ -76,6 +76,7 @@ A held-out peak-level evaluation dataset is still required for SE/+P. CapnoBase 
 - [x] MATLAB data loader implemented.
 - [x] Six-channel overview and selected-channel diagnostic plotting implemented.
 - [x] Paper-based PPG systolic-peak detector implemented.
+- [x] Generic one-to-one peak evaluation metrics implemented and covered by synthetic tests; not applied to ECG annotations.
 - [x] PPG/ECG interval heart-rate estimation implemented.
 - [x] HR-level window comparison implemented.
 - [x] Integrated entry point runs the detector on all six PPG channels and exports HR-level channel diagnostics; detailed plots remain limited to the configured channel.
