@@ -30,6 +30,10 @@ The CSV time field is date-shifted and contains a backward jump in the supplied 
 
 The PhysioNet v1.1.0 page contains conflicting red/infrared assignments: its hardware description maps infrared to pleth_1/pleth_4 and red to pleth_2/pleth_5, while its channel list reverses those assignments. The project therefore retains neutral channel names and does not infer wavelengths from the page.
 
+## Candidate external peak-validation dataset
+
+CapnoBase IEEE TBME Respiratory Rate Benchmark (DOI: https://doi.org/10.5683/SP2/NLB8IT) contains 42 eight-minute PPG recordings with expert-labelled pulse peaks. It is a suitable candidate for external peak-level validation using the paper's ±50 ms matching rule. The dataset description explicitly says it should not be used to train or tune algorithms; keep it as a held-out evaluation set. Access and usage terms must be confirmed with the repository before downloading or redistributing any files. Sources: https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980 and https://peterhcharlton.github.io/RRest/capnobase_dataset.html.
+
 ## Local path
 
 Place the record at data/raw/s1_sit.csv. The file is already committed to this repository. The MATLAB loader reads only the six PPG channels, ECG, and ECG R-peak annotations.
