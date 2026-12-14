@@ -16,7 +16,11 @@ The initial record is s1_sit.csv from the open-access [Pulse Transit Time PPG Da
 
 **Important:** the CSV peaks column marks ECG R peaks, not PPG systolic peaks. It supports preliminary loading, plotting, and ECG-derived reference heart-rate inspection; it is not ground-truth annotation for PPG systolic-peak detection.
 
-The supplied CSV was inspected locally. The binary dataset file is not yet present in this repository; see [data/README.md](data/README.md) for its location, license, citation, and setup instructions.
+The supplied CSV was inspected locally and committed at [data/raw/s1_sit.csv](data/raw/s1_sit.csv). See [data/README.md](data/README.md) for its source, license, citation, and limitations.
+
+## MATLAB program plan
+
+The program has a separate analysis and phased implementation plan: [MATLAB_IMPLEMENTATION_PLAN.md](docs/MATLAB_IMPLEMENTATION_PLAN.md). Review this before extending the MATLAB code.
 
 ## First MATLAB run
 
@@ -44,6 +48,7 @@ PPG_Heart_Rate_Estimation/
 │   ├── README.md
 │   └── raw/
 ├── docs/
+│   ├── MATLAB_IMPLEMENTATION_PLAN.md
 │   ├── ALGORITHM.md
 │   ├── PAPER_REFERENCE_GUIDE.md
 │   └── PROJECT_PLAN.md
@@ -59,7 +64,7 @@ PPG_Heart_Rate_Estimation/
 - [x] Reference paper reviewed and algorithm flowchart documented
 - [x] Starter CSV received and inspected locally
 - [x] Initial MATLAB data-loading and visualization script added
-- [ ] Add the CSV binary file to the GitHub repository
+- [x] Add the CSV binary file to the GitHub repository
 - [ ] Run and verify the MATLAB script on the user's MATLAB installation
 - [ ] Implement PPG systolic-peak detection
 - [ ] Obtain or define valid PPG systolic-peak reference annotations
