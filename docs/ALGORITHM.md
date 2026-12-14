@@ -41,7 +41,7 @@ The sequence above follows the article's Method IV text and Table 2 pseudocode (
 
 The window lengths are recalculated from duration and the actual sampling frequency, then rounded to the nearest odd number. At 500 Hz, the exact products are 55.5 and 333.5 samples; ties are resolved toward the lower odd value (55 and 333). The paper's 367 Hz sample counts must not be reused.
 
-**Filter-order note:** the paper says “second-order Butterworth” but does not publish filter coefficients. The article explicitly specifies a second-order Butterworth bandpass but does not publish coefficients. MATLAB's bandpass transformation doubles the lowpass prototype order; therefore `butter(1,...,'bandpass')` produces a second-order designed bandpass transfer function. `filtfilt` applies it forward and backward to obtain zero-phase output. The design order is recorded separately from the zero-phase application.
+**Filter-order note:** the article specifies a second-order Butterworth bandpass but does not publish coefficients. MATLAB doubles the prototype order for bandpass designs, so `butter(1,...,'bandpass')` produces a second-order designed transfer function. `filtfilt` applies it forward and backward to obtain zero-phase output.
 
 ## Heart-rate calculation
 
