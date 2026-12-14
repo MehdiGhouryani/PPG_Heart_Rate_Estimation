@@ -43,7 +43,7 @@ matlab/
 - estimateHeartRate.m: peak times, IBI, BPM, mean and median summaries.
 - compareHeartRate.m: aligned time-window comparison of PPG-derived and ECG-derived HR.
 - plotProjectResults.m: channel overview, detection diagnostics, and HR comparison figures.
-- tests/run_tests.m: small automatic checks for BPM arithmetic, HR comparison, and empty detections.
+- tests/run_tests.m: small automatic checks for BPM arithmetic, HR comparison, empty detections, and multi-segment detector behavior.
 
 ## Outputs created by the completed run
 
