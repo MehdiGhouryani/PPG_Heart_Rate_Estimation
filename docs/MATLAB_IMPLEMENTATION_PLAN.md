@@ -13,7 +13,7 @@ No GUI, machine learning, mobile app, or unrelated feature is in scope.
 - 254,026 samples; 20 original columns; 500 Hz; six PPG channels; ECG; ECG R-peak markers.
 - The peaks column marks ECG R peaks, not PPG systolic peaks.
 - The CSV time field is date-shifted and has a backward jump. Use t=(0:N-1)'/Fs.
-- Use neutral channel names (pleth_1–pleth_6) because the dataset page's wavelength mapping is inconsistent.
+- Retain neutral channel names (pleth_1–pleth_6): the PhysioNet v1.1.0 page conflicts internally on red/infrared channel assignments.
 - Dataset citation and license are recorded in data/README.md.
 
 ## Verified detector
