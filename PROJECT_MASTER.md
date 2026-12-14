@@ -18,7 +18,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | PPG detector | Implemented; manually reviewed |
 | BPM estimation and HR-level comparison | Implemented; manually reviewed |
 | Figures and result export | Implemented; manually reviewed |
-| Core arithmetic tests | Added; awaiting MATLAB execution |
+| Core detector/HR tests | Added; awaiting MATLAB execution |
 | Full MATLAB execution | Not yet performed |
 | Review of real outputs and channel choice | Pending first full run |
 
