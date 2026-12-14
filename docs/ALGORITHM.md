@@ -67,6 +67,10 @@ The supplied s1_sit.csv annotation column marks **ECG R peaks**, not PPG systoli
 - ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level.
 - ECG R peaks are not used as PPG peak ground truth; no PPG peak-level TP, FP, FN, SE, or +P is claimed.
 
+## External validation option
+
+The current Pulse Transit Time starter record does not contain PPG systolic-peak labels, so it cannot support peak-level SE or +P. CapnoBase IEEE TBME Respiratory Rate Benchmark is a candidate held-out validation set: its 42 eight-minute records include expert-labelled PPG pulse peaks. Its dataset description says it should not be used for training or parameter tuning. Confirm access and usage terms before adding it; if approved, evaluate the fixed paper parameters only and report SE, +P, and the paper's combined score using one-to-one matching within ±50 ms. Sources: https://doi.org/10.5683/SP2/NLB8IT and https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980.
+
 ## Paper locations
 
 - Data collection and original study labels: PDF p. 2.
