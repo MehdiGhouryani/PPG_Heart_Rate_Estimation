@@ -1,6 +1,10 @@
 function plotProjectResults(record, channelIndex, detector, comparison, viewWindowSec, outputDir)
 %PLOTPROJECTRESULTS Save concise channel, detector, and HR comparison plots.
 
+if numel(viewWindowSec) ~= 2 || any(~isfinite(viewWindowSec)) || ...
+        viewWindowSec(2) <= viewWindowSec(1)
+    error('viewWindowSec must be a finite [start end] interval.');
+end
 if ~exist(outputDir, 'dir')
     mkdir(outputDir);
 end
