@@ -61,6 +61,12 @@ matlab/
     └── plotProjectResults.m
 ~~~
 
+## Evaluation data strategy
+
+- Current PTT record: suitable for six-channel signal inspection and ECG-vs-PPG HR-level comparison only; its `peaks` column labels ECG R peaks.
+- Peak-level evaluation: CapnoBase IEEE TBME RR Benchmark is the leading candidate (42 eight-minute records with expert-labelled PPG pulse peaks). It is held out for evaluation only; its description says not to use it for training or tuning.
+- Confirm CapnoBase access and usage terms before downloading. If approved, use the fixed paper parameters and evaluate one-to-one peak matches within ±50 ms; report SE, +P, and the paper's combined score.
+
 ## Progress and next actions
 
 - [x] Audit starter CSV, sampling frequency, channels, annotation semantics, and time axis.
