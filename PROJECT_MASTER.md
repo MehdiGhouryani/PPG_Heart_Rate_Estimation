@@ -105,6 +105,6 @@ matlab/
 - Updated the channel overview to show all six PPG channels over the configured time segment, making visual channel comparison clearer.
 - Added per-channel detector runs and a compact channel_comparison.csv with peak count, median HR, valid comparison windows, HR MAE/RMSE, and positive-energy fraction. This supports channel inspection but does not establish peak-level accuracy.
 - Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
-- Independently sanity-checked the segmented detector logic with a synthetic 1 Hz pulse train in Python (17 expected detections and 60 BPM); this is not MATLAB runtime validation.
+- Independently sanity-checked the segmented detector logic with a synthetic 1 Hz pulse train in Python (22 expected detections and 60 BPM); this is not MATLAB runtime validation.
 - Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
 - MATLAB execution has deliberately not been performed; runtime validation remains pending.
