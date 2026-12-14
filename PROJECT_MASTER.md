@@ -14,7 +14,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 |---|---|
 | Scope and dataset audit | Complete |
 | Paper Method IV / Algorithm IV review | Verified against article text and Table 2 |
-| MATLAB loader and six-channel overview | Implemented |
+| MATLAB dependency preflight, loader, and six-channel overview | Implemented |
 | PPG detector | Implemented; manually reviewed |
 | Generic PPG peak evaluation metrics | Implemented; synthetic tests added |
 | BPM estimation and HR-level comparison | Implemented; manually reviewed |
@@ -56,6 +56,7 @@ tests/
 matlab/
 ├── main.m
 └── functions/
+    ├── checkProjectEnvironment.m
     ├── loadPPGRecord.m
     ├── detectSystolicPeaks.m
     ├── estimateHeartRate.m
@@ -74,14 +75,14 @@ matlab/
 
 - [x] Audit starter CSV, sampling frequency, channels, annotation semantics, and time axis.
 - [x] Verify paper's Method IV text and Table 2 pseudocode.
-- [x] Implement validated loader for six PPG channels and ECG.
+- [x] Implement MATLAB dependency preflight and validated loader for six PPG channels and ECG.
 - [x] Implement paper-based detector and retain intermediate signals for diagnostics.
 - [x] Implement generic one-to-one PPG peak evaluation (TP/FP/FN, SE, +P, paper score); synthetic tests only until genuine PPG labels are available.
 - [x] Implement peak-to-BPM calculation and ECG/PPG HR comparison over aligned 10-second windows.
 - [x] Run the detector on all six PPG channels and export channel-level HR diagnostics without auto-selecting a channel.
 - [x] Implement compact plots and CSV/MAT result export.
 - [x] Add core calculation checks and run them at startup.
-- [x] Manually review MATLAB source, indexing, empty-detection behavior, and pipeline wiring.
+- [x] Manually review MATLAB source, indexing, empty-detection behavior, malformed HR inputs, and pipeline wiring.
 - [x] Reconcile documentation, file structure, and run instructions.
 - [x] Identify CapnoBase as a candidate held-out PPG peak-label benchmark; do not use it for parameter tuning.
 - [ ] Confirm CapnoBase access/usage terms and add an evaluation adapter only after approval.
@@ -113,4 +114,5 @@ matlab/
 - Improved plots by separating raw PPG, filtered PPG, threshold, and ECG views.
 - Documented the PhysioNet PPG hardware-rate discrepancy; the CSV/WFDB record uses 500 Hz. Channel labels remain neutral due conflicting wavelength descriptions.
 - CapnoBase is a candidate held-out PPG-annotation benchmark; access terms are not confirmed.
-- MATLAB/Octave execution remains pending. No real-data detection metrics are claimed.
+- Added a MATLAB dependency preflight and stricter validation for empty/non-numeric peak inputs and mismatched HR vectors.
+- MATLAB execution remains pending. No real-data detection metrics are claimed.
