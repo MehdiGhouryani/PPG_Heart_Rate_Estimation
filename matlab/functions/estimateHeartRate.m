@@ -4,7 +4,7 @@ function hr = estimateHeartRate(peakIndices, Fs)
 if ~isscalar(Fs) || ~isfinite(Fs) || Fs <= 0
     error('Fs must be a positive finite scalar.');
 end
-if ~isvector(peakIndices)
+if ~isempty(peakIndices) && ~isvector(peakIndices)
     error('Peak indices must be a vector.');
 end
 
