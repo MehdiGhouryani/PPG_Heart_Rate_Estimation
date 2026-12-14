@@ -33,7 +33,7 @@ The sequence above follows the article's Method IV text and Table 2 pseudocode (
 |---|---:|---:|
 | Sampling frequency | 367 Hz in paper dataset | 500 Hz in selected PhysioNet record |
 | Bandpass | 0.5–8 Hz | 0.5–8 Hz |
-| Butterworth order | Second-order, zero-phase | Second-order Butterworth design via butter(2,...) + filtfilt |
+| Butterworth order | Second-order, zero-phase | Second-order Butterworth bandpass via butter(1,...,'bandpass') + filtfilt |
 | W1 | 111 ms | 55 samples |
 | W2 | 667 ms | 333 samples |
 | beta | 0.02 | 0.02 |
@@ -41,7 +41,7 @@ The sequence above follows the article's Method IV text and Table 2 pseudocode (
 
 The window lengths are recalculated from duration and the actual sampling frequency, then rounded to the nearest odd number. At 500 Hz, the exact products are 55.5 and 333.5 samples; ties are resolved toward the lower odd value (55 and 333). The paper's 367 Hz sample counts must not be reused.
 
-**Filter-order note:** the paper says “second-order Butterworth” but does not publish filter coefficients. This implementation uses MATLAB butter(2,...,'bandpass'), the conventional MATLAB design-order interpretation; MATLAB's bandpass transformation doubles the lowpass prototype order, so the realized transfer function is fourth order. filtfilt applies it with zero phase. This is an explicit implementation convention, not a claim that the paper published these exact coefficients. If the supervisor intends a strictly second-order realized transfer function, the order interpretation should be confirmed before final reporting.
+**Filter-order note:** the paper says “second-order Butterworth” but does not publish filter coefficients. The article explicitly specifies a second-order Butterworth bandpass but does not publish coefficients. MATLAB's bandpass transformation doubles the lowpass prototype order; therefore `butter(1,...,'bandpass')` produces a second-order designed bandpass transfer function. `filtfilt` applies it forward and backward to obtain zero-phase output. The design order is recorded separately from the zero-phase application.
 
 ## Heart-rate calculation
 
