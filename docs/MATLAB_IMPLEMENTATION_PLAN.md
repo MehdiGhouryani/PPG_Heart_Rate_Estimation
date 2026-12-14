@@ -87,8 +87,9 @@ A held-out peak-level evaluation dataset is still required for SE/+P. CapnoBase 
 - [x] Integrated result export implemented.
 - [x] Manual source review of function wiring, indexing, and empty-detection handling.
 - [x] Add automatic core calculation checks to the main run.
-- [ ] First integrated MATLAB run and review of actual outputs (deferred until the user is ready).
-- [ ] Review actual plots and measured results; adjust selected channel only based on evidence.
+- [x] Full six-channel workflow and core tests passed in MATLAB R2021a GitHub Actions.
+- [x] Review CI figures and channel-level HR diagnostics; pleth_2 had the lowest HR MAE/RMSE on the starter record.
+- [ ] User performs the local MATLAB run after implementation is finalized.
 
 ## Execution
 
@@ -98,4 +99,4 @@ From the repository root:
 run('matlab/main.m')
 ~~~
 
-MATLAB R2019b or newer is required for the import-options API; the startup preflight checks the release and required functions. MATLAB Signal Processing Toolbox is required for butter and filtfilt. Runtime execution has not yet been performed; do not treat the current code as runtime-validated until the user runs the completed project.
+MATLAB R2019b or newer is required for the import-options API; the startup preflight checks the release and required functions. MATLAB Signal Processing Toolbox is required for butter and filtfilt. The complete workflow has passed in MATLAB R2021a GitHub Actions. A local user run remains pending; the CI result artifact contains the generated figures and CSV/MAT outputs.
