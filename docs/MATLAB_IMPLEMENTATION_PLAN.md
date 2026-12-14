@@ -73,7 +73,8 @@ ECG R-R intervals are an indirect HR reference only. Comparing HR over aligned 1
 - [x] Paper-based PPG systolic-peak detector implemented.
 - [x] PPG/ECG interval heart-rate estimation implemented.
 - [x] HR-level window comparison implemented.
-- [x] Integrated entry point and result export implemented.
+- [x] Integrated entry point runs the detector on all six PPG channels and exports HR-level channel diagnostics; detailed plots remain limited to the configured channel.
+- [x] Integrated result export implemented.
 - [x] Manual source review of function wiring, indexing, and empty-detection handling.
 - [x] Add automatic core calculation checks to the main run.
 - [ ] First integrated MATLAB run and review of actual outputs (deferred until the user is ready).
