@@ -1,80 +1,69 @@
 # PPG-Based Heart Rate Estimation Using MATLAB
 
-> **Project progress:** see the authoritative [PROJECT_MASTER.md](PROJECT_MASTER.md) for verified research, technical decisions, current status, blockers, and the phase-by-phase checklist. Update it after every material change.
+A compact MATLAB workflow for PPG systolic-peak detection and heart-rate estimation.
 
-A small MATLAB project for estimating heart rate from photoplethysmography (PPG) signals by detecting systolic peaks, calculating beat-to-beat intervals, and evaluating detections against suitable reference annotations.
+**Current progress and technical decisions:** see the single project tracker, [PROJECT_MASTER.md](PROJECT_MASTER.md).
 
-## Project objective
+## Objective
 
-The project follows a simple three-stage workflow:
+1. Load and inspect PPG channels; plot signals against time in seconds.
+2. Implement the Event-Related Moving Averages with Dynamic Threshold method from Elgendi et al. (2013).
+3. Detect PPG systolic peaks, calculate BPM, and compare PPG-derived HR with ECG-derived HR where appropriate.
 
-1. **Dataset:** load PPG recordings and available reference annotations, then plot signals against **time in seconds**.
-2. **Algorithm:** implement a systolic-peak detection method and document its processing steps in a detailed flowchart.
-3. **Evaluation:** compare detections with appropriate reference annotations, calculate evaluation metrics, and estimate heart rate in BPM.
+## Dataset
 
-## Selected starter dataset
+The starter record is s1_sit.csv from the [PhysioNet Pulse Transit Time PPG Dataset](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/). It contains six PPG channels and ECG at 500 Hz.
 
-The initial record is s1_sit.csv from the open-access [Pulse Transit Time PPG Dataset on PhysioNet](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/). It contains 254,026 rows, 20 columns, six PPG channels, ECG, and an ECG R-peak annotation column. The PPG and ECG sampling frequency is 500 Hz.
+**Annotation limitation:** the CSV peaks column marks ECG R peaks, not PPG systolic peaks. It is suitable for an indirect heart-rate-level comparison, not for PPG peak-level TP/FP/FN, Sensitivity, or Positive Predictivity.
 
-**Important:** the CSV peaks column marks ECG R peaks, not PPG systolic peaks. It supports preliminary loading, plotting, and ECG-derived reference heart-rate inspection; it is not ground-truth annotation for PPG systolic-peak detection.
+Dataset source, license, and details: [data/README.md](data/README.md).
 
-The supplied CSV was inspected locally and committed at [data/raw/s1_sit.csv](data/raw/s1_sit.csv). See [data/README.md](data/README.md) for its source, license, citation, and limitations.
+## Run
 
-## MATLAB program plan
+From the repository root, in MATLAB:
 
-The program has a separate analysis and phased implementation plan: [MATLAB_IMPLEMENTATION_PLAN.md](docs/MATLAB_IMPLEMENTATION_PLAN.md). Review this before extending the MATLAB code.
-
-## First MATLAB run
-
-1. Download s1_sit.csv from the PhysioNet page linked above.
-2. Place it in data/raw/s1_sit.csv.
-3. Run the following in MATLAB from the repository root:
-
-```matlab
+~~~matlab
 run('matlab/main.m')
-```
+~~~
 
-The first script plots the selected PPG channel against time in seconds and plots ECG with its R-peak annotations in a separate subplot.
+The script configuration at the top of main.m controls the PPG channel, displayed time segment, and HR comparison window. MATLAB Signal Processing Toolbox is required.
 
-## Main reference method
-
-The initial algorithm study follows the event-related moving-average method described by Elgendi et al. (2013). The paper's reported optimized settings include a zero-phase second-order Butterworth bandpass filter from 0.5 to 8 Hz, moving-average windows of 111 ms and 667 ms, and an offset coefficient of 0.02. These settings will be applied only after confirming compatibility with the selected signal and sampling frequency.
+The complete workflow saves figures, CSV summaries, and a MAT results file in results/.
 
 ## Repository structure
 
-```text
+~~~text
 PPG_Heart_Rate_Estimation/
+├── PROJECT_MASTER.md
 ├── README.md
-├── .gitignore
 ├── data/
 │   ├── README.md
-│   └── raw/
+│   └── raw/s1_sit.csv
 ├── docs/
-│   ├── MATLAB_IMPLEMENTATION_PLAN.md
 │   ├── ALGORITHM.md
+│   ├── MATLAB_IMPLEMENTATION_PLAN.md
 │   ├── PAPER_REFERENCE_GUIDE.md
 │   └── PROJECT_PLAN.md
 └── matlab/
-    ├── README.md
-    └── main.m
-```
+    ├── main.m
+    └── functions/
+        ├── loadPPGRecord.m
+        ├── detectSystolicPeaks.m
+        ├── estimateHeartRate.m
+        ├── compareHeartRate.m
+        └── plotProjectResults.m
+~~~
 
 ## Current status
 
-- [x] Initial project scope documented
-- [x] Supervisor requirements transcribed and organized
-- [x] Reference paper reviewed and algorithm flowchart documented
-- [x] Starter CSV received and inspected locally
-- [x] Basic MATLAB data-loading and plotting script added (one provisional PPG channel + separate ECG plot)
-- [x] CSV dataset committed to the GitHub repository
-- [ ] Complete six-channel inspection and selectable time-window visualization
-- [ ] Complete reusable loader and static/unit checks
-- [ ] Run and verify the integrated MATLAB program (deferred until the project is complete, per user preference)
-- [ ] Implement PPG systolic-peak detection
-- [ ] Obtain or define valid PPG systolic-peak reference annotations
-- [ ] Calculate PPG-derived BPM and evaluate detection
+- [x] Starter dataset audit and project scope.
+- [x] Reference Method IV / Algorithm IV checked against the article text and pseudocode.
+- [x] Compact MATLAB pipeline implemented.
+- [x] Channel overview, detection diagnostics, HR comparison, and result export implemented.
+- [ ] Static code review and compatibility checks.
+- [ ] First full MATLAB run and review of actual outputs.
 
-No PPG peak-detection performance result is claimed at this stage.
+**Runtime validation is pending. No measured PPG detection performance is claimed.**
 
 ## References
 
