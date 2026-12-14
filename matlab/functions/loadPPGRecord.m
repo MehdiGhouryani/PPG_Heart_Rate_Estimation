@@ -12,9 +12,6 @@ end
 
 ppgChannels = {'pleth_1','pleth_2','pleth_3', ...
                'pleth_4','pleth_5','pleth_6'};
-sensorSites = {'Distal phalanx';'Distal phalanx';'Distal phalanx'; ...
-               'Proximal phalanx';'Proximal phalanx';'Proximal phalanx'};
-wavelengths = {'Red';'Infrared';'Green';'Red';'Infrared';'Green'};
 required = [ppgChannels, {'ecg','peaks'}];
 
 opts = detectImportOptions(filePath);
@@ -51,8 +48,6 @@ end
 record = struct();
 record.ppg = ppg;
 record.ppgChannels = ppgChannels;
-record.ppgSensorSite = sensorSites;
-record.ppgWavelength = wavelengths;
 record.ecg = ecg(:);
 record.ecgRPeakIndices = find(peakLabels == 1);
 record.Fs = Fs;
