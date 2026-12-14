@@ -1,14 +1,21 @@
 # MATLAB Implementation
 
-MATLAB source files will be added here after the real dataset and annotation formats have been inspected.
+## First step: load and visualize the selected record
 
-Planned implementation order:
+1. Download s1_sit.csv from the [PhysioNet dataset page](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/).
+2. Place it at data/raw/s1_sit.csv.
+3. Open the repository folder in MATLAB.
+4. Run:
 
-1. Load one PPG recording and its sampling frequency.
-2. Load its reference annotations.
-3. Plot the signal against time in seconds and overlay annotations.
-4. Implement the documented event-related moving-average detector.
-5. Plot detected peaks and calculate BPM.
-6. Calculate TP, FP, FN, Sensitivity, and Positive Predictivity when annotations are available.
+```matlab
+run('matlab/main.m')
+```
 
-Keep the implementation small and divided into functions only where that makes the workflow clearer. See [../docs/ALGORITHM.md](../docs/ALGORITHM.md).
+The script loads the selected PPG channel, derives a relative time axis from the 500 Hz sampling frequency, and plots:
+
+- PPG waveform against time in seconds.
+- ECG waveform with the supplied ECG R-peak annotations.
+
+The ECG annotations are not PPG systolic-peak annotations. The script does not claim to detect PPG peaks or produce validated PPG-based heart-rate results yet.
+
+Change ppgChannel near the top of main.m to inspect another PPG channel.
