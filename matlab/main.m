@@ -29,6 +29,7 @@ cfg.algorithm = struct( ...
 %% Load and validate the dataset
 addpath(fullfile(projectRoot,'matlab','functions'));
 addpath(fullfile(projectRoot,'tests'));
+checkProjectEnvironment();
 run_tests();
 record = loadPPGRecord(cfg.dataFile,cfg.Fs);
 
