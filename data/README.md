@@ -20,6 +20,10 @@ License: Open Data Commons Open Database License (ODbL) v1.0. Retain attribution
 - Observed missing values: none in the supplied record
 - Sample-derived duration: approximately 508.05 seconds
 
+## Sampling-rate note
+
+The PhysioNet hardware overview states 1000 Hz for the MAX30101 multi-LED configuration, while the CSV channel specification lists the PPG channels at 500 Hz. The `s1_sit` WFDB header also reports 500 Hz and 254,026 samples. This MATLAB workflow uses 500 Hz for the distributed CSV record; retain this source discrepancy in the report rather than describing the sensor's hardware rate as the CSV sampling rate.
+
 ## Important interpretation
 
 The peaks column marks **ECG R peaks**, not PPG systolic peaks. It is plotted on the ECG trace only. ECG R-R intervals can be used for a preliminary HR-level comparison, but not as PPG peak-detection ground truth.
