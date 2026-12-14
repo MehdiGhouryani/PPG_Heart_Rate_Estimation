@@ -1,225 +1,73 @@
-# Reference Algorithm and Flowchart
+# Event-Related Moving-Average Detector
 
-## 1. Selected method
+## Source and scope
 
-The selected method is **Event-Related Moving Averages with Dynamic Threshold**, described in the reference paper's Method IV section and Algorithm IV pseudocode.
+Primary source: Elgendi et al. (2013), Method IV and Table 2, Algorithm IV: https://doi.org/10.1371/journal.pone.0076585
 
-The method has three broad parts:
+The paper's method section and pseudocode call this **Method IV / Algorithm IV**. Figure 8 and parts of the results discussion label it Method VI; this is an inconsistency in the article. This project identifies the method by its full name.
 
-1. Pre-processing: bandpass filtering, clipping, and squaring.
-2. Feature extraction: two event-related moving averages and candidate-block generation.
-3. Classification: dynamic thresholding, block-width rejection, and systolic-peak selection.
+## Verified processing sequence
 
-The paper's Figure 8 caption and some results captions use the label "Method VI", while the section and pseudocode use "Method IV". The method name and Algorithm IV pseudocode are used here to avoid that naming inconsistency.
+1. Apply a zero-phase Butterworth bandpass to the input PPG (0.5–8 Hz).
+2. Clip the filtered signal at zero: \(z[n]=\max(s[n],0)\).
+3. Square the clipped signal: \(q[n]=z[n]^2\).
+4. Compute centered moving averages of \(q[n]\):
+   - \(MA_{peak}\), using the systolic-duration window \(W_1=111\) ms.
+   - \(MA_{beat}\), using the beat-duration window \(W_2=667\) ms.
+5. Compute \(\bar q=\operatorname{mean}(q)\), \(\alpha=\beta\bar q\), with \(\beta=0.02\).
+6. Form the dynamic threshold \(THR_1[n]=MA_{beat}[n]+\alpha\).
+7. Mark samples for which \(MA_{peak}[n]>THR_1[n]\), then group consecutive marked samples into blocks.
+8. Set \(THR_2=W_1\). Accept a block when its width is greater than or equal to \(W_1\); reject narrower blocks.
+9. For each accepted block, select the index of the maximum value within that block. Table 2 names the input as PPG_signal; this implementation therefore selects the maximum of the input PPG within each accepted block.
+10. Return the detected systolic-peak sample indices.
 
-## 2. Detailed flowchart
+The sequence above follows the article's Method IV text and Table 2 pseudocode (PDF pages 3–6). The moving-average equations are centered windows. The block width is counted inclusively as end - start + 1.
 
-~~~mermaid
-flowchart TD
-    A([Start]) --> B[Select PPG recording]
-    B --> C[Load signal, sampling frequency, and reference annotations]
-    C --> D[Create time vector: t = (0:N-1)/Fs]
-    D --> E[Plot PPG against time in seconds]
-    E --> F[Overlay reference annotations when available]
-    F --> G[Second-order Butterworth bandpass filter: 0.5-8 Hz]
-    G --> H[Zero-phase filtering]
-    H --> I[Clip negative values: keep filtered signal above zero]
-    I --> J[Square clipped signal]
-    J --> K[Moving average MApeak: 111 ms]
-    J --> L[Moving average MAbeat: 667 ms]
-    J --> M[Calculate mean of squared clipped signal]
-    M --> N[Offset: alpha = 0.02 x mean]
-    L --> O[Dynamic threshold: THR1 = MAbeat + alpha]
-    K --> P{MApeak > THR1?}
-    O --> P
-    P -- Yes --> Q[Mark candidate samples]
-    P -- No --> R[Outside candidate block]
-    Q --> S[Group consecutive candidate samples into blocks]
-    R --> S
-    S --> T{Block width >= W1?}
-    T -- No --> U[Reject block as noise]
-    T -- Yes --> V[Select maximum within accepted block]
-    U --> W[Collect detected peak indices]
-    V --> W
-    W --> X[Convert peak indices to times]
-    X --> Y[Calculate IBI and BPM]
-    Y --> Z{Reference annotations available?}
-    Z -- No --> AA[Report detections and BPM only]
-    Z -- Yes --> AB[Match peaks within +/- 50 ms]
-    AB --> AC[Count TP, FP, and FN]
-    AC --> AD[Calculate SE and +P]
-    AA --> AE[Plot detected peaks and save results]
-    AD --> AE
-    AE --> AF([End])
-~~~
+## Parameters and conversion for the supplied record
 
-## 3. Step-by-step algorithm
+| Parameter | Paper setting | MATLAB setting |
+|---|---:|---:|
+| Sampling frequency | 367 Hz in paper dataset | 500 Hz in selected PhysioNet record |
+| Bandpass | 0.5–8 Hz | 0.5–8 Hz |
+| Butterworth order | Second-order, zero-phase | Second-order bandpass via butter(1,...) + filtfilt |
+| W1 | 111 ms | 55 samples |
+| W2 | 667 ms | 333 samples |
+| beta | 0.02 | 0.02 |
+| Block acceptance | width >= W1 | inclusive sample width >= 55 |
 
-### Step 1 — Input and time axis
+The window lengths are recalculated from duration and the actual sampling frequency, then rounded to the nearest odd number. At 500 Hz, the exact products are 55.5 and 333.5 samples; ties are resolved toward the lower odd value (55 and 333). The paper's 367 Hz sample counts must not be reused.
 
-Inputs:
+**Filter-order note:** MATLAB's butter(n,...,'bandpass') doubles the prototype order for a bandpass design. The implementation uses n=1 to produce a second-order bandpass transfer function, consistent with the paper's stated second-order filter. filtfilt applies it with zero phase.
 
-- PPG signal vector
-- Sampling frequency Fs
-- Optional reference systolic-peak annotations
+## Heart-rate calculation
 
-For a signal containing N samples, use:
+For detected peak indices p and sampling frequency Fs:
 
-t[n] = (n-1)/Fs
+\[
+t_p=(p-1)/F_s,\qquad IBI=\operatorname{diff}(t_p),\qquad HR=60/IBI.
+\]
 
-In MATLAB, the horizontal axis must be time in seconds, not sample number.
+The project also reports \(60/\operatorname{mean}(IBI)\) and the median interval BPM. These are project-level heart-rate outputs; the cited paper focuses on systolic-peak detection.
 
-The paper's recordings were sampled at 367 Hz. This value must only be used when working with data that actually have that sampling frequency.
+## Evaluation and annotation limits
 
-### Step 2 — Bandpass filtering
+The paper compares detected PPG systolic peaks with physician-annotated PPG systolic peaks using a ±50 ms matching range. It defines:
 
-The paper specifies a **zero-phase, second-order Butterworth bandpass filter from 0.5 to 8 Hz**.
+- \(SE=TP/(TP+FN)\)
+- \(+P=TP/(TP+FP)\)
+- Table 3's overall score is the average of SE and +P, not conventional classification accuracy.
 
-The purpose is to reduce baseline wander and high-frequency components that do not contribute to systolic-peak detection.
+The supplied s1_sit.csv annotation column marks **ECG R peaks**, not PPG systolic peaks. Consequently:
 
-For MATLAB, the intended zero-phase operation is typically implemented with filtfilt after designing the Butterworth filter. The filter order and cutoff frequencies must remain explicit in the code.
+- ECG R peaks are plotted on the ECG trace only.
+- ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level.
+- ECG R peaks are not used as PPG peak ground truth; no PPG peak-level TP, FP, FN, SE, or +P is claimed.
 
-### Step 3 — Clipping
+## Paper locations
 
-Keep only the part of the filtered signal above zero:
-
-z[n] = max(filtered[n], 0)
-
-This is the clipped signal described in the paper.
-
-### Step 4 — Squaring
-
-Square the clipped signal:
-
-q[n] = z[n]^2
-
-The paper explains that this emphasizes the larger systolic-wave differences relative to smaller diastolic-wave and noise variations.
-
-### Step 5 — Two moving averages
-
-Calculate two moving averages of the squared signal:
-
-- MApeak: emphasizes the systolic-peak region.
-- MAbeat: emphasizes the broader beat region and is used to form the dynamic threshold.
-
-The optimized durations reported in the paper are:
-
-| Parameter | Duration | Role |
-|---|---:|---|
-| W1 | 111 ms | Systolic-peak window |
-| W2 | 667 ms | Approximate heartbeat window |
-
-The paper rounds window lengths to the nearest odd number of samples.
-
-For Fs = 367 Hz:
-
-- W1 = round-to-odd(0.111 × 367) = 41 samples
-- W2 = round-to-odd(0.667 × 367) = 245 samples
-
-For any other sampling frequency, calculate the sample counts again from the durations; do not reuse 41 and 245 blindly.
-
-### Step 6 — Dynamic threshold
-
-Calculate the mean of the squared clipped signal:
-
-mu = mean(q)
-
-The paper's optimized offset coefficient is:
-
-beta = 0.02
-
-Then:
-
-alpha = beta × mu
-
-The first threshold is:
-
-THR1[n] = MAbeat[n] + alpha
-
-### Step 7 — Candidate blocks
-
-Compare the first moving average against the dynamic threshold:
-
-MApeak[n] > THR1[n]
-
-Consecutive samples satisfying this condition form candidate blocks. Record the start and end of each continuous block.
-
-### Step 8 — Reject blocks that are too narrow
-
-The paper defines the second threshold as:
-
-THR2 = W1
-
-Reject candidate blocks whose width is less than THR2. Blocks with width greater than or equal to THR2 are retained as potential systolic-peak regions.
-
-### Step 9 — Locate systolic peaks
-
-For each retained block, select the sample index of the maximum value within that block. The paper's pseudocode specifies the maximum within the block but does not explicitly name the exact signal vector used for this final maximum operation; this detail must be checked against the implementation and documented in the MATLAB code.
-
-The resulting indices are the detected systolic peaks.
-
-### Step 10 — Convert peaks to heart rate
-
-Convert peak indices to seconds:
-
-t_peak = (peak_index - 1) / Fs
-
-Calculate beat-to-beat intervals:
-
-IBI = diff(t_peak)
-
-Calculate interval heart rate:
-
-HR = 60 ./ IBI
-
-The mean heart rate for a recording can be reported as:
-
-meanHR = 60 / mean(IBI)
-
-These BPM calculations extend the paper's systolic-peak detector to meet the project objective.
-
-### Step 11 — Evaluation against annotations
-
-When reference annotations are available, match detected peaks to reference peaks within **±50 ms**, as specified by the paper.
-
-Use one-to-one matching so that a single reference peak cannot validate multiple detections.
-
-- TP: matched detected/reference peak pair
-- FP: unmatched detected peak
-- FN: unmatched reference peak
-
-Calculate:
-
-Sensitivity = TP / (TP + FN)
-
-Positive Predictivity = TP / (TP + FP)
-
-The paper's Table 3 defines its overall score as the average of Sensitivity and Positive Predictivity. Do not substitute the conventional classification-accuracy formula.
-
-## 4. Parameters from the paper
-
-| Parameter | Value | Source |
-|---|---:|---|
-| Filter | 2nd-order Butterworth, zero-phase | Method IV, p. 3 |
-| Bandpass | 0.5–8 Hz | Method IV, p. 3 |
-| W1 | 111 ms | Method IV, p. 4 |
-| W2 | 667 ms | Method IV, p. 5 |
-| Offset coefficient | 0.02 | Method IV, p. 5 |
-| Block width threshold | W1 | Algorithm IV, p. 6 |
-| Annotation matching tolerance | ±50 ms | Algorithm IV discussion, p. 6 |
-
-## 5. Where to verify each step in the paper
-
-| Project step | Paper location |
-|---|---|
-| Recording details and reference annotations | Materials and Methods — Data Collection, p. 2 |
-| Proposed method overview | Method IV, p. 3 |
-| Filter, clipping, and squaring | Method IV, pp. 3–4 |
-| Moving-average definitions | Method IV, pp. 4–5 |
-| Candidate blocks and thresholding | Method IV, pp. 5–6 |
-| Full pseudocode | Table 2, p. 6 |
-| Parameter optimization | Table 3, p. 7 |
-| Detection plots | Figures 10 and 11, pp. 8–10 |
-| Evaluation definitions and results | Table 4, p. 10 |
-
-Reference: [Elgendi et al. (2013), DOI: 10.1371/journal.pone.0076585](https://doi.org/10.1371/journal.pone.0076585)
+- Data collection and original study labels: PDF p. 2.
+- Method IV and filter/clipping/squaring: PDF pp. 3–4.
+- Moving-average definitions and dynamic threshold: PDF pp. 4–5.
+- Block rejection, peak selection, Table 2 pseudocode, and ±50 ms comparison: PDF p. 6.
+- Parameter optimization: Table 3, PDF p. 7.
+- Results and limitations: PDF pp. 8–11.
