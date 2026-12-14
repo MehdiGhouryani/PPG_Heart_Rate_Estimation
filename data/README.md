@@ -1,74 +1,59 @@
 # Dataset and Annotations
 
-## 1. Dataset described in the reference paper
+## Selected dataset record
 
-The paper describes a study-specific heat-stress PPG dataset associated with emergency responders and refers to it as the PPG-CBR responders in tropical conditions database.
+The initial project record is **s1_sit.csv** from the open-access Pulse Transit Time PPG Dataset (PhysioNet, version 1.1.0).
 
-Reported characteristics:
+- Dataset page: https://physionet.org/content/pulse-transit-time-ppg/1.1.0/
+- Dataset DOI: https://doi.org/10.13026/jpan-6n92
+- License: Open Data Commons Open Database License (ODbL) v1.0
+- Selected record: subject 1, sitting activity
+- Sampling frequency: 500 Hz for PPG and ECG
+- CSV columns: time, ECG, ECG R-peak annotation, six PPG channels, and auxiliary sensor channels
 
-| Item | Paper description |
-|---|---|
-| Participants | 40 emergency responders |
-| Recordings | 160 total recordings |
-| Measurement conditions | Before exercise and after exercise 1, 2, and 3 |
-| Recording duration | 20 seconds per recording |
-| Sampling frequency | 367 Hz |
-| Reference annotations | Systolic peaks annotated by an emergency physician |
-| Total beats reported | 5,071 |
+The supplied s1_sit.csv file was inspected locally:
 
-The article does not provide a direct public download link for the signal and annotation files. It also notes that a generally available database of PPG signals measured in tropical or post-heat-stress conditions was not available for broader comparison.
+| Property | Observed value |
+|---|---:|
+| File size | approximately 39.8 MB |
+| Rows | 254,026 |
+| Columns | 20 |
+| Missing values | 0 |
+| PPG channels | pleth_1 through pleth_6 |
+| ECG reference annotation column | peaks |
+| Annotated ECG R peaks | 613 |
 
-**Status:** the original recording and annotation files have not yet been confirmed as available for this project. Do not report results on this dataset until the actual files have been obtained and inspected.
+The time field is date-shifted. For consistent signal plots, derive relative time from the sample index and the documented 500 Hz sampling frequency:
 
-## 2. Local folder organization
+t = (0:N-1) / 500
 
-Keep actual data files in this directory, separated from MATLAB source code.
+This avoids relying on date/time strings as the plotting axis.
 
-Suggested organization:
+## Important annotation limitation
 
-~~~text
-data/
-├── README.md
-├── raw/
-│   └── original recording files
-└── processed/
-    └── optional prepared files
-~~~
+The CSV peaks column marks **ECG R peaks**, not systolic peaks in the PPG waveform. It can be used as an ECG-based reference for a preliminary heart-rate comparison, but it must not be presented as ground-truth PPG systolic-peak annotations.
 
-Raw recordings should not be committed to GitHub unless their redistribution rights and privacy status have been confirmed.
+The PPG systolic peaks must be detected from a selected PPG channel. A direct evaluation of PPG systolic-peak detection requires appropriate PPG annotations or a carefully documented ECG-to-PPG timing/matching procedure.
 
-## 3. Signal and annotation requirements
+## Selected PPG channel
 
-For each recording, the project needs:
+The initial MATLAB script uses pleth_2 (infrared PPG at the distal finger site) as the default channel. The channel is configurable in matlab/main.m; other PPG channels can be selected for visual inspection.
 
-- The PPG sample vector
-- Its actual sampling frequency
-- A recording identifier
-- Reference systolic-peak locations, when supplied
+## Local file location
 
-Annotation locations may be expressed as sample indices or timestamps, depending on the actual dataset. The loader must inspect and convert the real format correctly; no annotation convention is assumed at this stage.
+Place the downloaded CSV at:
 
-## 4. Required visualization
+data/raw/s1_sit.csv
 
-- Plot the PPG waveform with **time in seconds** on the horizontal axis.
-- Plot signal amplitude on the vertical axis, with the unit identified if provided by the dataset.
-- Overlay reference systolic peaks using a distinct marker and legend.
-- Allow different recordings to be selected and inspected.
-- Later, overlay algorithm-detected peaks with a separate marker.
+The raw dataset is not automatically included in Git operations by default. The repository documents the selected record and loader, while redistribution must comply with the dataset's ODbL v1.0 license and attribution requirements.
 
-For N samples and a known sampling frequency Fs, the time vector is:
+## Required visualization
 
-t = (0:N-1) / Fs
+- Plot the PPG waveform against time in seconds.
+- Plot ECG separately and mark its reference R peaks.
+- Keep ECG R-peak annotations visually distinct from any PPG peaks detected by the algorithm.
+- Allow the PPG channel to be changed.
 
-## 5. Dataset validation before implementation
+## Citation
 
-- [ ] Confirm the dataset source and permission to use it.
-- [ ] Inspect the actual file format.
-- [ ] Confirm the signal channel and units.
-- [ ] Confirm the sampling frequency for each recording.
-- [ ] Identify the annotation file associated with each recording.
-- [ ] Confirm whether annotations are sample indices or time values.
-- [ ] Check that annotation locations fall within the recording.
-- [ ] Confirm that the signal and annotation identifiers correspond.
-
-Until these checks are complete, the loader and plotting code should not assume a particular file format.
+Mehrgardt, P., Khushi, M., Poon, S., & Withana, A. (2022). *Pulse Transit Time PPG Dataset* (version 1.1.0). PhysioNet. https://doi.org/10.13026/jpan-6n92
