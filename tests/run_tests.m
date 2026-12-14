@@ -110,5 +110,5 @@ end
 assert(invalidComparisonRejected, ...
     'Mismatched HR interval and BPM vectors must be rejected.');
 
-fprintf('Core detector and heart-rate tests passed.\n');
+fprintf('Core detector, heart-rate, and peak-evaluation tests passed.\n');
 end
