@@ -1,5 +1,7 @@
 # PPG-Based Heart Rate Estimation Using MATLAB
 
+> **Project progress:** see the authoritative [PROJECT_MASTER.md](PROJECT_MASTER.md) for verified research, technical decisions, current status, blockers, and the phase-by-phase checklist. Update it after every material change.
+
 A small MATLAB project for estimating heart rate from photoplethysmography (PPG) signals by detecting systolic peaks, calculating beat-to-beat intervals, and evaluating detections against suitable reference annotations.
 
 ## Project objective
@@ -63,9 +65,11 @@ PPG_Heart_Rate_Estimation/
 - [x] Supervisor requirements transcribed and organized
 - [x] Reference paper reviewed and algorithm flowchart documented
 - [x] Starter CSV received and inspected locally
-- [x] Initial MATLAB data-loading and visualization script added
-- [x] Add the CSV binary file to the GitHub repository
-- [ ] Run and verify the MATLAB script on the user's MATLAB installation
+- [x] Basic MATLAB data-loading and plotting script added (one provisional PPG channel + separate ECG plot)
+- [x] CSV dataset committed to the GitHub repository
+- [ ] Complete six-channel inspection and selectable time-window visualization
+- [ ] Complete reusable loader and static/unit checks
+- [ ] Run and verify the integrated MATLAB program (deferred until the project is complete, per user preference)
 - [ ] Implement PPG systolic-peak detection
 - [ ] Obtain or define valid PPG systolic-peak reference annotations
 - [ ] Calculate PPG-derived BPM and evaluate detection
