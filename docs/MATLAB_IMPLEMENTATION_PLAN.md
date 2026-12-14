@@ -50,13 +50,13 @@ matlab/
 
 ## Outputs created by the completed run
 
-A compact core test script runs automatically before analysis. It checks a synthetic PPG train with pulses near both alpha-segment boundaries, three balanced detector segments, 500 Hz window conversion, known BPM calculations, identical-reference HR comparison, and empty-detection handling. The script writes to results/:
+A compact core test script runs automatically before analysis. It checks a synthetic PPG train with pulses near both alpha-segment boundaries, three balanced detector segments, 500 Hz window conversion, known BPM calculations, identical-reference HR comparison, flat-signal rejection, and empty-detection handling. The script writes to results/:
 
 - ppg_channel_overview.png
 - ppg_detection_detail.png
 - heart_rate_comparison.png
 - summary.csv
-- channel_comparison.csv (all six PPG channels; HR-level diagnostic only)
+- channel_comparison.csv (all six PPG channels; HR-level MAE/RMSE/bias diagnostic only)
 - hr_comparison.csv (configured detailed channel)
 - analysis_results.mat
 
