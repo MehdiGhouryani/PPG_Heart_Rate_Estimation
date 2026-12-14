@@ -28,9 +28,10 @@ if numel(ppg) < 3 * Fs
     error('At least three seconds of PPG data are required for stable filtering.');
 end
 
-% MATLAB butter() doubles the prototype order for a bandpass design.
-% A first-order prototype therefore produces a second-order bandpass.
-[b, a] = butter(1, [params.lowHz params.highHz] / (Fs/2), 'bandpass');
+% Follow the paper's second-order Butterworth design setting.
+% MATLAB's bandpass transformation yields a fourth-order transfer function
+% from a second-order lowpass prototype; filtfilt makes it zero-phase.
+[b, a] = butter(params.filterOrder, [params.lowHz params.highHz] / (Fs/2), 'bandpass');
 filtered = filtfilt(b, a, ppg);
 
 % Algorithm IV: clipping and squaring.
