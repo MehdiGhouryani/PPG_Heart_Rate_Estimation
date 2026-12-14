@@ -43,7 +43,7 @@ Verified sequence: zero-phase 0.5–8 Hz Butterworth bandpass (MATLAB butter(2) 
 
 Paper settings: W1=111 ms, W2=667 ms, beta=0.02. At 500 Hz, nearest-odd window sizes are 55 and 333 samples. The paper's PPG annotation matching tolerance is ±50 ms; it cannot be applied to the ECG R peaks in our starter record.
 
-Detailed mapping and filter-order interpretation: [docs/ALGORITHM.md](docs/ALGORITHM.md).
+Detailed mapping and filter-order interpretation: [docs/ALGORITHM.md](docs/ALGORITHM.md). The paper's “second-order” wording is not coefficient-level specific; the MATLAB implementation uses butter(2), whose realized bandpass transfer function is fourth order. Confirm the intended interpretation if the supervisor requires strict total order two.
 
 ## Compact code structure
 
