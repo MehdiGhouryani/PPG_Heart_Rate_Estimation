@@ -1,21 +1,19 @@
-# MATLAB Implementation
+# MATLAB Program
 
-## First step: load and visualize the selected record
+The complete analysis is launched from the repository root:
 
-1. Download s1_sit.csv from the [PhysioNet dataset page](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/).
-2. Place it at data/raw/s1_sit.csv.
-3. Open the repository folder in MATLAB.
-4. Run:
-
-```matlab
+~~~matlab
 run('matlab/main.m')
-```
+~~~
 
-The script loads the selected PPG channel, derives a relative time axis from the 500 Hz sampling frequency, and plots:
+Before the final run, check the configuration section at the top of main.m:
 
-- PPG waveform against time in seconds.
-- ECG waveform with the supplied ECG R-peak annotations.
+- cfg.ppgChannel: one of pleth_1 through pleth_6.
+- cfg.viewWindowSec: time interval shown in the detailed plots.
+- cfg.hrWindowSec: interval used for the PPG/ECG heart-rate comparison.
 
-The ECG annotations are not PPG systolic-peak annotations. The script does not claim to detect PPG peaks or produce validated PPG-based heart-rate results yet.
+The program loads the starter CSV, displays all six PPG channels, detects systolic peaks on the selected channel, estimates BPM, compares PPG-derived and ECG-derived HR over time windows, and saves figures/tables/MAT results under results/.
 
-Change ppgChannel near the top of main.m to inspect another PPG channel.
+**Dependency:** MATLAB Signal Processing Toolbox (butter, filtfilt).
+
+**Annotation limitation:** the CSV peaks column contains ECG R peaks, not PPG systolic-peak labels. The program therefore does not report PPG peak-level sensitivity or positive predictivity.
