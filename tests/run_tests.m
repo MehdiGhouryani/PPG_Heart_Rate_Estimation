@@ -11,7 +11,7 @@ assert(abs(knownHR.meanBpm - 60) < 1e-9, ...
 assert(abs(knownHR.medianBpm - 60) < 1e-9, ...
     'Median heart-rate calculation failed.');
 
-% Synthetic positive-going pulse train: 60 BPM for 17 beats.
+% Synthetic positive-going pulse train: 60 BPM for 22 beats.
 t = (0:1/Fs:25-1/Fs)';
 syntheticPpg = zeros(size(t));
 pulseTimes = 2:23;
