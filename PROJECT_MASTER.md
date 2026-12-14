@@ -21,7 +21,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Figures and result export | Implemented; manually reviewed |
 | Core detector/HR/peak-metric/input-validation tests | Added; awaiting MATLAB execution |
 | Full MATLAB execution | Not yet performed |
-| GitHub Actions CI | Not configured |
+| GitHub Actions CI | Configured; first run pending |
 | Review of real outputs and channel choice | Pending first full run |
 
 **Important:** code has been committed, but MATLAB has not been run. No runtime success, measured BPM result, or PPG peak-detection performance is claimed.
