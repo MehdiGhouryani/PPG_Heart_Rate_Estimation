@@ -11,6 +11,7 @@ No GUI, machine learning, mobile app, or unrelated feature is in scope.
 - Source: [PhysioNet Pulse Transit Time PPG Dataset v1.1.0](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/)
 - Starter record: data/raw/s1_sit.csv
 - 254,026 samples; 20 original columns; 500 Hz; six PPG channels; ECG; ECG R-peak markers.
+- The PhysioNet hardware overview mentions 1000 Hz for PPG multi-LED operation, but its CSV channel table and the `s1_sit` WFDB header report 500 Hz; this project uses 500 Hz for the CSV and records the discrepancy in data/README.md.
 - The peaks column marks ECG R peaks, not PPG systolic peaks.
 - The CSV time field is date-shifted and has a backward jump. Use t=(0:N-1)'/Fs.
 - Retain neutral channel names (pleth_1–pleth_6): the PhysioNet v1.1.0 page conflicts internally on red/infrared channel assignments.
