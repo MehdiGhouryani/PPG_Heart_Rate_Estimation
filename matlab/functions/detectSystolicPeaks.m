@@ -39,9 +39,10 @@ if N < 3 * Fs
     error('At least three seconds of PPG data are required for stable filtering.');
 end
 
-% The designed bandpass transfer function is second order.
 % MATLAB doubles the prototype order for bandpass designs.
-[b, a] = butter(1, [params.lowHz params.highHz] / (Fs/2), 'bandpass');
+prototypeOrder = params.filterOrder / 2;
+[b, a] = butter(prototypeOrder, ...
+    [params.lowHz params.highHz] / (Fs/2), 'bandpass');
 filtered = filtfilt(b, a, ppg);
 if any(~isfinite(filtered))
     error('Bandpass filtering produced non-finite values; check the signal scale.');
