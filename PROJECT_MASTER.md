@@ -32,7 +32,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 - ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level only. They are not PPG peak labels.
 - Do not report PPG peak-level TP/FP/FN, Sensitivity, or Positive Predictivity without PPG systolic-peak annotations.
 - Build time from sample index: t=(0:N-1)'/Fs. The CSV datetime field is unsuitable due to its date shift and backward jump.
-- Use neutral channel labels pleth_1–pleth_6; the dataset page's wavelength mapping is inconsistent.
+- Retain neutral channel labels pleth_1–pleth_6; the PhysioNet v1.1.0 page conflicts internally on red/infrared channel assignments, so wavelength labels are not inferred.
 - Dataset citation: Mehrgardt et al. (2022), DOI 10.13026/jpan-6n92. License: ODbL v1.0.
 
 ## Verified reference method
@@ -107,4 +107,5 @@ matlab/
 - Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
 - Independently sanity-checked the segmented detector logic with a synthetic 1 Hz pulse train in Python (22 expected detections and 60 BPM); this is not MATLAB runtime validation.
 - Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
+- Rechecked PhysioNet v1.1.0 metadata: its hardware and channel descriptions conflict on red/infrared assignments. Kept channel IDs neutral and removed unverified wavelength labels from the code.
 - MATLAB execution has deliberately not been performed; runtime validation remains pending.
