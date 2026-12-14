@@ -16,6 +16,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Paper Method IV / Algorithm IV review | Verified against article text and Table 2 |
 | MATLAB loader and six-channel overview | Implemented |
 | PPG detector | Implemented; manually reviewed |
+| Generic PPG peak evaluation metrics | Implemented; synthetic tests added |
 | BPM estimation and HR-level comparison | Implemented; manually reviewed |
 | Figures and result export | Implemented; manually reviewed |
 | Core detector/HR tests | Added; awaiting MATLAB execution |
