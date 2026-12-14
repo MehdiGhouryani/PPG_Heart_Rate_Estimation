@@ -28,7 +28,7 @@ Direct PPG peak evaluation requires PPG systolic-peak annotations or a separatel
 
 The CSV time field is date-shifted and contains a backward jump in the supplied record. MATLAB therefore derives relative time from sample index: t=(0:N-1)'/Fs.
 
-The dataset page has conflicting wavelength mappings for some PPG channel names. The program uses neutral channel labels only until the mapping is independently resolved.
+The PhysioNet v1.1.0 page contains conflicting red/infrared assignments: its hardware description maps infrared to pleth_1/pleth_4 and red to pleth_2/pleth_5, while its channel list reverses those assignments. The project therefore retains neutral channel names and does not infer wavelengths from the page.
 
 ## Local path
 
