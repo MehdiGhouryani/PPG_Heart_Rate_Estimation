@@ -81,10 +81,10 @@ This follows the handwritten project outline:
 
 ## 6. Completion checklist
 
-- [ ] Actual dataset files received and inspected
-- [ ] Sampling frequency and signal units confirmed
-- [ ] Annotation format and meaning confirmed
-- [ ] Data loader reads a selected recording
+- [x] Starter CSV received and inspected locally
+- [x] Starter record sampling frequency confirmed as 500 Hz; PPG channels are in arbitrary units
+- [x] CSV peaks column identified as ECG R-peak annotations (not PPG systolic annotations)
+- [x] Initial CSV loader and plotting script added; local MATLAB run still pending
 - [ ] Signal plot uses time in seconds
 - [ ] Reference annotations are overlaid correctly
 - [ ] Algorithm flowchart agrees with the paper
@@ -102,3 +102,8 @@ This follows the handwritten project outline:
 - The article describes a study-specific PPG-CBR dataset but does not provide a direct public download link for the signal and annotation files in the article. Dataset access remains an open prerequisite.
 - The paper uses inconsistent method labels in places: the section and pseudocode call the proposed detector Method IV / Algorithm IV, while some figure and results captions say Method VI. This project identifies the method by its name, **Event-Related Moving Averages with Dynamic Threshold**, and follows Algorithm IV's pseudocode.
 - The abstract and conclusion reverse the reported sensitivity and positive-predictivity values. Do not copy a headline result as a project result; use the table definitions and independently calculated metrics.
+
+
+## Starter dataset decision
+
+The supplied s1_sit.csv record is used for initial data-loading and visualization. It contains PPG channels and ECG R-peak annotations. Those annotations must not be treated as PPG systolic-peak ground truth. A valid PPG-peak evaluation requires suitable PPG annotations or a documented synchronization and matching strategy.
