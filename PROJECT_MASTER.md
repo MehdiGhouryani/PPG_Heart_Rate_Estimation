@@ -47,6 +47,9 @@ Detailed mapping and filter-order interpretation: [docs/ALGORITHM.md](docs/ALGOR
 ## Compact code structure
 
 ~~~text
+tests/
+└── run_tests.m
+
 matlab/
 ├── main.m
 └── functions/
