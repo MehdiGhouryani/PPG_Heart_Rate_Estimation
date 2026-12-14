@@ -38,7 +38,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 
 Elgendi et al. (2013), Method IV / Algorithm IV: [PLOS ONE article](https://doi.org/10.1371/journal.pone.0076585).
 
-Verified sequence: zero-phase 0.5–8 Hz Butterworth bandpass → clip at zero → square → centered moving averages → dynamic threshold → contiguous candidate blocks → reject blocks narrower than W1 → select the maximum input-PPG value in each accepted block.
+Verified sequence: zero-phase 0.5–8 Hz Butterworth bandpass (MATLAB butter(2) design setting) → clip at zero → square → centered moving averages → dynamic threshold → contiguous candidate blocks → reject blocks narrower than W1 → select the maximum input-PPG value in each accepted block.
 
 Paper settings: W1=111 ms, W2=667 ms, beta=0.02. At 500 Hz, nearest-odd window sizes are 55 and 333 samples. The paper's PPG annotation matching tolerance is ±50 ms; it cannot be applied to the ECG R peaks in our starter record.
 
