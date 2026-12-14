@@ -62,7 +62,7 @@ PPG_Heart_Rate_Estimation/
 - [x] Reference Method IV / Algorithm IV checked against the article text and pseudocode.
 - [x] Compact MATLAB pipeline implemented.
 - [x] Channel overview, detection diagnostics, HR comparison, and result export implemented.
-- [ ] Static code review and compatibility checks.
+- [x] Manual source review of indexing, empty detections, and main workflow.
 - [ ] First full MATLAB run and review of actual outputs.
 
 **Runtime validation is pending. No measured PPG detection performance is claimed.**
