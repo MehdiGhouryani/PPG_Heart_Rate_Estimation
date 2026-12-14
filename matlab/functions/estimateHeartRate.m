@@ -1,7 +1,7 @@
 function hr = estimateHeartRate(peakIndices, Fs)
 %ESTIMATEHEARTRATE Convert peak sample indices to IBI and BPM.
 
-if ~isscalar(Fs) || ~isfinite(Fs) || Fs <= 0
+if ~isnumeric(Fs) || ~isreal(Fs) || ~isscalar(Fs) || ~isfinite(Fs) || Fs <= 0
     error('Fs must be a positive finite scalar.');
 end
 if ~isempty(peakIndices) && ~isvector(peakIndices)
@@ -9,7 +9,7 @@ if ~isempty(peakIndices) && ~isvector(peakIndices)
 end
 
 peakIndices = double(peakIndices(:));
-if any(~isfinite(peakIndices)) || any(peakIndices < 1) || ...
+if ~isreal(peakIndices) || any(~isfinite(peakIndices)) || any(peakIndices < 1) || ...
         any(peakIndices ~= round(peakIndices)) || any(diff(peakIndices) <= 0)
     error('Peak indices must be positive, integer, and strictly increasing.');
 end
