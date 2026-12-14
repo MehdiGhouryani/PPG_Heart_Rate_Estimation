@@ -1,7 +1,8 @@
 function checkProjectEnvironment()
 %CHECKPROJECTENVIRONMENT Fail early when MATLAB dependencies are missing.
 
-required = {'readtable','table','writetable','movmean','butter','filtfilt'};
+required = {'readtable','table','writetable','movmean','butter','filtfilt', ...
+    'detectImportOptions','isfile','sgtitle'};
 missing = {};
 
 for k = 1:numel(required)
