@@ -1,94 +1,81 @@
-%% PPG Heart Rate Estimation - Dataset Inspection
-% First project step:
-%   1) Load one PhysioNet CSV record.
-%   2) Plot PPG against time in seconds.
-%   3) Plot ECG and its supplied R-peak annotations separately.
+%% PPG Heart Rate Estimation — Complete Analysis Entry Point
+% Run from the repository root:
+%   run('matlab/main.m')
 %
-% IMPORTANT:
-% The 'peaks' column contains ECG R-peak annotations, NOT PPG
-% systolic-peak annotations. This script does not yet detect PPG peaks.
+% The ECG "peaks" annotations are R peaks, not PPG systolic-peak labels.
+% Therefore, the comparison below is HR-level only; it is not a PPG
+% systolic-peak sensitivity/positive-predictivity evaluation.
 
 clear; clc; close all;
 
-%% Configuration
+%% Configuration — keep all user-adjustable settings here
 projectRoot = fileparts(fileparts(mfilename('fullpath')));
-dataFile = fullfile(projectRoot, 'data', 'raw', 's1_sit.csv');
+cfg.dataFile = fullfile(projectRoot,'data','raw','s1_sit.csv');
+cfg.resultsDir = fullfile(projectRoot,'results');
+cfg.Fs = 500;
+cfg.ppgChannel = 'pleth_2';       % Inspect overview; change to pleth_1 ... pleth_6 if needed
+cfg.viewWindowSec = [0 10];       % Signal detail shown in the diagnostic figure
+cfg.hrWindowSec = 10;             % Window size for PPG/ECG HR comparison
 
-Fs = 500;                  % PhysioNet record sampling frequency (Hz)
-ppgChannel = 'pleth_2';     % Provisional channel; inspect all six channels before final selection
+cfg.algorithm = struct( ...
+    'lowHz',0.5, ...
+    'highHz',8, ...
+    'filterOrder',2, ...
+    'w1Sec',0.111, ...
+    'w2Sec',0.667, ...
+    'beta',0.02);
 
-%% Check input file
-if ~isfile(dataFile)
-    error(['Dataset file not found: %s\n' ...
-        'Download s1_sit.csv from PhysioNet and place it in data/raw/.'], ...
-        dataFile);
+%% Load and validate the dataset
+addpath(fullfile(projectRoot,'matlab','functions'));
+record = loadPPGRecord(cfg.dataFile,cfg.Fs);
+
+channelIndex = find(strcmp(record.ppgChannels,cfg.ppgChannel),1);
+if isempty(channelIndex)
+    error('Unknown PPG channel "%s". Choose one of: %s', ...
+        cfg.ppgChannel,strjoin(record.ppgChannels,', '));
 end
+ppg = record.ppg(:,channelIndex);
 
-%% Load CSV
-opts = detectImportOptions(dataFile);
-opts.VariableNamingRule = 'preserve';
-T = readtable(dataFile, opts);
+%% Detect PPG systolic peaks and estimate heart rate
+[ppgPeakIndices, detector] = detectSystolicPeaks(ppg,cfg.Fs,cfg.algorithm);
+ppgHR = estimateHeartRate(ppgPeakIndices,cfg.Fs);
+ecgHR = estimateHeartRate(record.ecgRPeakIndices,cfg.Fs);
 
-requiredColumns = {'ecg', 'peaks', ppgChannel};
-missingColumns = setdiff(requiredColumns, T.Properties.VariableNames);
-if ~isempty(missingColumns)
-    error('Missing required CSV column(s): %s', strjoin(missingColumns, ', '));
+%% Compare heart rate over aligned time windows
+comparison = compareHeartRate(ppgHR,ecgHR,record.durationSec,cfg.hrWindowSec);
+
+%% Create figures and save reproducible outputs
+if ~exist(cfg.resultsDir,'dir')
+    mkdir(cfg.resultsDir);
 end
+plotProjectResults(record,channelIndex,detector,comparison, ...
+    cfg.viewWindowSec,cfg.resultsDir);
 
-ppg = double(T.(ppgChannel));
-ecg = double(T.ecg);
-rPeakMask = double(T.peaks) == 1;
+summary = table({cfg.ppgChannel},record.sampleCount,cfg.Fs, ...
+    record.durationSec,numel(ppgPeakIndices),ppgHR.meanBpm, ...
+    ppgHR.medianBpm,comparison.metrics.validWindowCount, ...
+    comparison.metrics.maeBpm,comparison.metrics.rmseBpm, ...
+    'VariableNames',{'PPG_Channel','Samples','Fs_Hz','Duration_s', ...
+    'Detected_PPG_Peaks','PPG_Mean_HR_BPM','PPG_Median_HR_BPM', ...
+    'Compared_Windows','HR_MAE_BPM','HR_RMSE_BPM'});
 
-%% Build a relative time axis from sample index
-% The CSV time field is date-shifted. Use Fs to ensure a monotonic
-% relative time axis suitable for signal visualization.
-N = height(T);
-timeSeconds = (0:N-1)' / Fs;
+writetable(summary,fullfile(cfg.resultsDir,'summary.csv'));
+writetable(comparison.windows,fullfile(cfg.resultsDir,'hr_comparison.csv'));
+save(fullfile(cfg.resultsDir,'analysis_results.mat'), ...
+    'cfg','summary','comparison','ppgPeakIndices','ppgHR','ecgHR','detector');
 
-rPeakIndices = find(rPeakMask);
-
-%% Basic dataset summary
-fprintf('\nPPG dataset record: s1_sit.csv\n');
-fprintf('Samples: %d\n', N);
-fprintf('Sampling frequency: %g Hz\n', Fs);
-fprintf('Duration: %.2f seconds\n', (N-1)/Fs);
-fprintf('PPG channel: %s\n', ppgChannel);
-fprintf('ECG R-peak annotations: %d\n', numel(rPeakIndices));
-
-if numel(rPeakIndices) >= 2
-    rrSeconds = diff(rPeakIndices) / Fs;
-    ecgReferenceHR = 60 ./ rrSeconds;
-    fprintf('Median ECG-derived reference HR: %.2f BPM\n', ...
-        median(ecgReferenceHR, 'omitnan'));
-end
-
-%% Plot PPG and ECG annotations in separate axes
-figure('Name', 'PPG Dataset Inspection', 'Color', 'w');
-
-subplot(2,1,1);
-plot(timeSeconds, ppg, 'b-', 'LineWidth', 0.8);
-grid on;
-xlabel('Time (seconds)');
-ylabel('PPG amplitude (a.u.)');
-title(sprintf('PPG Signal - %s', ppgChannel));
-
-subplot(2,1,2);
-plot(timeSeconds, ecg, 'k-', 'LineWidth', 0.8);
-hold on;
-if ~isempty(rPeakIndices)
-    plot(timeSeconds(rPeakIndices), ecg(rPeakIndices), ...
-        'rv', 'MarkerFaceColor', 'r', 'MarkerSize', 4);
-end
-hold off;
-grid on;
-xlabel('Time (seconds)');
-ylabel('ECG amplitude (a.u.)');
-title('ECG Signal with Reference R-Peak Annotations');
-legend('ECG', 'Annotated ECG R peaks', 'Location', 'best');
-
-sgtitle('Initial Dataset Inspection - s1_sit');
-
-%% Notes
-% - The ECG R peaks are shown only on the ECG subplot.
-% - PPG systolic-peak detection will be implemented as the next stage.
-% - Do not use the ECG 'peaks' column as PPG systolic-peak ground truth.
+%% Concise console report
+fprintf('\nPPG HEART-RATE ANALYSIS\n');
+fprintf('Record: %s\n',record.metadata.file);
+fprintf('Samples: %d | Fs: %.0f Hz | Duration: %.2f s\n', ...
+    record.sampleCount,cfg.Fs,record.durationSec);
+fprintf('Selected channel: %s\n',cfg.ppgChannel);
+fprintf('Detected PPG systolic peaks: %d\n',numel(ppgPeakIndices));
+fprintf('PPG median HR: %.2f BPM\n',ppgHR.medianBpm);
+fprintf('ECG median HR: %.2f BPM\n',ecgHR.medianBpm);
+fprintf('HR comparison: %d valid windows | MAE %.2f BPM | RMSE %.2f BPM\n', ...
+    comparison.metrics.validWindowCount, ...
+    comparison.metrics.maeBpm,comparison.metrics.rmseBpm);
+fprintf('Results saved in: %s\n',cfg.resultsDir);
+fprintf(['NOTE: ECG R peaks are not PPG systolic-peak annotations. ' ...
+    'No PPG peak-level sensitivity or positive predictivity is reported.\n\n']);
