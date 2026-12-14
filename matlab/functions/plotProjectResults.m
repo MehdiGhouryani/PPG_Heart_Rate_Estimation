@@ -111,7 +111,7 @@ hold off;
 grid on;
 xlabel('Time (seconds)');
 ylabel('Heart rate (BPM)');
-title('PPG-derived vs ECG-derived heart rate (window-level comparison)');
+title('PPG vs ECG Heart Rate (10-s Windows)');
 legend('PPG-derived HR','ECG-derived HR','Location','best');
 print(fig3,fullfile(outputDir,'heart_rate_comparison.png'),'-dpng','-r150');
 end
