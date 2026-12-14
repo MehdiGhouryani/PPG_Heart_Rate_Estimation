@@ -1,0 +1,29 @@
+name: MATLAB Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2021a
+          products: Signal_Processing_Toolbox
+
+      - name: Run core tests
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath('matlab/functions'); addpath('tests'); checkProjectEnvironment(); run_tests();
