@@ -10,7 +10,8 @@ required = {'readtable','table','writetable','movmean','butter','filtfilt', ...
 missing = {};
 
 for k = 1:numel(required)
-    if exist(required{k},'file') == 0 && exist(required{k},'builtin') == 0
+    if exist(required{k},'file') == 0 && exist(required{k},'builtin') == 0 && ...
+            exist(required{k},'class') == 0
         missing{end+1} = required{k}; %#ok<AGROW>
     end
 end
