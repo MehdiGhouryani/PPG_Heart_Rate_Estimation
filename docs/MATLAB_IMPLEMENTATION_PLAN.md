@@ -46,7 +46,7 @@ matlab/
 
 ## Outputs created by the completed run
 
-The script writes to results/:
+A compact core test script runs automatically before analysis. It checks known BPM calculations, identical-reference HR comparison, and empty-detection handling. The script writes to results/:
 
 - ppg_channel_overview.png
 - ppg_detection_detail.png
