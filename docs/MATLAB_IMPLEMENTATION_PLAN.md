@@ -27,6 +27,9 @@ The code selects the maximum absolute filtered-PPG amplitude within each accepte
 ## Compact code structure
 
 ~~~text
+tests/
+└── run_tests.m
+
 matlab/
 ├── main.m
 └── functions/
