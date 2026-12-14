@@ -68,7 +68,6 @@ threshold1 = zeros(N,1);
 candidateMask = false(N,1);
 peakIndices = zeros(0,1);
 acceptedBlocks = zeros(0,2);
-allBlocks = zeros(0,2);
 segmentAlpha = zeros(0,3);
 
 nSegments = ceil(N / segmentSamples);
@@ -123,7 +122,6 @@ for segmentIndex = 1:nSegments
             peakIndices(end+1,1) = globalPeak; %#ok<AGROW>
             acceptedBlocks(end+1,:) = [first last]; %#ok<AGROW>
         end
-        allBlocks(end+1,:) = [first last]; %#ok<AGROW>
     end
 end
 
@@ -137,7 +135,7 @@ out.maPeak = maPeak;
 out.maBeat = maBeat;
 out.threshold1 = threshold1;
 out.candidateMask = candidateMask;
-out.blocks = allBlocks;
+out.blocks = acceptedBlocks;
 out.acceptedBlocks = acceptedBlocks;
 out.peakIndices = peakIndices;
 out.window1Samples = W1;
