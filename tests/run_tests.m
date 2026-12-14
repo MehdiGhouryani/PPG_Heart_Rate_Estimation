@@ -1,15 +1,36 @@
 function run_tests()
-%RUN_TESTS Small dependency-free checks for HR calculations and edge cases.
+%RUN_TESTS Core checks for detector, BPM calculations, and edge cases.
 
 Fs = 500;
+
+% Known interval arithmetic.
 knownPeaks = [1; 501; 1001];
 knownHR = estimateHeartRate(knownPeaks, Fs);
-
 assert(abs(knownHR.meanBpm - 60) < 1e-9, ...
     'Mean heart-rate calculation failed.');
 assert(abs(knownHR.medianBpm - 60) < 1e-9, ...
     'Median heart-rate calculation failed.');
 
+% Synthetic positive-going pulse train: 60 BPM for 17 beats.
+t = (0:1/Fs:20-1/Fs)';
+syntheticPpg = zeros(size(t));
+pulseTimes = 2:18;
+for k = 1:numel(pulseTimes)
+    syntheticPpg = syntheticPpg + ...
+        exp(-0.5 * ((t-pulseTimes(k))/0.06).^2);
+end
+params = struct('lowHz',0.5,'highHz',8,'filterOrder',2, ...
+    'w1Sec',0.111,'w2Sec',0.667,'beta',0.02);
+[syntheticPeaks, diagnostics] = detectSystolicPeaks(syntheticPpg,Fs,params);
+syntheticHR = estimateHeartRate(syntheticPeaks,Fs);
+assert(diagnostics.window1Samples == 55 && diagnostics.window2Samples == 333, ...
+    'Moving-average windows were not converted to the expected 500 Hz sizes.');
+assert(abs(numel(syntheticPeaks)-numel(pulseTimes)) <= 1, ...
+    'Synthetic pulse detector count is outside the expected tolerance.');
+assert(abs(syntheticHR.medianBpm-60) < 3, ...
+    'Synthetic pulse train should produce approximately 60 BPM.');
+
+% Aligned HR comparison and empty-detection handling.
 sameReference = compareHeartRate(knownHR, knownHR, 2, 10);
 assert(sameReference.metrics.validWindowCount == 1, ...
     'Aligned HR comparison did not find the expected valid window.');
@@ -26,5 +47,5 @@ assert(emptyComparison.metrics.validWindowCount == 0 && ...
     isnan(emptyComparison.metrics.maeBpm), ...
     'Empty peak input should not produce fabricated comparison metrics.');
 
-fprintf('Core calculation tests passed.\n');
+fprintf('Core detector and heart-rate tests passed.\n');
 end
