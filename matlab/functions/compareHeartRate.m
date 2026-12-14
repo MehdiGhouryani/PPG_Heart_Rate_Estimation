@@ -3,10 +3,12 @@ function comparison = compareHeartRate(ppgHR, ecgHR, durationSec, windowSec)
 % ECG R peaks are a reference for HR-level comparison only; they are not
 % PPG systolic-peak ground truth.
 
-if nargin < 4 || ~isscalar(windowSec) || ~isfinite(windowSec) || windowSec <= 0
+if nargin < 4 || ~isnumeric(windowSec) || ~isreal(windowSec) || ...
+        ~isscalar(windowSec) || ~isfinite(windowSec) || windowSec <= 0
     error('windowSec must be a positive finite scalar.');
 end
-if ~isscalar(durationSec) || ~isfinite(durationSec) || durationSec <= 0
+if ~isnumeric(durationSec) || ~isreal(durationSec) || ...
+        ~isscalar(durationSec) || ~isfinite(durationSec) || durationSec <= 0
     error('durationSec must be a positive scalar.');
 end
 
