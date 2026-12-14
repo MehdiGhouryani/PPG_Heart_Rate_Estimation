@@ -39,9 +39,9 @@ if N < 3 * Fs
     error('At least three seconds of PPG data are required for stable filtering.');
 end
 
-% The paper specifies a zero-phase second-order Butterworth bandpass.
-% MATLAB's bandpass transformation makes butter(2) fourth order overall.
-[b, a] = butter(params.filterOrder, [params.lowHz params.highHz] / (Fs/2), 'bandpass');
+% The designed bandpass transfer function is second order.
+% MATLAB doubles the prototype order for bandpass designs.
+[b, a] = butter(1, [params.lowHz params.highHz] / (Fs/2), 'bandpass');
 filtered = filtfilt(b, a, ppg);
 if any(~isfinite(filtered))
     error('Bandpass filtering produced non-finite values; check the signal scale.');
@@ -121,6 +121,7 @@ out.window2Samples = W2;
 out.alphaBySegment = segmentAlpha;
 out.segmentDurationSec = params.segmentSec;
 out.filterOrder = params.filterOrder;
+out.realizedFilterOrder = numel(a)-1;
 out.bandpassHz = [params.lowHz params.highHz];
 end
 
