@@ -18,7 +18,7 @@ The paper's method section and pseudocode call this **Method IV / Algorithm IV**
 6. Form the dynamic threshold \(THR_1[n]=MA_{beat}[n]+\alpha\).
 7. Mark samples for which \(MA_{peak}[n]>THR_1[n]\), then group consecutive marked samples into blocks.
 8. Set \(THR_2=W_1\). Accept a block when its width is greater than or equal to \(W_1\); reject narrower blocks.
-9. For each accepted block, select the index of the maximum value of the squared, clipped filtered signal within that block. This keeps peak localization on the same transformed signal used to construct the candidate blocks.
+9. For each accepted block, select the index of the maximum absolute filtered-PPG amplitude within that block, following the paper's final peak-localization instruction. The squared, clipped signal is used for candidate-block generation; the filtered waveform is used to locate the systolic maximum.
 10. Return the detected systolic-peak sample indices.
 
 The sequence above follows the article's Method IV text and Table 2 pseudocode (PDF pages 3–6). The moving-average equations are centered windows. The block width is counted inclusively as end - start + 1.
