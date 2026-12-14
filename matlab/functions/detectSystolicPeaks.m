@@ -5,8 +5,7 @@ function [peakIndices, out] = detectSystolicPeaks(ppg, Fs, params)
 % maximum absolute filtered-PPG amplitude.
 %
 % Long records are split into near-equal segments around a target duration.
-% The local alpha
-% is calculated per core segment; moving averages use contextual samples
+% The local alpha is calculated per core segment; moving averages use contextual samples
 % on both sides to avoid artificial segment-edge effects.
 
 required = {'lowHz','highHz','filterOrder','w1Sec','w2Sec','beta','segmentSec'};
