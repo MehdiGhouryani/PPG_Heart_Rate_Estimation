@@ -2,9 +2,9 @@
 % Run from the repository root:
 %   run('matlab/main.m')
 %
-% The ECG "peaks" annotations are R peaks, not PPG systolic-peak labels.
-% Therefore, the comparison below is HR-level only; it is not a PPG
-% systolic-peak sensitivity/positive-predictivity evaluation.
+% The CSV "peaks" annotations are ECG R peaks, not PPG systolic-peak labels.
+% Therefore, comparison with ECG is HR-level only, not PPG peak-level
+% sensitivity / positive-predictivity evaluation.
 
 clear; clc; close all;
 
@@ -13,8 +13,8 @@ projectRoot = fileparts(fileparts(mfilename('fullpath')));
 cfg.dataFile = fullfile(projectRoot,'data','raw','s1_sit.csv');
 cfg.resultsDir = fullfile(projectRoot,'results');
 cfg.Fs = 500;
-cfg.ppgChannel = 'pleth_2';       % Inspect overview; change to pleth_1 ... pleth_6 if needed
-cfg.viewWindowSec = [0 10];       % Signal detail shown in the diagnostic figure
+cfg.ppgChannel = 'pleth_2';       % Channel used for detailed diagnostic plots
+cfg.viewWindowSec = [0 10];       % Time segment shown in diagnostic plots
 cfg.hrWindowSec = 10;             % Window size for PPG/ECG HR comparison
 
 cfg.algorithm = struct( ...
@@ -37,48 +37,94 @@ if isempty(channelIndex)
     error('Unknown PPG channel "%s". Choose one of: %s', ...
         cfg.ppgChannel,strjoin(record.ppgChannels,', '));
 end
-ppg = record.ppg(:,channelIndex);
 
-%% Detect PPG systolic peaks and estimate heart rate
-[ppgPeakIndices, detector] = detectSystolicPeaks(ppg,cfg.Fs,cfg.algorithm);
-ppgHR = estimateHeartRate(ppgPeakIndices,cfg.Fs);
+%% Run the same detector on all six channels for evidence-based inspection
+channelCount = numel(record.ppgChannels);
+detectedCounts = zeros(channelCount,1);
+medianHrByChannel = nan(channelCount,1);
+validWindowCounts = zeros(channelCount,1);
+maeByChannel = nan(channelCount,1);
+rmseByChannel = nan(channelCount,1);
+positiveEnergyFraction = nan(channelCount,1);
+
+selectedPeaks = [];
+selectedDetector = [];
+selectedPpgHR = [];
+selectedComparison = [];
+
 ecgHR = estimateHeartRate(record.ecgRPeakIndices,cfg.Fs);
 
-%% Compare heart rate over aligned time windows
-comparison = compareHeartRate(ppgHR,ecgHR,record.durationSec,cfg.hrWindowSec);
+for k = 1:channelCount
+    [channelPeaks, channelDetector] = detectSystolicPeaks( ...
+        record.ppg(:,k),cfg.Fs,cfg.algorithm);
+    channelHR = estimateHeartRate(channelPeaks,cfg.Fs);
+    channelComparison = compareHeartRate( ...
+        channelHR,ecgHR,record.durationSec,cfg.hrWindowSec);
+
+    detectedCounts(k) = numel(channelPeaks);
+    medianHrByChannel(k) = channelHR.medianBpm;
+    validWindowCounts(k) = channelComparison.metrics.validWindowCount;
+    maeByChannel(k) = channelComparison.metrics.maeBpm;
+    rmseByChannel(k) = channelComparison.metrics.rmseBpm;
+
+    totalFilteredEnergy = sum(channelDetector.filteredSignal.^2);
+    if totalFilteredEnergy > 0
+        positiveEnergyFraction(k) = ...
+            sum(channelDetector.clippedSignal.^2) / totalFilteredEnergy;
+    end
+
+    if k == channelIndex
+        selectedPeaks = channelPeaks;
+        selectedDetector = channelDetector;
+        selectedPpgHR = channelHR;
+        selectedComparison = channelComparison;
+    end
+end
+
+channelSummary = table(record.ppgChannels(:),detectedCounts, ...
+    medianHrByChannel,validWindowCounts,maeByChannel,rmseByChannel, ...
+    positiveEnergyFraction, ...
+    'VariableNames',{'PPG_Channel','Detected_PPG_Peaks', ...
+    'PPG_Median_HR_BPM','Valid_HR_Windows','HR_MAE_BPM', ...
+    'HR_RMSE_BPM','Positive_Energy_Fraction'});
 
 %% Create figures and save reproducible outputs
 if ~exist(cfg.resultsDir,'dir')
     mkdir(cfg.resultsDir);
 end
-plotProjectResults(record,channelIndex,detector,comparison, ...
-    cfg.viewWindowSec,cfg.resultsDir);
+plotProjectResults(record,channelIndex,selectedDetector, ...
+    selectedComparison,cfg.viewWindowSec,cfg.resultsDir);
 
 summary = table({cfg.ppgChannel},record.sampleCount,cfg.Fs, ...
-    record.durationSec,numel(ppgPeakIndices),ppgHR.meanBpm, ...
-    ppgHR.medianBpm,comparison.metrics.validWindowCount, ...
-    comparison.metrics.maeBpm,comparison.metrics.rmseBpm, ...
+    record.durationSec,numel(selectedPeaks),selectedPpgHR.meanBpm, ...
+    selectedPpgHR.medianBpm,selectedComparison.metrics.validWindowCount, ...
+    selectedComparison.metrics.maeBpm,selectedComparison.metrics.rmseBpm, ...
     'VariableNames',{'PPG_Channel','Samples','Fs_Hz','Duration_s', ...
     'Detected_PPG_Peaks','PPG_Mean_HR_BPM','PPG_Median_HR_BPM', ...
     'Compared_Windows','HR_MAE_BPM','HR_RMSE_BPM'});
 
 writetable(summary,fullfile(cfg.resultsDir,'summary.csv'));
-writetable(comparison.windows,fullfile(cfg.resultsDir,'hr_comparison.csv'));
+writetable(channelSummary,fullfile(cfg.resultsDir,'channel_comparison.csv'));
+writetable(selectedComparison.windows, ...
+    fullfile(cfg.resultsDir,'hr_comparison.csv'));
 save(fullfile(cfg.resultsDir,'analysis_results.mat'), ...
-    'cfg','summary','comparison','ppgPeakIndices','ppgHR','ecgHR','detector');
+    'cfg','summary','channelSummary','selectedComparison', ...
+    'selectedPeaks','selectedPpgHR','ecgHR','selectedDetector');
 
 %% Concise console report
 fprintf('\nPPG HEART-RATE ANALYSIS\n');
 fprintf('Record: %s\n',record.metadata.file);
 fprintf('Samples: %d | Fs: %.0f Hz | Duration: %.2f s\n', ...
     record.sampleCount,cfg.Fs,record.durationSec);
-fprintf('Selected channel: %s\n',cfg.ppgChannel);
-fprintf('Detected PPG systolic peaks: %d\n',numel(ppgPeakIndices));
-fprintf('PPG median HR: %.2f BPM\n',ppgHR.medianBpm);
+fprintf('Detailed channel: %s\n',cfg.ppgChannel);
+fprintf('Detected PPG systolic peaks: %d\n',numel(selectedPeaks));
+fprintf('PPG median HR: %.2f BPM\n',selectedPpgHR.medianBpm);
 fprintf('ECG median HR: %.2f BPM\n',ecgHR.medianBpm);
 fprintf('HR comparison: %d valid windows | MAE %.2f BPM | RMSE %.2f BPM\n', ...
-    comparison.metrics.validWindowCount, ...
-    comparison.metrics.maeBpm,comparison.metrics.rmseBpm);
+    selectedComparison.metrics.validWindowCount, ...
+    selectedComparison.metrics.maeBpm,selectedComparison.metrics.rmseBpm);
+fprintf('\nSix-channel diagnostic summary:\n');
+disp(channelSummary);
 fprintf('Results saved in: %s\n',cfg.resultsDir);
 fprintf(['NOTE: ECG R peaks are not PPG systolic-peak annotations. ' ...
-    'No PPG peak-level sensitivity or positive predictivity is reported.\n\n']);
+    'Channel-level HR agreement is diagnostic only, not PPG peak-level accuracy.\n\n']);
