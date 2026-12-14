@@ -15,7 +15,7 @@ projectRoot = fileparts(fileparts(mfilename('fullpath')));
 dataFile = fullfile(projectRoot, 'data', 'raw', 's1_sit.csv');
 
 Fs = 500;                  % PhysioNet record sampling frequency (Hz)
-ppgChannel = 'pleth_2';     % Default: infrared PPG, distal finger site
+ppgChannel = 'pleth_2';     % Provisional channel; inspect all six channels before final selection
 
 %% Check input file
 if ~isfile(dataFile)
