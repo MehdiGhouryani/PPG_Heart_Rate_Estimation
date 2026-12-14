@@ -58,6 +58,8 @@ matlab/
     ├── detectSystolicPeaks.m
     ├── estimateHeartRate.m
     ├── compareHeartRate.m
+    ├── evaluatePeakDetection.m
+    ├── compareHeartRate.m
     └── plotProjectResults.m
 ~~~
 
