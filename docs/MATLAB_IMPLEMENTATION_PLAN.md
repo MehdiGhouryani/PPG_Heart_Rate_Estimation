@@ -22,7 +22,7 @@ The reference method has been checked against Method IV and Table 2, Algorithm I
 
 For the 500 Hz starter record: 0.5–8 Hz zero-phase Butterworth bandpass using the paper's second-order design setting (MATLAB butter(2)); 111 ms / 667 ms centered moving-average windows become 55 / 333 samples using nearest-odd rounding; offset coefficient 0.02; accept candidate blocks whose inclusive width is at least W1.
 
-The code selects the maximum of the squared, clipped filtered signal within each accepted block, keeping localization consistent with the transformed signal used to create candidate blocks.
+The code selects the maximum absolute filtered-PPG amplitude within each accepted block, following the paper's final peak-localization instruction. The clipped-squared signal is used to generate candidate blocks.
 
 ## Compact code structure
 
