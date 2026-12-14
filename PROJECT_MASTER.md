@@ -70,8 +70,9 @@ matlab/
 - [x] Implement peak-to-BPM calculation and ECG/PPG HR comparison over aligned 10-second windows.
 - [x] Implement compact plots and CSV/MAT result export.
 - [x] Add core calculation checks and run them at startup.
-- [ ] Complete static review of all MATLAB files, indexing, edge cases, and dependencies.
-- [ ] Check consistency of documentation and run instructions.
+- [x] Manually review MATLAB source, indexing, empty-detection behavior, and pipeline wiring.
+- [x] Reconcile documentation, file structure, and run instructions.
+- [ ] Execute the integrated workflow and automatic core tests in MATLAB.
 - [ ] User performs the first full MATLAB run after implementation is ready.
 - [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
 
