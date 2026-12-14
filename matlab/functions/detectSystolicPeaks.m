@@ -56,7 +56,7 @@ threshold1 = maBeat + alpha;
 candidateMask = maPeak > threshold1;
 
 % Convert the binary candidate mask into inclusive [start, end] blocks.
-edges = diff([false; candidateMask; false]);
+edges = diff([0; double(candidateMask); 0]);
 blockStarts = find(edges == 1);
 blockEnds = find(edges == -1) - 1;
 blocks = [blockStarts blockEnds];
