@@ -20,7 +20,7 @@ for k = 1:numel(pulseTimes)
         exp(-0.5 * ((t-pulseTimes(k))/0.06).^2);
 end
 params = struct('lowHz',0.5,'highHz',8,'filterOrder',2, ...
-    'w1Sec',0.111,'w2Sec',0.667,'beta',0.02);
+    'w1Sec',0.111,'w2Sec',0.667,'beta',0.02,'segmentSec',10);
 [syntheticPeaks, diagnostics] = detectSystolicPeaks(syntheticPpg,Fs,params);
 syntheticHR = estimateHeartRate(syntheticPeaks,Fs);
 assert(diagnostics.window1Samples == 55 && diagnostics.window2Samples == 333, ...
