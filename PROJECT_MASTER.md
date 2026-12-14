@@ -51,6 +51,9 @@ Detailed mapping: [docs/ALGORITHM.md](docs/ALGORITHM.md). The paper specifies a 
 ## Compact code structure
 
 ~~~text
+.github/workflows/
+└── matlab-tests.yml
+
 tests/
 └── run_tests.m
 
@@ -87,7 +90,9 @@ matlab/
 - [x] Reconcile documentation, file structure, and run instructions.
 - [x] Identify CapnoBase as a candidate held-out PPG peak-label benchmark; do not use it for parameter tuning.
 - [ ] Confirm CapnoBase access/usage terms and add an evaluation adapter only after approval.
-- [x] Configure GitHub Actions to run core MATLAB tests on pushes, pull requests, and manual dispatch.\n- [ ] Confirm the first GitHub Actions run passes.\n- [ ] Execute the integrated six-channel workflow in MATLAB and review actual outputs.
+- [x] Configure GitHub Actions to run core MATLAB tests on pushes, pull requests, and manual dispatch.
+- [ ] Confirm the first GitHub Actions run passes.
+- [ ] Execute the integrated six-channel workflow in MATLAB and review actual outputs.
 - [ ] User performs the first full MATLAB run after implementation is ready.
 - [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
 
@@ -118,4 +123,5 @@ matlab/
 - Corrected the Butterworth bandpass to a second-order designed transfer function, matching the paper's stated order; added a regression assertion.
 - Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
 - An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median; this is not MATLAB runtime validation.
-- Added GitHub Actions CI using MATLAB R2021a and Signal Processing Toolbox; first run is pending.\n- MATLAB execution remains pending; no real-data detection metrics are claimed.
+- Added GitHub Actions CI using MATLAB R2021a and Signal Processing Toolbox; first run is pending.
+- MATLAB execution remains pending; no real-data detection metrics are claimed.
