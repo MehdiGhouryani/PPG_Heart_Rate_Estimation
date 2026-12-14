@@ -19,9 +19,10 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Generic PPG peak evaluation metrics | Implemented; synthetic tests added |
 | BPM estimation and HR-level comparison | Implemented; manually reviewed |
 | Figures and result export | Implemented; manually reviewed |
-| Core detector/HR/peak-metric/input-validation tests | Added; awaiting MATLAB execution |
+| Core detector/HR/peak-metric/input-validation tests | Passed in MATLAB R2021a CI |
+| Full six-channel MATLAB workflow | CI configured; first integration run pending |
 | Full MATLAB execution | Not yet performed |
-| GitHub Actions CI | Configured; first run pending |
+| GitHub Actions CI | Core tests passed; full-analysis CI configured |
 | Review of real outputs and channel choice | Pending first full run |
 
 **Important:** code has been committed, but MATLAB has not been run. No runtime success, measured BPM result, or PPG peak-detection performance is claimed.
@@ -93,8 +94,9 @@ matlab/
 - [x] Identify CapnoBase as a candidate held-out PPG peak-label benchmark; do not use it for parameter tuning.
 - [ ] Confirm CapnoBase access/usage terms and add an evaluation adapter only after approval.
 - [x] Configure GitHub Actions to run core MATLAB tests on pushes, pull requests, and manual dispatch.
-- [ ] Confirm the first GitHub Actions run passes.
-- [ ] Execute the integrated six-channel workflow in MATLAB and review actual outputs.
+- [x] Pass the core MATLAB test suite on MATLAB R2021a with Signal Processing Toolbox.
+- [x] Extend CI to run the full six-channel analysis and upload generated results.
+- [ ] Review the first integrated CI run and its output artifacts.
 - [ ] User performs the first full MATLAB run after implementation is ready.
 - [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
 
@@ -125,5 +127,6 @@ matlab/
 - Corrected the Butterworth bandpass to a second-order designed transfer function, matching the paper's stated order; added a regression assertion.
 - Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
 - An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median; this is not MATLAB runtime validation.
-- Added GitHub Actions CI using MATLAB R2021a and Signal Processing Toolbox; first run is pending.
+- Core tests passed in MATLAB R2021a CI with Signal Processing Toolbox.
+- Extended CI to execute the full six-channel analysis headlessly and upload result artifacts; first integrated run is pending.
 - MATLAB execution remains pending; no real-data detection metrics are claimed.
