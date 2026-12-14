@@ -1,0 +1,26 @@
+# MATLAB generated files
+*.asv
+*.m~
+*.mat~
+*.mex*
+slprj/
+codegen/
+*.slxc
+
+# MATLAB editor / workspace files
+*.mlappinstall
+*.mldatx
+
+# Local datasets and generated results
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+results/*
+!results/.gitkeep
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
