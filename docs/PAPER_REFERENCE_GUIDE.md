@@ -10,7 +10,7 @@ Use this guide when reviewing the original article with the supervisor. The page
 
 | PDF page | Highlight / mark | Why it matters to this project |
 |---|---|---|
-| 2 | Data Collection: sampling frequency (367 Hz), 20-second recordings, and physician annotation of systolic peaks | Defines the signal timing and the reference labels needed for evaluation |
+| 2 | Figure 1: identify the systolic peak, dicrotic notch, and diastolic peak; also highlight Data Collection (367 Hz, 20-second recordings, physician-annotated systolic peaks) | Defines the waveform landmarks, sampling timeline, and reference labels needed for evaluation |
 | 3 | Method IV overview and the three stages of the proposed method | Establishes the algorithm structure |
 | 3 | Bandpass-filter description: zero-phase, second-order Butterworth, 0.5–8 Hz | Defines the first processing step and its parameters |
 | 4 | Clipping, squaring, and the definition of the first moving average | Defines signal preparation and the systolic window |
