@@ -71,9 +71,10 @@ acceptedBlocks = zeros(0,2);
 segmentAlpha = zeros(0,3);
 
 nSegments = ceil(N / segmentSamples);
+segmentEdges = round(linspace(1,N+1,nSegments+1));
 for segmentIndex = 1:nSegments
-    coreStart = (segmentIndex-1) * segmentSamples + 1;
-    coreEnd = min(segmentIndex * segmentSamples, N);
+    coreStart = segmentEdges(segmentIndex);
+    coreEnd = segmentEdges(segmentIndex+1)-1;
 
     % Add context so centered moving averages near core boundaries are
     % computed from real neighbouring samples, not truncated segment data.
