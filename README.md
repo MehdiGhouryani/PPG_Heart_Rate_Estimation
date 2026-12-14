@@ -70,8 +70,8 @@ PPG_Heart_Rate_Estimation/
 - [x] Compact MATLAB pipeline implemented.
 - [x] Channel overview, detection diagnostics, HR comparison, peak-evaluation helper, and result export implemented.
 - [x] Manual source review of indexing, empty detections, and main workflow.
-- [x] MATLAB GitHub Actions workflow configured for core tests.
-- [ ] First CI run and full MATLAB analysis review.
+- [x] MATLAB GitHub Actions workflow configured for full six-channel analysis and result artifacts.
+- [ ] Review first integrated CI run and exported analysis results.
 
 **Runtime validation is pending. No measured PPG detection performance is claimed.**
 
