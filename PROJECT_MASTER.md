@@ -101,6 +101,7 @@ matlab/
 - Reconciled the 500 Hz moving-average windows as 55 and 333 samples using nearest-odd rounding.
 - Added a compact test runner for a synthetic 60 BPM PPG train, 500 Hz window conversion, HR arithmetic, aligned comparison, and empty detections; main.m runs it before analysis.
 - Updated the channel overview to show all six PPG channels over the configured time segment, making visual channel comparison clearer.
+- Added per-channel detector runs and a compact channel_comparison.csv with peak count, median HR, valid comparison windows, HR MAE/RMSE, and positive-energy fraction. This supports channel inspection but does not establish peak-level accuracy.
 - Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
 - Independently sanity-checked the detector logic with a synthetic 1 Hz pulse train in Python (20 detected pulses and 60 BPM); this is not MATLAB runtime validation.
 - Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
