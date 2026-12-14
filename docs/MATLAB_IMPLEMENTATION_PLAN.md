@@ -38,14 +38,9 @@ The dataset documentation describes 22 healthy participants and 66 recordings ac
 
 | Column | Sensor / wavelength | Location |
 |---|---|---|
-| pleth_1 | Red | Distal phalanx, left index finger |
-| pleth_2 | Infrared | Distal phalanx, left index finger |
-| pleth_3 | Green | Distal phalanx, left index finger |
-| pleth_4 | Red | Proximal phalanx, left index finger |
-| pleth_5 | Infrared | Proximal phalanx, left index finger |
-| pleth_6 | Green | Proximal phalanx, left index finger |
+| pleth_1 to pleth_6 | Six PPG streams from two finger locations and multiple wavelengths | Exact wavelength mapping must be verified before assigning channel names |
 
-The signal amplitudes are in arbitrary units. The initial default can be `pleth_2` (distal infrared), but the first analysis step must allow inspection of all six channels before treating one as the final choice.
+The signal amplitudes are in arbitrary units. The initial script may inspect `pleth_2` as a provisional channel label only. The PhysioNet page contains conflicting wavelength mappings: its hardware description assigns infrared to pleth_1/pleth_4 and red to pleth_2/pleth_5, while its channel-description list assigns red to pleth_1/pleth_4 and infrared to pleth_2/pleth_5. Therefore, do not label a channel as red or infrared in project outputs until this inconsistency is resolved. Inspect all six waveforms and retain neutral channel names meanwhile.
 
 ### Important time-axis finding
 
@@ -84,7 +79,7 @@ Items to resolve from the paper before implementation:
 - Whether the final maximum in each accepted block is selected from the original filtered PPG or another signal.
 - Exact block-width comparison and boundary behavior.
 - Exact rounding of the 111 ms and 667 ms windows for the actual 500 Hz record.
-- Whether the method's stated input is directly compatible with the selected PPG channel, given the article title's use of “Acceleration Photoplethysmograms (APG)”.
+- Preserve the paper's distinction: Method IV is described as adapted from methods for APG and ECG, but the paper explicitly applies the bandpass filter to the PPG signal and uses PPG as the detector input. Do not take a second derivative merely because APG appears in the article title; the method section must govern the implementation.
 - Whether the article's ±50 ms matching rule is appropriate for the PPG reference available in this project. It cannot be applied to ECG R peaks as if they were PPG peak labels.
 
 The paper's reported parameter values (second-order zero-phase Butterworth bandpass 0.5–8 Hz, W1 = 111 ms, W2 = 667 ms, offset coefficient 0.02) should be recorded as paper settings. For the 500 Hz dataset, sample-window lengths must be derived from milliseconds and the chosen odd-length rounding rule; do not copy sample counts from the paper's 367 Hz recordings.
