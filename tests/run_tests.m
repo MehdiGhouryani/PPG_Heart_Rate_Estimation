@@ -61,6 +61,24 @@ duplicateEval = evaluatePeakDetection([101;104],[103],1000,0.005);
 assert(duplicateEval.TP == 1 && duplicateEval.FP == 1 && duplicateEval.FN == 0, ...
     'A reference peak must not match multiple detections.');
 
+invalidEstimateRejected = false;
+try
+    estimateHeartRate('',Fs);
+catch
+    invalidEstimateRejected = true;
+end
+assert(invalidEstimateRejected, ...
+    'Non-numeric empty peak input must be rejected.');
+
+invalidEvaluatorRejected = false;
+try
+    evaluatePeakDetection('',[],Fs,0.05);
+catch
+    invalidEvaluatorRejected = true;
+end
+assert(invalidEvaluatorRejected, ...
+    'Non-numeric empty evaluator input must be rejected.');
+
 emptyEval = evaluatePeakDetection([],[],Fs,0.05);
 assert(isnan(emptyEval.sensitivity) && isnan(emptyEval.positivePredictivity), ...
     'Empty peak sets should return undefined rates.');
@@ -81,6 +99,16 @@ emptyComparison = compareHeartRate(emptyHR, knownHR, 2, 10);
 assert(emptyComparison.metrics.validWindowCount == 0 && ...
     isnan(emptyComparison.metrics.maeBpm), ...
     'Empty peak input should not produce fabricated comparison metrics.');
+
+badHR = struct('intervalTimesSec',0,'bpm',[]);
+invalidComparisonRejected = false;
+try
+    compareHeartRate(badHR,knownHR,2,10);
+catch
+    invalidComparisonRejected = true;
+end
+assert(invalidComparisonRejected, ...
+    'Mismatched HR interval and BPM vectors must be rejected.');
 
 fprintf('Core detector and heart-rate tests passed.\n');
 end
