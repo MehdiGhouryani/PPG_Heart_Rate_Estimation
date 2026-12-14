@@ -5,6 +5,7 @@
 The initial project record is **s1_sit.csv** from the open-access Pulse Transit Time PPG Dataset (PhysioNet, version 1.1.0).
 
 - Dataset page: https://physionet.org/content/pulse-transit-time-ppg/1.1.0/
+- Direct CSV download: https://physionet.org/files/pulse-transit-time-ppg/1.1.0/csv/s1_sit.csv
 - Dataset DOI: https://doi.org/10.13026/jpan-6n92
 - License: Open Data Commons Open Database License (ODbL) v1.0
 - Selected record: subject 1, sitting activity
@@ -45,7 +46,7 @@ Place the downloaded CSV at:
 
 data/raw/s1_sit.csv
 
-The raw dataset is not automatically included in Git operations by default. The repository documents the selected record and loader, while redistribution must comply with the dataset's ODbL v1.0 license and attribution requirements.
+The CSV has been received and inspected in this conversation, but the 39.8 MB binary file has not yet been committed to GitHub. The available GitHub connection can create and update text files but does not provide a binary-file upload operation. The file can be added with a normal git clone/add/commit/push workflow; it is below GitHub's 100 MB single-file limit. Redistribution must comply with the dataset's ODbL v1.0 license and attribution requirements.
 
 ## Required visualization
 
