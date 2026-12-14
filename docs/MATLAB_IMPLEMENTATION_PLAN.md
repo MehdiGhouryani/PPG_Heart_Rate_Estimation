@@ -37,8 +37,8 @@ matlab/
     ├── loadPPGRecord.m
     ├── detectSystolicPeaks.m
     ├── estimateHeartRate.m
-    ├── evaluatePeakDetection.m
     ├── compareHeartRate.m
+    ├── evaluatePeakDetection.m
     └── plotProjectResults.m
 ~~~
 
@@ -49,7 +49,7 @@ matlab/
 - evaluatePeakDetection.m: one-to-one peak matching and TP/FP/FN, Sensitivity, Positive Predictivity, and paper score when true PPG annotations are available.
 - compareHeartRate.m: aligned time-window comparison of PPG-derived and ECG-derived HR.
 - plotProjectResults.m: channel overview, detection diagnostics, and HR comparison figures.
-- tests/run_tests.m: small automatic checks for BPM arithmetic, HR comparison, empty detections, and multi-segment detector behavior.
+- tests/run_tests.m: synthetic checks for detector boundaries, BPM arithmetic, HR comparison, one-to-one peak metrics, and empty detections.
 
 ## Outputs created by the completed run
 
