@@ -79,6 +79,8 @@ matlab/
 - [x] Add core calculation checks and run them at startup.
 - [x] Manually review MATLAB source, indexing, empty-detection behavior, and pipeline wiring.
 - [x] Reconcile documentation, file structure, and run instructions.
+- [x] Identify CapnoBase as a candidate held-out PPG peak-label benchmark; do not use it for parameter tuning.
+- [ ] Confirm CapnoBase access/usage terms and add an evaluation adapter only after approval.
 - [ ] Execute the integrated workflow and automatic core tests in MATLAB.
 - [ ] User performs the first full MATLAB run after implementation is ready.
 - [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
@@ -111,7 +113,10 @@ matlab/
 - Updated the channel overview to show all six PPG channels over the configured time segment, making visual channel comparison clearer.
 - Added per-channel detector runs and a compact channel_comparison.csv with peak count, median HR, valid comparison windows, HR MAE/RMSE/bias, and positive-energy fraction. This supports channel inspection but does not establish peak-level accuracy.
 - Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
+- Reworked long-record detection so moving averages and candidate blocks remain continuous across the full record while alpha is local to near-20-second segments; added tests for pulses near segment boundaries and flat-signal rejection.
+- Added HR bias to the per-channel and selected-channel exports.
 - Independently sanity-checked the continuous-block detector logic with a synthetic pulse train in Python (24 expected detections and 60 BPM median, including boundary-adjacent pulses); this is not MATLAB runtime validation.
+- Identified CapnoBase as a candidate held-out dataset with expert PPG pulse labels; access terms remain to be confirmed and it must not be used for tuning.
 - Updated the algorithm, implementation, project-scope, and MATLAB run documentation.
 - Rechecked PhysioNet v1.1.0 metadata: its hardware and channel descriptions conflict on red/infrared assignments. Kept channel IDs neutral and removed unverified wavelength labels from the code.
 - MATLAB execution has deliberately not been performed; runtime validation remains pending.
