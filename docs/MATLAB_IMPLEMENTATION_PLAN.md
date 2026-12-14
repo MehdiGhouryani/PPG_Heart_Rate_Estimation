@@ -20,7 +20,7 @@ No GUI, machine learning, mobile app, or unrelated feature is in scope.
 
 The reference method has been checked against Method IV and Table 2, Algorithm IV in Elgendi et al. (2013). Exact sequence and sample-rate conversion are recorded in ALGORITHM.md.
 
-For the 500 Hz starter record: 0.5–8 Hz zero-phase Butterworth bandpass using the paper's second-order design setting (MATLAB butter(2)); 111 ms / 667 ms centered moving-average windows become 55 / 333 samples using nearest-odd rounding; offset coefficient 0.02; accept candidate blocks whose inclusive width is at least W1.
+For the 500 Hz starter record: 0.5–8 Hz zero-phase Butterworth bandpass using the paper's second-order design setting (MATLAB butter(2)); 111 ms / 667 ms centered moving-average windows become 55 / 333 samples using nearest-odd rounding; offset coefficient 0.02; accept candidate blocks whose inclusive width is at least W1. The 508-second record is processed in 20-second core segments, matching the duration of the paper's recordings for local alpha estimation. Each segment uses W2 context on both sides for moving-average calculations; peaks are retained only in their owning core segment.
 
 The code selects the maximum absolute filtered-PPG amplitude within each accepted block, following the paper's final peak-localization instruction. The clipped-squared signal is used to generate candidate blocks.
 
