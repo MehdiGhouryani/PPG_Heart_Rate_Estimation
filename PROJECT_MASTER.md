@@ -68,6 +68,7 @@ matlab/
 - [x] Implement validated loader for six PPG channels and ECG.
 - [x] Implement paper-based detector and retain intermediate signals for diagnostics.
 - [x] Implement peak-to-BPM calculation and ECG/PPG HR comparison over aligned 10-second windows.
+- [x] Run the detector on all six PPG channels and export channel-level HR diagnostics without auto-selecting a channel.
 - [x] Implement compact plots and CSV/MAT result export.
 - [x] Add core calculation checks and run them at startup.
 - [x] Manually review MATLAB source, indexing, empty-detection behavior, and pipeline wiring.
