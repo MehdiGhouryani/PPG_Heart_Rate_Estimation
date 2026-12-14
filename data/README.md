@@ -38,7 +38,7 @@ The PPG systolic peaks must be detected from a selected PPG channel. The ECG R p
 
 ## Selected PPG channel
 
-The initial MATLAB script uses pleth_2 (infrared PPG at the distal finger site) as the default channel. The channel is configurable in matlab/main.m; other PPG channels can be selected for visual inspection.
+The initial MATLAB script uses pleth_2 as a provisional PPG channel. The PhysioNet page contains conflicting wavelength mappings for pleth_1/pleth_2 and pleth_4/pleth_5 (the hardware description and channel list disagree). Until this is resolved, refer to channels by their exact column names only and inspect all six channels before selecting a final one. The channel is configurable in matlab/main.m.
 
 ## Local file location
 
