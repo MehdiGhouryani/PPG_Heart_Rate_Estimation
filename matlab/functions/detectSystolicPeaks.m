@@ -15,8 +15,11 @@ end
 if ~isvector(ppg) || isempty(ppg) || any(~isfinite(ppg(:)))
     error('PPG input must be a non-empty finite vector.');
 end
-if ~isscalar(Fs) || Fs <= 0 || params.lowHz <= 0 || ...
-        params.highHz >= Fs/2 || params.lowHz >= params.highHz
+parameterValues = [Fs params.lowHz params.highHz params.w1Sec params.w2Sec params.beta];
+if any(~isfinite(parameterValues)) || ~isscalar(Fs) || Fs <= 0 || ...
+        params.lowHz <= 0 || params.highHz >= Fs/2 || ...
+        params.lowHz >= params.highHz || params.w1Sec <= 0 || ...
+        params.w2Sec < params.w1Sec || params.beta < 0
     error('Invalid sampling frequency or bandpass limits.');
 end
 if params.filterOrder ~= 2
