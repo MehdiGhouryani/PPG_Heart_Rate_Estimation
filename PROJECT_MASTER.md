@@ -34,6 +34,8 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 - The peaks column marks **ECG R peaks**, not PPG systolic peaks.
 - ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level only. They are not PPG peak labels.
 - Do not report PPG peak-level TP/FP/FN, Sensitivity, or Positive Predictivity without PPG systolic-peak annotations.
+- The paper evaluated 40 responders across 160 physician-labelled 20-second recordings; the starter file is one 508-second sitting record without PPG peak labels, so direct reproduction of its headline score is not possible on this file.
+- The paper's abstract and conclusion reverse the headline Sensitivity / Positive Predictivity values; resolve this source inconsistency before stating a single target.
 - Build time from sample index: t=(0:N-1)'/Fs. The CSV datetime field is unsuitable due to its date shift and backward jump.
 - Retain neutral channel labels pleth_1–pleth_6; the PhysioNet v1.1.0 page conflicts internally on red/infrared channel assignments, so wavelength labels are not inferred.
 - Dataset citation: Mehrgardt et al. (2022), DOI 10.13026/jpan-6n92. License: ODbL v1.0.
