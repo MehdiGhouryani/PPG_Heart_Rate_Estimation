@@ -37,6 +37,7 @@ matlab/
     ├── loadPPGRecord.m
     ├── detectSystolicPeaks.m
     ├── estimateHeartRate.m
+    ├── evaluatePeakDetection.m
     ├── compareHeartRate.m
     └── plotProjectResults.m
 ~~~
