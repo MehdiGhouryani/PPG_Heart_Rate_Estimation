@@ -19,7 +19,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Generic PPG peak evaluation metrics | Implemented; synthetic tests added |
 | BPM estimation and HR-level comparison | Implemented; manually reviewed |
 | Figures and result export | Implemented; manually reviewed |
-| Core detector/HR/peak-metric tests | Added; awaiting MATLAB execution |
+| Core detector/HR/peak-metric/input-validation tests | Added; awaiting MATLAB execution |
 | Full MATLAB execution | Not yet performed |
 | Review of real outputs and channel choice | Pending first full run |
 
