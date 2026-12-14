@@ -101,7 +101,7 @@ matlab/
 - Corrected peak localization to the maximum absolute filtered-PPG amplitude inside accepted blocks, matching the paper's final description.
 - Reconciled the 500 Hz moving-average windows as 55 and 333 samples using nearest-odd rounding.
 - Adapted long-record thresholding to evenly partitioned near-20-second core segments with W2 context, avoiding one global offset and an unusually short final segment.
-- Added a compact test runner for a synthetic 60 BPM PPG train across two segments, 500 Hz window conversion, HR arithmetic, aligned comparison, and empty detections; main.m runs it before analysis.
+- Added a compact test runner for a synthetic 60 BPM PPG train across three balanced segments, 500 Hz window conversion, HR arithmetic, aligned comparison, and empty detections; main.m runs it before analysis.
 - Updated the channel overview to show all six PPG channels over the configured time segment, making visual channel comparison clearer.
 - Added per-channel detector runs and a compact channel_comparison.csv with peak count, median HR, valid comparison windows, HR MAE/RMSE, and positive-energy fraction. This supports channel inspection but does not establish peak-level accuracy.
 - Manually reviewed MATLAB source, indexing, empty-detection handling, and pipeline wiring.
