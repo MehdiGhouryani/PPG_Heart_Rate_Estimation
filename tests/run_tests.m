@@ -37,6 +37,10 @@ assert(numel(syntheticPeaks) == numel(pulseTimes), ...
 assert(abs(syntheticHR.medianBpm-60) < 3, ...
     'Synthetic pulse train should produce approximately 60 BPM.');
 
+% Flat signals must not produce candidate systolic peaks.
+flatPeaks = detectSystolicPeaks(zeros(size(t)),Fs,params);
+assert(isempty(flatPeaks), 'A flat PPG signal must not produce detections.');
+
 % Aligned HR comparison and empty-detection handling.
 sameReference = compareHeartRate(knownHR, knownHR, 2, 10);
 assert(sameReference.metrics.validWindowCount == 1, ...
