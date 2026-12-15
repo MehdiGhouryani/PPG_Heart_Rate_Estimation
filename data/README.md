@@ -36,7 +36,7 @@ The PhysioNet v1.1.0 page contains conflicting red/infrared assignments: its har
 
 ## Candidate external peak-validation dataset
 
-CapnoBase IEEE TBME Respiratory Rate Benchmark (DOI: https://doi.org/10.5683/SP2/NLB8IT) contains 42 eight-minute PPG recordings with expert-labelled pulse peaks. It is a suitable candidate for external peak-level validation using the paper's ±50 ms matching rule. The dataset description explicitly says it should not be used to train or tune algorithms; keep it as a held-out evaluation set. Access and usage terms must be confirmed with the repository before downloading or redistributing any files. Sources: https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980 and https://peterhcharlton.github.io/RRest/capnobase_dataset.html.
+CapnoBase IEEE TBME Respiratory Rate Benchmark (DOI: https://doi.org/10.5683/SP2/NLB8IT) contains 42 eight-minute ECG/PPG/capnography recordings and expert-labelled PPG pulse peaks. Although it is primarily an RR benchmark, its pulse labels make it a candidate for external PPG peak-detection evaluation. Its description prohibits training/tuning on the benchmark. The NLM catalog lists no rights information and directs users to contact the repository owner; a dataset index describes custom terms. Do not download, commit, or redistribute it until the owner confirms the applicable terms. Published sources also differ on whether PPG is stored at 100 Hz or resampled to 300 Hz, so inspect the actual authorized files and metadata rather than assuming a rate. Sources: https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980, https://peterhcharlton.github.io/RRest/capnobase_dataset.html, and https://ppg-beats.readthedocs.io/en/stable/datasets/capnobase/.
 
 ## Local path
 
