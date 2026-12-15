@@ -35,7 +35,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 - The peaks column marks **ECG R peaks**, not PPG systolic peaks.
 - ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level only. They are not PPG peak labels.
 - Do not report PPG peak-level TP/FP/FN, Sensitivity, or Positive Predictivity without PPG systolic-peak annotations.
-- First full CI result on pleth_2: 613 detected peaks; median PPG HR 72.289 BPM; median ECG HR 72.289 BPM; 51 valid 10-second windows; HR MAE 0.300 BPM, RMSE 0.398 BPM, bias 0.025 BPM. This is HR-level agreement only.
+- First full CI result on pleth_2: 613 detected peaks; median PPG HR 72.289 BPM; median ECG HR 72.289 BPM; 51 valid 10-second windows; HR MAE 0.300 BPM, RMSE 0.398 BPM, bias 0.025 BPM. This is HR-level agreement only. Because pleth_2 was chosen after exploratory comparison of all six channels against the same ECG reference, its error is descriptive and not an independent unbiased validation result.
 - The paper evaluated 40 responders across 160 physician-labelled 20-second recordings; the starter file is one 508-second sitting record without PPG peak labels, so direct reproduction of its headline score is not possible on this file.
 - The paper's abstract and conclusion reverse the headline Sensitivity / Positive Predictivity values; resolve this source inconsistency before stating a single target.
 - Build time from sample index: t=(0:N-1)'/Fs. The CSV datetime field is unsuitable due to its date shift and backward jump.
@@ -76,8 +76,10 @@ matlab/
 ## Evaluation data strategy
 
 - Current PTT record: suitable for six-channel signal inspection and ECG-vs-PPG HR-level comparison only; its `peaks` column labels ECG R peaks.
-- Peak-level evaluation: CapnoBase IEEE TBME RR Benchmark is the leading candidate (42 eight-minute records with expert-labelled PPG pulse peaks). It is held out for evaluation only; its description says not to use it for training or tuning.
-- Confirm CapnoBase access and usage terms before downloading. If approved, use the fixed paper parameters and evaluate one-to-one peak matches within ±50 ms; report SE, +P, and the paper's combined score.
+- Peak-level evaluation: CapnoBase IEEE TBME RR Benchmark is the leading candidate (42 eight-minute records; expert PPG pulse annotations are described in the catalog). It is held out for evaluation only; its description says not to train or tune on it.
+- Its public MATLAB collator reads PPG from `signal.pleth.y` and the sampling rate from `param.samplingrate.pleth`, but explicitly omits PPG peak annotations. Inspect the original MAT files for the annotation field before implementing an importer.
+- Literature reports original PPG at 100 Hz and upsampling to 300 Hz in benchmark files; read the per-record metadata instead of hardcoding.
+- Rights descriptions conflict (NLM: not provided; third-party indexes: custom terms or CC BY 4.0). Confirm official Borealis terms before download or redistribution. If approved, use fixed paper parameters and one-to-one ±50 ms matching.
 
 ## Progress and next actions
 
@@ -93,8 +95,8 @@ matlab/
 - [x] Manually review MATLAB source, indexing, empty-detection behavior, malformed HR inputs, and pipeline wiring.
 - [x] Reconcile documentation, file structure, and run instructions.
 - [x] Identify CapnoBase as a candidate held-out PPG peak-label benchmark; do not use it for parameter tuning.
-- [ ] Confirm CapnoBase access/usage terms; rights are not stated in the NLM catalog.
-- [ ] After authorization, inspect the exact MAT-file schema and PPG sample rate before implementing an importer.
+- [ ] Confirm official CapnoBase access/usage terms; public sources conflict on the license.
+- [ ] After authorization, inspect the MAT-file schema, PPG peak-label field, and per-record sample rate before implementing an importer.
 - [ ] Keep CapnoBase strictly test-only; freeze paper parameters and report all 42 cases plus the 13-adult subset separately.
 - [x] Configure GitHub Actions to run core MATLAB tests on pushes, pull requests, and manual dispatch.
 - [x] Pass the core MATLAB test suite on MATLAB R2021a with Signal Processing Toolbox.
@@ -106,6 +108,9 @@ matlab/
 - [x] Review CI plots/results and select pleth_2 for this starter record based on HR-level agreement only.
 - [x] Strengthen synthetic tests with 50 ms peak-location, exact HR-window-boundary, invalid-signal, and invalid-index assertions.
 - [x] Confirm the expanded regression suite passes in MATLAB R2021a CI.
+- [x] Exclude incomplete moving-average windows at the record edges and add regression tests.
+- [x] Reject HR intervals extending beyond the declared record duration and add a regression test.
+- [x] Add the end-to-end project flowchart to docs/ALGORITHM.md.
 
 ## Execution policy
 
@@ -142,3 +147,6 @@ matlab/
 - Defined a locked CapnoBase test-only protocol: inspect actual MAT schema/rate only after authorization, no tuning, fixed 20-second windows, all-record and adult-subset reporting.
 - Strengthened synthetic regression tests for peak timing within ±50 ms, exact HR-window boundaries, non-finite PPG, duplicate peaks, and unsorted annotations; all passed in MATLAB R2021a CI.
 - Latest CI run completed successfully and uploaded `ppg-analysis-results` (figures, CSV summaries, and MAT results). Peak-level real-data validation remains pending.
+- Changed centered moving averages to use complete windows only; edge windows are excluded instead of being shortened. Added tests for edge exclusion and HR timestamps beyond the record duration.
+- Added a full project flowchart covering data loading, time-axis plotting, Algorithm IV, BPM, and the correct evaluation branch.
+- Clarified that pleth_2's HR error is exploratory because the same ECG reference was used to compare channels; do not present it as independent validation.
