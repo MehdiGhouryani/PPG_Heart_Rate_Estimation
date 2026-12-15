@@ -61,7 +61,7 @@ The last verified full run on the configured illustrative channel `pleth_2` repo
 - The benchmark description says it is for testing/comparison and must not be used for training or tuning.
 - The NLM catalog lists no rights information and directs users to contact the repository owner. The CC BY 4.0 notice on the PPG-beats documentation site applies to that documentation, not necessarily to the dataset. Confirm the official Borealis terms before downloading or redistributing files.
 - Published sources describe original PPG acquisition at 100 Hz and upsampling to 300 Hz. Read each MAT file's `param.samplingrate.pleth`; never hardcode the rate.
-- A public MATLAB collator reads `signal.pleth.y` and `param.samplingrate.pleth`, but does not document the pulse-annotation field. Inspect authorized source MAT files before implementing an importer.
+- A public MATLAB collator reads `signal.pleth.y` and `param.samplingrate.pleth`, maps ECG R peaks from `labels.ecg.peak.x`, and explicitly says PPG peak annotations are additional variables it does not import. The PPG annotation field path remains unverified; inspect authorized source MAT files before implementing an importer.
 
 **Locked evaluation protocol:** freeze the paper parameters; use the 42 records as test-only; define independent 20-second windows before scoring; report pooled and per-record TP/FP/FN, Sensitivity, Positive Predictivity, mean absolute timing error, and the paper score (mean of Sensitivity and Positive Predictivity). Report all 42 records and the 13-adult subset separately. Do not tune on benchmark results. This is external validation, not exact reproduction of the paper's original cohort.
 
