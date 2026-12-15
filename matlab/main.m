@@ -13,7 +13,7 @@ projectRoot = fileparts(fileparts(mfilename('fullpath')));
 cfg.dataFile = fullfile(projectRoot,'data','raw','s1_sit.csv');
 cfg.resultsDir = fullfile(projectRoot,'results');
 cfg.Fs = 500;
-cfg.ppgChannel = 'pleth_2';       % Detailed diagnostic channel
+cfg.ppgChannel = 'pleth_2';       % Illustrative plot channel; not an independent validation choice
 cfg.viewWindowSec = [0 10];       % Time segment shown in diagnostic plots
 cfg.hrWindowSec = 10;             % Window size for PPG/ECG HR comparison
 
@@ -47,7 +47,6 @@ validWindowCounts = zeros(channelCount,1);
 maeByChannel = nan(channelCount,1);
 rmseByChannel = nan(channelCount,1);
 biasByChannel = nan(channelCount,1);
-positiveEnergyFraction = nan(channelCount,1);
 
 selectedPeaks = [];
 selectedDetector = [];
@@ -70,12 +69,6 @@ for k = 1:channelCount
     rmseByChannel(k) = channelComparison.metrics.rmseBpm;
     biasByChannel(k) = channelComparison.metrics.biasBpm;
 
-    totalFilteredEnergy = sum(channelDetector.filteredSignal.^2);
-    if totalFilteredEnergy > 0
-        positiveEnergyFraction(k) = ...
-            sum(channelDetector.clippedSignal.^2) / totalFilteredEnergy;
-    end
-
     if k == channelIndex
         selectedPeaks = channelPeaks;
         selectedDetector = channelDetector;
@@ -86,10 +79,10 @@ end
 
 channelSummary = table(record.ppgChannels(:),detectedCounts, ...
     medianHrByChannel,validWindowCounts,maeByChannel,rmseByChannel, ...
-    biasByChannel,positiveEnergyFraction, ...
+    biasByChannel, ...
     'VariableNames',{'PPG_Channel','Detected_PPG_Peaks', ...
     'PPG_Median_HR_BPM','Valid_HR_Windows','HR_MAE_BPM', ...
-    'HR_RMSE_BPM','HR_Bias_BPM','Positive_Energy_Fraction'});
+    'HR_RMSE_BPM','HR_Bias_BPM'});
 
 %% Create figures and save reproducible outputs
 if ~exist(cfg.resultsDir,'dir')
