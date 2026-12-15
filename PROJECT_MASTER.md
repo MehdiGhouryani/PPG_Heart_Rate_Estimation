@@ -22,7 +22,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Core detector/HR/peak-metric/input-validation tests | Passed in MATLAB R2021a CI |
 | Full six-channel MATLAB workflow | Passed in MATLAB CI; outputs reviewed |
 | Full MATLAB execution | Passed in GitHub CI; local run pending |
-| GitHub Actions CI | Full-analysis run passed; latest action update run pending |
+| GitHub Actions CI | Full-analysis run passed on current workflow |
 | Review of CI outputs and channel choice | Complete for starter record |
 
 **Important:** the full workflow and core tests passed on MATLAB R2021a in GitHub Actions. Local execution is still pending. The starter dataset supports HR-level comparison only; no PPG peak-level performance is claimed.
@@ -93,7 +93,9 @@ matlab/
 - [x] Manually review MATLAB source, indexing, empty-detection behavior, malformed HR inputs, and pipeline wiring.
 - [x] Reconcile documentation, file structure, and run instructions.
 - [x] Identify CapnoBase as a candidate held-out PPG peak-label benchmark; do not use it for parameter tuning.
-- [ ] Confirm CapnoBase access/usage terms and add an evaluation adapter only after approval.
+- [ ] Confirm CapnoBase access/usage terms; rights are not stated in the NLM catalog.
+- [ ] After authorization, inspect the exact MAT-file schema and PPG sample rate before implementing an importer.
+- [ ] Keep CapnoBase strictly test-only; freeze paper parameters and report all 42 cases plus the 13-adult subset separately.
 - [x] Configure GitHub Actions to run core MATLAB tests on pushes, pull requests, and manual dispatch.
 - [x] Pass the core MATLAB test suite on MATLAB R2021a with Signal Processing Toolbox.
 - [x] Extend CI to run the full six-channel analysis and upload generated results.
@@ -101,7 +103,8 @@ matlab/
 - [x] Identify pleth_2 as the best HR-agreement channel for this one starter record (MAE 0.300 BPM); do not generalize this to other subjects or claim peak-level accuracy.
 - [x] Pass the full-analysis workflow with Node 24-compatible checkout/upload actions.
 - [ ] User performs the local MATLAB run after implementation is finalized.
-- [ ] Review real plots/results, select the most suitable PPG channel, and correct any runtime issues.
+- [x] Review CI plots/results and select pleth_2 for this starter record based on HR-level agreement only.
+- [x] Strengthen synthetic tests with 50 ms peak-location and exact HR-window-boundary assertions.
 
 ## Execution policy
 
@@ -126,11 +129,14 @@ matlab/
 - Improved long-record handling: continuous moving averages/blocks with local near-20-second alpha segments.
 - Improved plots by separating raw PPG, filtered PPG, threshold, and ECG views.
 - Documented the PhysioNet PPG hardware-rate discrepancy; the CSV/WFDB record uses 500 Hz. Channel labels remain neutral due conflicting wavelength descriptions.
-- CapnoBase is a candidate held-out PPG-annotation benchmark; access terms are not confirmed.
+- CapnoBase is a candidate held-out PPG-annotation benchmark (42 records, 29 pediatric / 13 adult); do not tune on it. NLM lists no rights information and says to contact the repository owner.
 - Corrected the Butterworth bandpass to a second-order designed transfer function, matching the paper's stated order; added a regression assertion.
 - Added a MATLAB R2019b+ / toolbox preflight, stricter input validation, and non-finite filter/energy guards.
 - An independent SciPy mirror detected all 24 synthetic pulses with a 60 BPM median.
 - Core tests and the full six-channel pipeline passed in MATLAB R2021a CI with Signal Processing Toolbox; the Node 24-compatible workflow also passed.
 - Starter-record result: pleth_2 detected 613 peaks; PPG/ECG median HR both 72.289 BPM; 51 windows; MAE 0.300, RMSE 0.398, bias 0.025 BPM. These are HR-level diagnostics, not PPG peak-detection metrics.
 - Reviewed CI plots and channel table; pleth_2 had the lowest HR MAE/RMSE among the six channels in this record.
-- Results were uploaded as the `ppg-analysis-results` Actions artifact. The HR plot title was shortened after reviewing the CI image; a concurrency guard now cancels superseded runs. CapnoBase access/usage remains unresolved; no peak-level accuracy is claimed.
+- Results were uploaded as the `ppg-analysis-results` Actions artifact. The HR plot title was shortened after reviewing the CI image; a concurrency guard now cancels superseded runs.
+- Rechecked Algorithm IV against the original article: maximum absolute filtered-PPG value is selected inside accepted blocks; the implementation matches this step.
+- Defined a locked CapnoBase test-only protocol: inspect actual MAT schema/rate only after authorization, no tuning, fixed 20-second windows, all-record and adult-subset reporting.
+- Strengthened synthetic regression tests for peak timing within ±50 ms and exact HR-window boundaries. Peak-level real-data validation remains pending.
