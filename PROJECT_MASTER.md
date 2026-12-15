@@ -8,7 +8,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 
 ## Current status
 
-**In implementation — MATLAB CI runtime validated; PPG peak-level validation pending**
+**Core MATLAB workflow and regression suite pass in CI; external PPG peak-level validation pending**
 
 | Area | Status |
 |---|---|
@@ -22,7 +22,7 @@ Create a compact MATLAB workflow to load PPG data, visualize signals in seconds,
 | Core detector/HR/peak-metric/input-validation tests | Passed in MATLAB R2021a CI |
 | Full six-channel MATLAB workflow | Passed in MATLAB CI; outputs reviewed |
 | Full MATLAB execution | Passed in GitHub CI; local run pending |
-| GitHub Actions CI | Full-analysis run passed on current workflow |
+| GitHub Actions CI | Latest full-analysis run passed on current workflow (run 49429519147) |
 | Review of CI outputs and channel choice | Complete for starter record |
 
 **Important:** the full workflow and core tests passed on MATLAB R2021a in GitHub Actions. Local execution is still pending. The starter dataset supports HR-level comparison only; no PPG peak-level performance is claimed.
@@ -147,6 +147,8 @@ matlab/
 - Defined a locked CapnoBase test-only protocol: inspect actual MAT schema/rate only after authorization, no tuning, fixed 20-second windows, all-record and adult-subset reporting.
 - Strengthened synthetic regression tests for peak timing within ±50 ms, exact HR-window boundaries, non-finite PPG, duplicate peaks, and unsorted annotations; all passed in MATLAB R2021a CI.
 - Latest CI run completed successfully and uploaded `ppg-analysis-results` (figures, CSV summaries, and MAT results). Peak-level real-data validation remains pending.
-- Changed centered moving averages to use complete windows only; edge windows are excluded instead of being shortened. Added tests for edge exclusion and HR timestamps beyond the record duration.
+- Changed centered moving averages to use complete windows only; edge windows are excluded instead of being shortened. Added tests for edge exclusion and HR timestamps beyond the record duration. The updated MATLAB R2021a CI run passed.
+- Latest run 49429519147: environment preflight and all core tests passed; full six-channel analysis completed and the output artifact uploaded. pleth_2 remained at 613 detections, 72.29 BPM median, 51 valid windows, MAE 0.300 BPM and RMSE 0.398 BPM.
+- Reviewed the refreshed detection, channel-overview and HR-comparison plots. Signal plots use seconds on the x-axis; ECG markers are explicitly labelled as ECG R peaks, not PPG labels.
 - Added a full project flowchart covering data loading, time-axis plotting, Algorithm IV, BPM, and the correct evaluation branch.
 - Clarified that pleth_2's HR error is exploratory because the same ECG reference was used to compare channels; do not present it as independent validation.
