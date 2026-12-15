@@ -13,6 +13,10 @@ if ~isnumeric(durationSec) || ~isreal(durationSec) || ...
 end
 validateHeartRate(ppgHR,'ppgHR');
 validateHeartRate(ecgHR,'ecgHR');
+if any(ppgHR.intervalTimesSec > durationSec) || ...
+        any(ecgHR.intervalTimesSec > durationSec)
+    error('HR interval times must not exceed durationSec.');
+
 
 nWindows = ceil(durationSec / windowSec);
 starts = (0:nWindows-1)' * windowSec;
