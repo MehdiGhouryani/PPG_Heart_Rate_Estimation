@@ -54,7 +54,7 @@ flowchart TD
 
 ## Long-record adaptation
 
-The original study evaluated 20-second PPG recordings. The supplied starter record is approximately 508 seconds, so the implementation calculates the offset \(\alpha=\beta\bar q\) independently over near-equal core segments targeted at 20 seconds rather than calculating one mean over the entire long record. The record is evenly partitioned to avoid an unusually short final segment. Centered moving averages are calculated once across the full continuous record using full windows only; incomplete windows at the record edges are set to NaN and cannot create candidates. Candidate blocks are formed globally; only the offset changes between core segments. This avoids shortened edge windows and duplicate detections at segment boundaries. This is a documented long-record adaptation; the per-segment thresholding is not a separate parameter optimization.
+The original study evaluated 20-second PPG recordings. The supplied starter record is approximately 508 seconds, so the implementation calculates the offset \(\alpha=\beta\bar q\) independently over near-equal core segments targeted at 20 seconds rather than calculating one mean over the entire long record. The record is evenly partitioned to avoid an unusually short final segment. Centered moving averages are calculated once across the full continuous record using full windows only; incomplete W1 and W2 windows at the record edges are set to NaN and cannot create candidates. Candidate blocks are formed globally; only the offset changes between core segments. This avoids shortened edge windows and duplicate detections at segment boundaries. This is a documented long-record adaptation; the per-segment thresholding is not a separate parameter optimization.
 
 The sequence above follows the article's Method IV text and Table 2 pseudocode (PDF pages 3–6). The moving-average equations are centered windows. The block width is counted inclusively as end - start + 1.
 
@@ -108,13 +108,9 @@ The supplied s1_sit.csv annotation column marks **ECG R peaks**, not PPG systoli
 
 `matlab/functions/evaluatePeakDetection.m` performs sorted one-to-one matching between detected and reference PPG peak indices using a configurable time tolerance. It reports TP, FP, FN, Sensitivity, Positive Predictivity, mean absolute timing error, and the paper's combined score \((SE + +P)/2\). The matching is one-to-one so one reference pulse cannot validate multiple detections. The function is covered by synthetic unit tests. It must only be used with true PPG systolic-peak annotations; the starter dataset's `peaks` field contains ECG R peaks and is not passed to this function.
 
-## External validation option
-
-The current Pulse Transit Time starter record does not contain PPG systolic-peak labels, so it cannot support peak-level SE or +P. CapnoBase IEEE TBME Respiratory Rate Benchmark is a candidate held-out validation set: its 42 eight-minute records include expert-labelled PPG pulse peaks. Its dataset description says it should not be used for training or parameter tuning. Confirm access and usage terms before adding it; if approved, evaluate the fixed paper parameters only and report SE, +P, and the paper's combined score using one-to-one matching within ±50 ms. Sources: https://doi.org/10.5683/SP2/NLB8IT and https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980.
-
 ## External benchmark protocol
 
-CapnoBase IEEE TBME RR Benchmark is a candidate **held-out test set**: its repository description reports 42 eight-minute PPG recordings with expert pulse-peak labels and explicitly says not to train or tune on the benchmark. The NLM catalog reports that rights information is not provided and directs users to contact the repository owner. Do not download, commit, or redistribute its files until the repository's access and usage terms are confirmed.
+CapnoBase IEEE TBME RR Benchmark is a candidate **held-out test set**: its repository description reports 42 eight-minute PPG recordings with expert pulse-peak labels and explicitly says not to train or tune on the benchmark. The NLM catalog reports that rights information is not provided and directs users to contact the repository owner. The CC BY 4.0 notice on the PPG-beats documentation site does not establish the dataset license. Do not download, commit, or redistribute files until the official Borealis access and usage terms are confirmed.
 
 Before implementing an importer, inspect the authorized files and record the actual PPG sampling rate, signal field names, annotation field names, units, index base, and missing/artifact conventions. Do not infer these from secondary examples. Preserve the original sample indices and convert annotation times only after the sample rate is verified.
 
