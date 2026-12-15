@@ -3,8 +3,20 @@ name: MATLAB Tests
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'PROJECT_MASTER.md'
+      - 'docs/**'
+      - 'data/README.md'
+      - 'matlab/README.md'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'PROJECT_MASTER.md'
+      - 'docs/**'
+      - 'data/README.md'
+      - 'matlab/README.md'
   workflow_dispatch:
 
 permissions:
