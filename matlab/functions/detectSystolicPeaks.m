@@ -64,9 +64,9 @@ end
 halfW1 = floor(W1/2);
 halfW2 = floor(W2/2);
 
-% Compute centered moving averages once over the continuous record.
-maPeak = movmean(squared, [halfW1 halfW1], 'Endpoints', 'shrink');
-maBeat = movmean(squared, [halfW2 halfW2], 'Endpoints', 'shrink');
+% Use full centered windows; incomplete edge windows are excluded.
+maPeak = movmean(squared, [halfW1 halfW1], 'Endpoints', 'fill');
+maBeat = movmean(squared, [halfW2 halfW2], 'Endpoints', 'fill');
 
 % The source study used 20-second records. Estimate alpha locally for the
 % longer starter record, but keep moving averages and blocks continuous.
