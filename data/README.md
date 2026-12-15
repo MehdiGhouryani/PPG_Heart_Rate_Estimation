@@ -40,7 +40,7 @@ CapnoBase IEEE TBME Respiratory Rate Benchmark (DOI: https://doi.org/10.5683/SP2
 
 **Sampling rate:** literature reports original PPG acquisition at 100 Hz and upsampling to 300 Hz in the benchmark files. Use the per-record MATLAB metadata (`param.samplingrate.pleth`) and actual sample count; do not hardcode either rate.
 
-**Access/rights:** the NLM catalog says rights information is not provided and directs users to contact the repository owner. A dataset index labels the terms as custom, while a third-party guide states CC BY 4.0. These descriptions conflict; verify the terms on the official Borealis record before downloading, committing, or redistributing any data. Keep the benchmark test-only; its description says not to train or tune on it.
+**Access/rights:** the NLM catalog says rights information is not provided and directs users to contact the repository owner. A third-party dataset index labels the terms as custom. The CC BY 4.0 notice on the PPG-beats documentation website applies to that documentation and does not establish the dataset license. Confirm the official Borealis terms before downloading, committing, or redistributing data. Keep the benchmark test-only; its description says not to train or tune on it.
 
 Sources: https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980, https://peterhcharlton.github.io/RRest/capnobase_dataset.html, https://ppg-beats.readthedocs.io/en/stable/datasets/capnobase/, https://raw.githubusercontent.com/peterhcharlton/info/master/collating_datasets/collate_capnobase_dataset.m, and https://doi.org/10.5683/SP2/NLB8IT.
 
