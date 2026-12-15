@@ -71,7 +71,7 @@ The output directory is generated at runtime and is not committed.
 
 ECG R-R intervals are an indirect HR reference only. Comparing HR over aligned 10-second windows can produce MAE, RMSE, and bias, but this does not measure individual PPG peak-detection accuracy. Peak-level SE and +P require true PPG systolic-peak labels and one-to-one matching within the paper's ±50 ms tolerance.
 
-A held-out peak-level evaluation dataset is still required for SE/+P. CapnoBase is the leading candidate because it provides expert-labelled PPG pulse peaks across 42 eight-minute records; its description says not to use it for tuning. Confirm its access/usage terms before integrating it. Keep the current PhysioNet PTT record for multi-channel HR diagnostics, not peak-level ground truth.
+A held-out peak-level evaluation dataset is still required for SE/+P. CapnoBase is the leading candidate: 42 eight-minute PPG recordings with expert pulse labels, and its description prohibits training/tuning on the benchmark. Rights are not specified in the NLM catalog; contact the repository owner before downloading or redistributing. Once authorized, inspect the actual file schema and PPG sampling rate before writing an importer. Freeze the paper parameters, evaluate the full set and the 13-adult subset separately, and process independent 20-second windows to match the paper's recording duration. This is external validation on a different clinical population, not an exact reproduction. Keep the current PhysioNet PTT record for multi-channel HR diagnostics, not peak-level ground truth.
 
 ## Current progress
 
@@ -89,6 +89,8 @@ A held-out peak-level evaluation dataset is still required for SE/+P. CapnoBase 
 - [x] Add automatic core calculation checks to the main run.
 - [x] Full six-channel workflow and core tests passed in MATLAB R2021a GitHub Actions.
 - [x] Review CI figures and channel-level HR diagnostics; pleth_2 had the lowest HR MAE/RMSE on the starter record.
+- [x] Strengthen synthetic tests with 50 ms peak-location and exact HR-window-boundary assertions.
+- [ ] Confirm CapnoBase access/usage terms before any data retrieval.
 - [ ] User performs the local MATLAB run after implementation is finalized.
 
 ## Execution
