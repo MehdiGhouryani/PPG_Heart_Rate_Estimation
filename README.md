@@ -30,7 +30,7 @@ run('matlab/main.m')
 
 The script configuration at the top of main.m controls the PPG channel, displayed time segment, and HR comparison window. A preflight check verifies the MATLAB release and required functions before tests start. MATLAB R2019b or newer and Signal Processing Toolbox are required.
 
-The startup tests cover synthetic detector boundaries, BPM arithmetic, one-to-one peak scoring, the inclusive ±50 ms match boundary, empty inputs, and malformed HR series.
+The startup tests cover synthetic peak timing within ±50 ms, detector segment boundaries, BPM arithmetic, one-to-one peak scoring, exact HR-window boundaries, empty inputs, non-finite PPG, duplicate/unsorted indices, and malformed HR series.
 
 The complete workflow runs the same detector on all six PPG channels and saves a channel-level HR diagnostic table, selected-channel figures, CSV summaries, and a MAT results file in results/. The ECG comparison is HR-level only; it is not PPG peak-level ground truth.
 
@@ -74,7 +74,7 @@ PPG_Heart_Rate_Estimation/
 - [x] Core tests and full six-channel MATLAB analysis passed in GitHub Actions.
 - [x] Analysis outputs and diagnostic plots uploaded as a workflow artifact.
 
-**MATLAB CI runtime validation passed. PPG peak-level accuracy is still unmeasured because the starter dataset contains ECG, not PPG, peak annotations.**
+**Latest MATLAB R2021a CI run passed**, including the expanded regression suite and full six-channel workflow. The `ppg-analysis-results` artifact contains the generated plots, CSV summaries, and MAT results. PPG peak-level accuracy is still unmeasured because the starter dataset contains ECG, not PPG, peak annotations.
 
 ## References
 
