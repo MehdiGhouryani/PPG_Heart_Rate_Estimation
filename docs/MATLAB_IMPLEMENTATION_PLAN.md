@@ -21,7 +21,7 @@ No GUI, machine learning, mobile app, or unrelated feature is in scope.
 
 The reference method has been checked against Method IV and Table 2, Algorithm IV in Elgendi et al. (2013). Exact sequence and sample-rate conversion are recorded in ALGORITHM.md.
 
-For the 500 Hz starter record: 0.5–8 Hz zero-phase Butterworth bandpass as a second-order bandpass design (`butter(1,...,'bandpass')`); 111 ms / 667 ms centered moving-average windows become 55 / 333 samples using nearest-odd rounding; offset coefficient 0.02; accept candidate blocks whose inclusive width is at least W1. The 508-second record is evenly partitioned into near-20-second core segments for local alpha estimation without leaving a short final segment. Centered moving averages and candidate blocks are computed across the full continuous record, so segment boundaries do not create artificial moving-average edges or duplicate detections.
+For the 500 Hz starter record: 0.5–8 Hz zero-phase Butterworth bandpass as a second-order bandpass design (`butter(1,...,'bandpass')`); 111 ms / 667 ms centered moving-average windows become 55 / 333 samples using nearest-odd rounding; offset coefficient 0.02; accept candidate blocks whose inclusive width is at least W1. The 508-second record is evenly partitioned into near-20-second core segments for local alpha estimation without leaving a short final segment. Centered moving averages and candidate blocks are computed across the full continuous record. Only complete moving-average windows are used; incomplete windows at the record edges are excluded, and segment boundaries do not create artificial moving-average edges or duplicate detections.
 
 The code selects the maximum absolute filtered-PPG amplitude within each accepted block, following the paper's final peak-localization instruction. The clipped-squared signal is used to generate candidate blocks.
 
@@ -51,7 +51,7 @@ matlab/
 - evaluatePeakDetection.m: one-to-one peak matching and TP/FP/FN, Sensitivity, Positive Predictivity, and paper score when true PPG annotations are available.
 - compareHeartRate.m: aligned time-window comparison of PPG-derived and ECG-derived HR.
 - plotProjectResults.m: channel overview, detection diagnostics, and HR comparison figures.
-- tests/run_tests.m: synthetic checks for detector boundaries, BPM arithmetic, HR comparison, one-to-one peak metrics, empty detections, and invalid input handling.
+- tests/run_tests.m: synthetic checks for detector boundaries, BPM arithmetic, HR comparison, one-to-one peak metrics, empty detections, and invalid input handling, incomplete moving-average edges, and HR intervals beyond the record duration.
 
 ## Outputs created by the completed run
 
