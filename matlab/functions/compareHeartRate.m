@@ -16,7 +16,7 @@ validateHeartRate(ecgHR,'ecgHR');
 if any(ppgHR.intervalTimesSec > durationSec) || ...
         any(ecgHR.intervalTimesSec > durationSec)
     error('HR interval times must not exceed durationSec.');
-
+end
 
 nWindows = ceil(durationSec / windowSec);
 starts = (0:nWindows-1)' * windowSec;
