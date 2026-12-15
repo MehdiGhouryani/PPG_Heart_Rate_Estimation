@@ -17,7 +17,7 @@ Build a compact MATLAB workflow for PPG visualization, systolic-peak detection, 
 | Six-channel MATLAB workflow | Complete |
 | BPM and ECG-based HR comparison | Complete; HR-level only |
 | Figures and CSV/MAT export | Complete |
-| Synthetic regression tests | Passing in last verified CI run; latest cleanup run pending |
+| Synthetic regression tests | Passing in latest MATLAB R2021a CI run |
 | External PPG peak validation | Pending CapnoBase access and annotation inspection |
 | Final report | Pending external validation decision and final results |
 
@@ -90,6 +90,8 @@ matlab/
     plotProjectResults.m
 tests/run_tests.m
 ```
+
+Latest cleanup verification: [MATLAB Actions run 49432735818](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49432735818) — passed on MATLAB R2021a; regression tests and full six-channel analysis succeeded, and `ppg-analysis-results` was uploaded. The reviewed plots and CSVs retained the previous starter-record metrics.
 
 Generated outputs are written to `results/` and are not committed.
 
