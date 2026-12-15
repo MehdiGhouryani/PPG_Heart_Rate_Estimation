@@ -75,6 +75,23 @@ The supplied s1_sit.csv annotation column marks **ECG R peaks**, not PPG systoli
 
 The current Pulse Transit Time starter record does not contain PPG systolic-peak labels, so it cannot support peak-level SE or +P. CapnoBase IEEE TBME Respiratory Rate Benchmark is a candidate held-out validation set: its 42 eight-minute records include expert-labelled PPG pulse peaks. Its dataset description says it should not be used for training or parameter tuning. Confirm access and usage terms before adding it; if approved, evaluate the fixed paper parameters only and report SE, +P, and the paper's combined score using one-to-one matching within ±50 ms. Sources: https://doi.org/10.5683/SP2/NLB8IT and https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980.
 
+## External benchmark protocol
+
+CapnoBase IEEE TBME RR Benchmark is a candidate **held-out test set**: its repository description reports 42 eight-minute PPG recordings with expert pulse-peak labels and explicitly says not to train or tune on the benchmark. The NLM catalog reports that rights information is not provided and directs users to contact the repository owner. Do not download, commit, or redistribute its files until the repository's access and usage terms are confirmed.
+
+Before implementing an importer, inspect the authorized files and record the actual PPG sampling rate, signal field names, annotation field names, units, index base, and missing/artifact conventions. Do not infer these from secondary examples. Preserve the original sample indices and convert annotation times only after the sample rate is verified.
+
+Evaluation protocol once access is approved:
+
+1. Freeze the paper parameters before reading benchmark scores: 0.5–8 Hz, second-order zero-phase Butterworth, W1=111 ms, W2=667 ms, beta=0.02, and ±50 ms one-to-one matching.
+2. Treat the 42 eight-minute records as test-only; no parameter search, per-record threshold tuning, or manual score-driven changes.
+3. Because the paper used 20-second records, define the segmentation protocol before scoring. Process fixed 20-second windows independently, preserve each window's original offset, and document any incomplete final window. Do not silently reuse the current long-record alpha adaptation as if it were identical to the paper's original 20-second recording protocol.
+4. Report pooled TP/FP/FN, Sensitivity, Positive Predictivity, the paper's combined score, and timing error. Also report per-record distributions so a few long/easy records cannot hide failures.
+5. Report all 42 records and the 13-adult subset separately. The dataset includes 29 pediatric and 13 adult cases, so its population differs from the paper's 40 healthy adult emergency responders.
+6. State explicitly that this is external validation on a different clinical population, not an exact reproduction of the paper's original experiment or headline score.
+
+Sources: [NLM Dataset Catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0000127980), [CapnoBase dataset description](https://peterhcharlton.github.io/RRest/capnobase_dataset.html), [published study describing the 29 pediatric / 13 adult cohort](https://pmc.ncbi.nlm.nih.gov/articles/PMC10604201/).
+
 ## Paper locations
 
 - Data collection and original study labels: PDF p. 2.
