@@ -55,7 +55,7 @@ matlab/
 
 ## Outputs created by the completed run
 
-A compact core test script runs automatically before analysis. It checks a synthetic PPG train with pulses near both alpha-segment boundaries, three balanced detector segments, 500 Hz window conversion, known BPM calculations, identical-reference HR comparison, flat-signal rejection, and empty-detection handling. The script writes to results/:
+A compact core test script runs automatically before analysis. It checks a synthetic PPG train with pulses near both alpha-segment boundaries, three balanced detector segments, 500 Hz window conversion, known BPM calculations, identical-reference HR comparison, flat-signal rejection, empty-detection handling, ±50 ms synthetic peak-location tolerance, exact HR-window boundaries, non-finite signals, and invalid/unsorted peak indices. The expanded suite passed in MATLAB R2021a CI. The script writes to results/:
 
 - ppg_channel_overview.png
 - ppg_detection_detail.png
@@ -89,7 +89,8 @@ A held-out peak-level evaluation dataset is still required for SE/+P. CapnoBase 
 - [x] Add automatic core calculation checks to the main run.
 - [x] Full six-channel workflow and core tests passed in MATLAB R2021a GitHub Actions.
 - [x] Review CI figures and channel-level HR diagnostics; pleth_2 had the lowest HR MAE/RMSE on the starter record.
-- [x] Strengthen synthetic tests with 50 ms peak-location and exact HR-window-boundary assertions.
+- [x] Strengthen synthetic tests with 50 ms peak-location, exact HR-window-boundary, invalid-signal, and invalid-index assertions.
+- [x] Confirm expanded regression suite and full analysis pass in MATLAB R2021a CI.
 - [ ] Confirm CapnoBase access/usage terms before any data retrieval.
 - [ ] User performs the local MATLAB run after implementation is finalized.
 
