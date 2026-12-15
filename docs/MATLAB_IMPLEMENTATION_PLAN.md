@@ -25,11 +25,12 @@ The configuration section in `main.m` controls the input CSV, sampling frequency
 | `estimateHeartRate.m` | Peak times, IBI, BPM |
 | `compareHeartRate.m` | Time-window PPG/ECG HR comparison |
 | `evaluatePeakDetection.m` | One-to-one PPG peak scoring when genuine labels exist |
+| `inspectCapnoBaseFile.m` | Read-only MAT metadata and nested annotation-field inventory |
 | `plotProjectResults.m` | Diagnostic plots |
 
 ## Validation
 
-`tests/run_tests.m` checks CSV schema and ECG-label validation, sample-derived time, synthetic peak timing, segment boundaries, complete moving-average windows, BPM arithmetic, one-to-one peak matching, tolerance boundaries, empty sets, row/column HR vectors, invalid inputs, and HR-window limits.
+`tests/run_tests.m` checks CSV schema and ECG-label validation, MAT metadata/field inventory, sample-derived time, synthetic peak timing, segment boundaries, complete moving-average windows, BPM arithmetic, one-to-one peak matching, tolerance boundaries, empty sets, row/column HR vectors, invalid inputs, and HR-window limits.
 
 The starter record contains ECG R-peak labels only. Its evaluation is restricted to HR-level comparison; peak-level scores are unavailable until a separately annotated PPG dataset is authorized and inspected.
 
