@@ -105,7 +105,7 @@ matlab/
 - [ ] User performs the local MATLAB run after implementation is finalized.
 - [x] Review CI plots/results and select pleth_2 for this starter record based on HR-level agreement only.
 - [x] Strengthen synthetic tests with 50 ms peak-location, exact HR-window-boundary, invalid-signal, and invalid-index assertions.
-- [ ] Confirm the expanded regression suite passes in the latest MATLAB CI run.
+- [x] Confirm the expanded regression suite passes in MATLAB R2021a CI.
 
 ## Execution policy
 
@@ -140,4 +140,5 @@ matlab/
 - Results were uploaded as the `ppg-analysis-results` Actions artifact. The HR plot title was shortened after reviewing the CI image; a concurrency guard now cancels superseded runs.
 - Rechecked Algorithm IV against the original article: maximum absolute filtered-PPG value is selected inside accepted blocks; the implementation matches this step.
 - Defined a locked CapnoBase test-only protocol: inspect actual MAT schema/rate only after authorization, no tuning, fixed 20-second windows, all-record and adult-subset reporting.
-- Strengthened synthetic regression tests for peak timing within ±50 ms, exact HR-window boundaries, non-finite PPG, duplicate peaks, and unsorted annotations; latest MATLAB CI verification is pending. Peak-level real-data validation remains pending.
+- Strengthened synthetic regression tests for peak timing within ±50 ms, exact HR-window boundaries, non-finite PPG, duplicate peaks, and unsorted annotations; all passed in MATLAB R2021a CI.
+- Latest CI run completed successfully and uploaded `ppg-analysis-results` (figures, CSV summaries, and MAT results). Peak-level real-data validation remains pending.
