@@ -41,6 +41,21 @@ end
 assert(invalidAnnotationsRejected, ...
     'Non-binary ECG annotation values must be rejected.');
 
+% MAT schema inspector reports annotation paths without assuming their meaning.
+testMat = [tempname '.mat'];
+cleanupMat = onCleanup(@() deleteIfPresent(testMat)); %#ok<NASGU>
+signal = struct('pleth',struct('y',[sin((1:99)') ; NaN]));
+param = struct('samplingrate',struct('pleth',100));
+labels = struct('pleth',struct('peak',struct('x',[10;30;50])), ...
+    'ecg',struct('peak',struct('x',[12;32;52])));
+save(testMat,'signal','param','labels');
+matAudit = inspectCapnoBaseFile(testMat);
+assert(matAudit.sampleCount == 100 && matAudit.samplingRateHz == 100 && ...
+    abs(matAudit.durationSec-0.99) < 1e-12 && matAudit.nonFinitePpgSamples == 1, ...
+    'MAT inspector did not report PPG metadata correctly.');
+assert(any(strcmp(matAudit.candidatePeakOrBeatPaths,'labels.pleth.peak.x')), ...
+    'MAT inspector did not expose candidate PPG annotation paths.');
+
 % Synthetic train includes beats close to both alpha-segment boundaries.
 t = (0:1/Fs:25-1/Fs)';
 syntheticPpg = zeros(size(t));
