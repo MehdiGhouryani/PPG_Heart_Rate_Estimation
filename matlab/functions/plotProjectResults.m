@@ -44,6 +44,7 @@ for k = 1:numel(record.ppgChannels)
 end
 sgtitle(sprintf('All PPG Channels — %.1f to %.1f seconds',t0,t1));
 print(fig1,fullfile(outputDir,'ppg_channel_overview.png'),'-dpng','-r150');
+close(fig1);
 
 % Keep raw and filtered amplitudes on separate axes.
 peakMask = detector.peakIndices >= firstSample & detector.peakIndices <= lastSample;
@@ -99,6 +100,7 @@ ylabel('ECG');
 title('ECG with ECG R-peak annotations (not PPG labels)');
 legend('ECG','ECG R peaks','Location','best');
 print(fig2,fullfile(outputDir,'ppg_detection_detail.png'),'-dpng','-r150');
+close(fig2);
 
 % Compare PPG- and ECG-derived heart rate by time window.
 fig3 = figure('Name','Heart Rate Comparison','Color','w');
@@ -111,7 +113,9 @@ hold off;
 grid on;
 xlabel('Time (seconds)');
 ylabel('Heart rate (BPM)');
-title('PPG vs ECG Heart Rate (10-s Windows)');
+title(sprintf('PPG vs ECG Heart Rate (%.0f-s Windows)', ...
+    comparison.windowDurationSec));
 legend('PPG-derived HR','ECG-derived HR','Location','best');
 print(fig3,fullfile(outputDir,'heart_rate_comparison.png'),'-dpng','-r150');
+close(fig3);
 end
