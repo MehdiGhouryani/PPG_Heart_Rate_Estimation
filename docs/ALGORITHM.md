@@ -67,6 +67,12 @@ The supplied s1_sit.csv annotation column marks **ECG R peaks**, not PPG systoli
 - ECG R-R intervals may be compared with PPG P-P intervals at the heart-rate/window level.
 - ECG R peaks are not used as PPG peak ground truth; no PPG peak-level TP, FP, FN, SE, or +P is claimed.
 
+## Source-text ambiguities to preserve
+
+- Table 2, line 21 says to select the “max. value” within an accepted block, while the prose immediately after Table 2 explicitly says to find the **maximum absolute value**. The MATLAB implementation follows the prose and uses `max(abs(filtered(block)))`; this interpretation is documented rather than silently treating the pseudocode wording as identical.
+- The Abstract reports 99.84% Sensitivity and 99.89% Positive Predictivity, while the Conclusion reports 99.89% Sensitivity and 99.84% Positive Predictivity. Table 4 reports condition-specific results, and Table 3 reports the parameter-optimization phase. These figures describe different summaries and must not be merged into a single claimed target without reconciling the paper's tables and raw counts.
+- The paper calls the method Method IV / Algorithm IV in the section and pseudocode, but Figure 8 and some result captions call it Method VI. Use the full method name when presenting it.
+
 ## Peak-level evaluation implementation
 
 `matlab/functions/evaluatePeakDetection.m` performs sorted one-to-one matching between detected and reference PPG peak indices using a configurable time tolerance. It reports TP, FP, FN, Sensitivity, Positive Predictivity, mean absolute timing error, and the paper's combined score \((SE + +P)/2\). The matching is one-to-one so one reference pulse cannot validate multiple detections. The function is covered by synthetic unit tests. It must only be used with true PPG systolic-peak annotations; the starter dataset's `peaks` field contains ECG R peaks and is not passed to this function.
