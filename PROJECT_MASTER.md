@@ -17,7 +17,7 @@ Build a compact MATLAB workflow for PPG visualization, systolic-peak detection, 
 | Six-channel MATLAB workflow | Complete |
 | BPM and ECG-based HR comparison | Complete; HR-level only |
 | Figures and CSV/MAT export | Complete |
-| Synthetic regression tests | Passing in latest MATLAB R2021a CI run |
+| Synthetic regression tests | Prior suite passed; new MAT-inspector test awaiting CI run 49437013381 |
 | External PPG peak validation | MAT schema inspector ready; authorized data and rights pending |
 | Final report | Pending external validation decision and final results |
 
@@ -92,7 +92,7 @@ matlab/
 tests/run_tests.m
 ```
 
-Latest full verification: [MATLAB Actions run 49433798340](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49433798340) — passed on MATLAB R2021a. CSV-loader validation, detector regression tests, mixed row/column HR-vector handling, and the full six-channel analysis all passed; the results artifact was uploaded. The refreshed outputs retain 613 detected peaks on `pleth_2`, median HR 72.29 BPM, 51 valid windows, MAE 0.300 BPM, and RMSE 0.398 BPM.
+Last successful full verification: [MATLAB Actions run 49433798340](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49433798340) — passed on MATLAB R2021a. It covered CSV-loader validation, detector regression tests, mixed row/column HR-vector handling, and full six-channel analysis. The new CapnoBase MAT-inspector regression is being checked in [run 49437013381](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49437013381). The last verified starter metrics remain 613 detected peaks on `pleth_2`, median HR 72.29 BPM, 51 valid windows, MAE 0.300 BPM, and RMSE 0.398 BPM.
 
 Generated outputs are written to `results/` and are not committed.
 
