@@ -74,7 +74,7 @@ PPG_Heart_Rate_Estimation/
 - [x] Core tests and full six-channel MATLAB analysis passed in GitHub Actions.
 - [x] Analysis outputs and diagnostic plots uploaded as a workflow artifact.
 
-**Latest MATLAB R2021a CI run passed**, including the expanded regression suite and full six-channel workflow. The `ppg-analysis-results` artifact contains the generated plots, CSV summaries, and MAT results. PPG peak-level accuracy is still unmeasured because the starter dataset contains ECG, not PPG, peak annotations.
+**Latest MATLAB R2021a CI run passed**, including the expanded regression suite and full six-channel workflow ([run 49429519147](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49429519147)). The `ppg-analysis-results` artifact contains the generated plots, CSV summaries, and MAT results. PPG peak-level accuracy is still unmeasured because the starter dataset contains ECG, not PPG, peak annotations.
 
 ## References
 
