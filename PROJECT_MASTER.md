@@ -8,7 +8,7 @@ Build a compact MATLAB workflow for PPG visualization, systolic-peak detection, 
 
 ## Status
 
-**Implementation complete for the starter dataset; independent PPG peak validation remains blocked by benchmark access and file-schema verification.**
+**Starter-dataset workflow is complete and CI-verified; independent PPG peak validation is prepared but awaits authorized CapnoBase files and rights confirmation.**
 
 | Area | Status |
 |---|---|
@@ -18,7 +18,7 @@ Build a compact MATLAB workflow for PPG visualization, systolic-peak detection, 
 | BPM and ECG-based HR comparison | Complete; HR-level only |
 | Figures and CSV/MAT export | Complete |
 | Synthetic regression tests | Passing in latest MATLAB R2021a CI run |
-| External PPG peak validation | Pending CapnoBase access and annotation inspection |
+| External PPG peak validation | MAT schema inspector ready; authorized data and rights pending |
 | Final report | Pending external validation decision and final results |
 
 ## Starter dataset
@@ -61,7 +61,7 @@ The last verified full run on the configured illustrative channel `pleth_2` repo
 - The benchmark description says it is for testing/comparison and must not be used for training or tuning.
 - The NLM catalog lists no rights information and directs users to contact the repository owner. The CC BY 4.0 notice on the PPG-beats documentation site applies to that documentation, not necessarily to the dataset. Confirm the official Borealis terms before downloading or redistributing files.
 - Published sources describe original PPG acquisition at 100 Hz and upsampling to 300 Hz. Read each MAT file's `param.samplingrate.pleth`; never hardcode the rate.
-- A public MATLAB collator reads `signal.pleth.y` and `param.samplingrate.pleth`, maps ECG R peaks from `labels.ecg.peak.x`, and explicitly says PPG peak annotations are additional variables it does not import. The PPG annotation field path remains unverified; inspect authorized source MAT files before implementing an importer.
+- A public MATLAB collator reads `signal.pleth.y` and `param.samplingrate.pleth`, maps ECG R peaks from `labels.ecg.peak.x`, and explicitly says PPG peak annotations are additional variables it does not import. The PPG annotation field path remains unverified. `matlab/functions/inspectCapnoBaseFile.m` now inventories nested fields and per-record metadata without assuming annotation semantics.
 
 **Locked evaluation protocol:** freeze the paper parameters; use the 42 records as test-only; define independent 20-second windows before scoring; report pooled and per-record TP/FP/FN, Sensitivity, Positive Predictivity, mean absolute timing error, and the paper score (mean of Sensitivity and Positive Predictivity). Report all 42 records and the 13-adult subset separately. Do not tune on benchmark results. This is external validation, not exact reproduction of the paper's original cohort.
 
