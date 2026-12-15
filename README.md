@@ -43,4 +43,4 @@ The peak-scoring helper `evaluatePeakDetection.m` is tested synthetically and mu
 
 GitHub Actions runs the synthetic regression suite and full six-channel analysis on MATLAB R2021a, then uploads the generated outputs as `ppg-analysis-results`.
 
-Latest full-analysis and regression run passed on MATLAB R2021a: [MATLAB Actions run 49433798340](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49433798340). The artifact includes the refreshed figures, CSV summaries, and MAT results.
+Last successful full-analysis run on MATLAB R2021a: [MATLAB Actions run 49433798340](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49433798340). The new CapnoBase MAT-inspector regression is being verified in [run 49437013381](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49437013381).
