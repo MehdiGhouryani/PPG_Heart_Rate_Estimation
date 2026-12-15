@@ -36,6 +36,16 @@ assert(all(diff(syntheticPeaks) > 0), ...
     'Detected peak indices must be unique and strictly increasing.');
 assert(numel(syntheticPeaks) == numel(pulseTimes), ...
     'Segment-boundary pulses were missed or duplicated.');
+invalidSignalRejected = false;
+badSignal = syntheticPpg;
+badSignal(1) = NaN;
+try
+    detectSystolicPeaks(badSignal,Fs,params);
+catch
+    invalidSignalRejected = true;
+end
+assert(invalidSignalRejected, ...
+    'Non-finite PPG samples must be rejected.');
 expectedPeakIndices = round(pulseTimes(:)*Fs)+1;
 assert(max(abs(syntheticPeaks-expectedPeakIndices)) <= round(0.05*Fs), ...
     'Synthetic systolic peak locations exceed the 50 ms tolerance.');
@@ -75,6 +85,15 @@ end
 assert(invalidEstimateRejected, ...
     'Non-numeric empty peak input must be rejected.');
 
+invalidPeakOrderRejected = false;
+try
+    estimateHeartRate([1;1],Fs);
+catch
+    invalidPeakOrderRejected = true;
+end
+assert(invalidPeakOrderRejected, ...
+    'Duplicate peak indices must be rejected.');
+
 invalidEvaluatorRejected = false;
 try
     evaluatePeakDetection('',[],Fs,0.05);
@@ -83,6 +102,15 @@ catch
 end
 assert(invalidEvaluatorRejected, ...
     'Non-numeric empty evaluator input must be rejected.');
+
+invalidReferenceOrderRejected = false;
+try
+    evaluatePeakDetection([101;201],[201;101],Fs,0.05);
+catch
+    invalidReferenceOrderRejected = true;
+end
+assert(invalidReferenceOrderRejected, ...
+    'Unsorted reference annotations must be rejected.');
 
 emptyEval = evaluatePeakDetection([],[],Fs,0.05);
 assert(isnan(emptyEval.sensitivity) && isnan(emptyEval.positivePredictivity), ...
