@@ -11,6 +11,36 @@ assert(abs(knownHR.meanBpm - 60) < 1e-9, ...
 assert(abs(knownHR.medianBpm - 60) < 1e-9, ...
     'Median heart-rate calculation failed.');
 
+% CSV loader validates schema and ECG annotation semantics.
+testFile = [tempname '.csv'];
+cleanupFile = onCleanup(@() deleteIfPresent(testFile)); %#ok<NASGU>
+sampleCount = 20;
+loaderTable = table((1:sampleCount)',(2:sampleCount+1)', ...
+    (3:sampleCount+2)',(4:sampleCount+3)', ...
+    (5:sampleCount+4)',(6:sampleCount+5)', ...
+    'VariableNames',{'pleth_1','pleth_2','pleth_3', ...
+    'pleth_4','pleth_5','pleth_6'});
+loaderTable.ecg = sin((1:sampleCount)');
+loaderTable.peaks = zeros(sampleCount,1);
+loaderTable.peaks([3 12 19]) = 1;
+writetable(loaderTable,testFile);
+loadedRecord = loadPPGRecord(testFile,Fs);
+assert(loadedRecord.sampleCount == sampleCount && ...
+    isequal(loadedRecord.ecgRPeakIndices,[3;12;19]) && ...
+    abs(loadedRecord.durationSec-(sampleCount-1)/Fs) < 1e-12, ...
+    'CSV loader did not preserve samples, ECG labels, or sample-derived time.');
+invalidLoaderTable = loaderTable;
+invalidLoaderTable.peaks(5) = 2;
+writetable(invalidLoaderTable,testFile);
+invalidAnnotationsRejected = false;
+try
+    loadPPGRecord(testFile,Fs);
+catch
+    invalidAnnotationsRejected = true;
+end
+assert(invalidAnnotationsRejected, ...
+    'Non-binary ECG annotation values must be rejected.');
+
 % Synthetic train includes beats close to both alpha-segment boundaries.
 t = (0:1/Fs:25-1/Fs)';
 syntheticPpg = zeros(size(t));
@@ -150,6 +180,12 @@ boundaryWindows = compareHeartRate(knownHR,knownHR,2,1);
 assert(boundaryWindows.metrics.validWindowCount == 2 && ...
     all(boundaryWindows.windows.PPG_HR_BPM == 60), ...
     'HR intervals on exact window boundaries were assigned incorrectly.');
+rowPpgHR = struct('intervalTimesSec',[0.5 1.5],'bpm',[60 60]);
+columnEcgHR = struct('intervalTimesSec',[0.5;1.5],'bpm',[60;60]);
+orientationComparison = compareHeartRate(rowPpgHR,columnEcgHR,2,1);
+assert(orientationComparison.metrics.validWindowCount == 2 && ...
+    orientationComparison.metrics.maeBpm == 0, ...
+    'HR comparison must support row and column interval vectors.');
 
 emptyHR = estimateHeartRate([], Fs);
 assert(isnan(emptyHR.meanBpm) && isnan(emptyHR.medianBpm), ...
@@ -178,5 +214,11 @@ end
 assert(outsideDurationRejected, ...
     'HR intervals beyond the record duration must be rejected.');
 
-fprintf('Core detector, heart-rate, and peak-evaluation tests passed.\n');
+fprintf('Core loader, detector, heart-rate, and peak-evaluation tests passed.\n');
+end
+
+function deleteIfPresent(filePath)
+if isfile(filePath)
+    delete(filePath);
+end
 end
