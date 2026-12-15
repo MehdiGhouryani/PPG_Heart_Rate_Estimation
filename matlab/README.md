@@ -1,25 +1,28 @@
 # MATLAB Program
 
-The complete analysis is launched from the repository root:
+Run from the repository root:
 
-~~~matlab
+```matlab
 run('matlab/main.m')
-~~~
+```
 
-Before the final run, check the configuration section at the top of main.m:
+## Configuration
 
-- cfg.ppgChannel: one of pleth_1 through pleth_6.
-- cfg.viewWindowSec: time interval shown in the detailed plots.
-- cfg.hrWindowSec: interval used for the PPG/ECG heart-rate comparison.
+Edit the configuration section at the top of `main.m`:
 
-The program loads the starter CSV, displays all six PPG channels, detects systolic peaks on the selected channel, estimates BPM, compares PPG-derived and ECG-derived HR over time windows, and saves figures/tables/MAT results under results/.
+- `cfg.ppgChannel`: channel used for detailed plots and the primary summary.
+- `cfg.viewWindowSec`: time interval shown in diagnostic plots.
+- `cfg.hrWindowSec`: window used for PPG/ECG HR comparison.
 
-`evaluatePeakDetection.m` computes one-to-one TP/FP/FN, Sensitivity, Positive Predictivity, and the paper's mean score within a configurable timing tolerance. Use it only with genuine PPG systolic-peak labels; do not pass the starter CSV's ECG R-peak annotations.
+The detector runs on all six PPG channels. The configured channel controls the detailed plots and primary output; the channel table provides HR-level diagnostics for all six.
 
-**Preflight:** the main script checks required MATLAB functions before running tests.
+## Requirements
 
-**Environment:** MATLAB R2019b or newer.
+- MATLAB R2019b or newer.
+- Signal Processing Toolbox (`butter`, `filtfilt`).
 
-**Dependency:** MATLAB Signal Processing Toolbox (butter, filtfilt).
+The preflight checks required functions, then runs synthetic regression tests and the full analysis.
 
-**Annotation limitation:** the CSV peaks column contains ECG R peaks, not PPG systolic-peak labels. The program therefore does not report PPG peak-level sensitivity or positive predictivity.
+## Evaluation limit
+
+The starter CSV's `peaks` column contains ECG R peaks, not PPG systolic-peak labels. ECG supports HR-level comparison only. Use `evaluatePeakDetection.m` only with genuine PPG systolic-peak annotations.
