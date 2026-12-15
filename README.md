@@ -37,6 +37,7 @@ The peak-scoring helper `evaluatePeakDetection.m` is tested synthetically and mu
 - `docs/PROJECT_PLAN.md` — project scope and report outline.
 - `docs/MATLAB_IMPLEMENTATION_PLAN.md` — code architecture and outputs.
 - `data/README.md` — dataset provenance and constraints.
+- `matlab/functions/inspectCapnoBaseFile.m` — optional read-only CapnoBase MAT schema audit.
 
 ## CI
 
