@@ -13,8 +13,11 @@ if ~isnumeric(durationSec) || ~isreal(durationSec) || ...
 end
 validateHeartRate(ppgHR,'ppgHR');
 validateHeartRate(ecgHR,'ecgHR');
-if any(ppgHR.intervalTimesSec > durationSec) || ...
-        any(ecgHR.intervalTimesSec > durationSec)
+ppgTimes = ppgHR.intervalTimesSec(:);
+ppgValues = ppgHR.bpm(:);
+ecgTimes = ecgHR.intervalTimesSec(:);
+ecgValues = ecgHR.bpm(:);
+if any(ppgTimes > durationSec) || any(ecgTimes > durationSec)
     error('HR interval times must not exceed durationSec.');
 end
 
@@ -27,17 +30,17 @@ ecgBpm = nan(nWindows,1);
 
 for k = 1:nWindows
     if k == nWindows
-        ppgMask = ppgHR.intervalTimesSec >= starts(k) & ppgHR.intervalTimesSec <= ends(k);
-        ecgMask = ecgHR.intervalTimesSec >= starts(k) & ecgHR.intervalTimesSec <= ends(k);
+        ppgMask = ppgTimes >= starts(k) & ppgTimes <= ends(k);
+        ecgMask = ecgTimes >= starts(k) & ecgTimes <= ends(k);
     else
-        ppgMask = ppgHR.intervalTimesSec >= starts(k) & ppgHR.intervalTimesSec < ends(k);
-        ecgMask = ecgHR.intervalTimesSec >= starts(k) & ecgHR.intervalTimesSec < ends(k);
+        ppgMask = ppgTimes >= starts(k) & ppgTimes < ends(k);
+        ecgMask = ecgTimes >= starts(k) & ecgTimes < ends(k);
     end
     if any(ppgMask)
-        ppgBpm(k) = median(ppgHR.bpm(ppgMask));
+        ppgBpm(k) = median(ppgValues(ppgMask));
     end
     if any(ecgMask)
-        ecgBpm(k) = median(ecgHR.bpm(ecgMask));
+        ecgBpm(k) = median(ecgValues(ecgMask));
     end
 end
 
