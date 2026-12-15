@@ -42,4 +42,4 @@ The peak-scoring helper `evaluatePeakDetection.m` is tested synthetically and mu
 
 GitHub Actions runs the synthetic regression suite and full six-channel analysis on MATLAB R2021a, then uploads the generated outputs as `ppg-analysis-results`.
 
-Latest verified run before the current cleanup: [MATLAB Actions run 49429519147](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49429519147). Current cleanup changes require a fresh CI run before being considered verified.
+Latest cleanup and full-analysis verification passed on MATLAB R2021a: [MATLAB Actions run 49432735818](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49432735818). The run uploaded the `ppg-analysis-results` artifact.
