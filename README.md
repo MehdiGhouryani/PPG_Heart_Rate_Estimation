@@ -30,9 +30,9 @@ run('matlab/main.m')
 
 The script configuration at the top of main.m controls the PPG channel, displayed time segment, and HR comparison window. A preflight check verifies the MATLAB release and required functions before tests start. MATLAB R2019b or newer and Signal Processing Toolbox are required.
 
-The startup tests cover synthetic peak timing within ±50 ms, detector segment boundaries, BPM arithmetic, one-to-one peak scoring, exact HR-window boundaries, empty inputs, non-finite PPG, duplicate/unsorted indices, and malformed HR series.
+The startup tests cover synthetic peak timing within ±50 ms, detector segment boundaries, full moving-average edge windows, BPM arithmetic, one-to-one peak scoring, exact HR-window boundaries, empty inputs, non-finite PPG, duplicate/unsorted indices, and malformed or out-of-duration HR series.
 
-The complete workflow runs the same detector on all six PPG channels and saves a channel-level HR diagnostic table, selected-channel figures, CSV summaries, and a MAT results file in results/. The ECG comparison is HR-level only; it is not PPG peak-level ground truth.
+The complete workflow runs the same detector on all six PPG channels and saves a channel-level HR diagnostic table, selected-channel figures, CSV summaries, and a MAT results file in results/. The ECG comparison is HR-level only; it is not PPG peak-level ground truth. The six-channel HR comparison is exploratory; pleth_2 was selected after comparing against the same ECG reference, so its reported error is not an independent validation estimate.
 
 ## Repository structure
 
