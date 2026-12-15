@@ -21,9 +21,40 @@ The paper's method section and pseudocode call this **Method IV / Algorithm IV**
 9. For each accepted block, select the index of the maximum absolute filtered-PPG amplitude within that block, following the paper's final peak-localization instruction. The squared, clipped signal is used for candidate-block generation; the filtered waveform is used to locate the systolic maximum.
 10. Return the detected systolic-peak sample indices.
 
+## Project flowchart
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Load CSV from data/raw]
+    B --> C[Validate six PPG channels, ECG and annotations]
+    C --> D[Build time axis: t = (0:N-1)/Fs]
+    D --> E[Plot PPG channels against time in seconds]
+    E --> F[Select PPG channel]
+    F --> G[Zero-phase Butterworth bandpass: 0.5–8 Hz, order 2]
+    G --> H[Clip negative values and square]
+    H --> I[Centered moving averages: W1=111 ms, W2=667 ms]
+    I --> J[Estimate alpha = 0.02 × mean squared signal]
+    J --> K[Dynamic threshold: THR1 = MAbeat + alpha]
+    K --> L[Create contiguous blocks where MApeak > THR1]
+    L --> M{Block width >= W1?}
+    M -- No --> N[Reject block]
+    M -- Yes --> O[Select max absolute filtered PPG in block]
+    N --> P[Collect detected peak indices]
+    O --> P
+    P --> Q[Convert peak times to IBI and BPM]
+    Q --> R{True PPG peak labels available?}
+    R -- Yes --> S[One-to-one matching within ±50 ms]
+    S --> T[Calculate TP, FP, FN, SE, +P and paper score]
+    R -- No --> U[If ECG R labels exist, compare HR only]
+    U --> V[Report HR MAE, RMSE and bias; no PPG peak scores]
+    T --> W[Export figures, tables and MAT results]
+    V --> W
+    W --> X([End])
+```
+
 ## Long-record adaptation
 
-The original study evaluated 20-second PPG recordings. The supplied starter record is approximately 508 seconds, so the implementation calculates the offset \(\alpha=\beta\bar q\) independently over near-equal core segments targeted at 20 seconds rather than calculating one mean over the entire long record. The record is evenly partitioned to avoid an unusually short final segment. Centered moving averages are calculated once across the full continuous record, and candidate blocks are formed globally; only the offset changes between core segments. This avoids artificial moving-average edges and duplicate detections at segment boundaries. This is a documented long-record adaptation; the per-segment thresholding is not a separate parameter optimization.
+The original study evaluated 20-second PPG recordings. The supplied starter record is approximately 508 seconds, so the implementation calculates the offset \(\alpha=\beta\bar q\) independently over near-equal core segments targeted at 20 seconds rather than calculating one mean over the entire long record. The record is evenly partitioned to avoid an unusually short final segment. Centered moving averages are calculated once across the full continuous record using full windows only; incomplete windows at the record edges are set to NaN and cannot create candidates. Candidate blocks are formed globally; only the offset changes between core segments. This avoids shortened edge windows and duplicate detections at segment boundaries. This is a documented long-record adaptation; the per-segment thresholding is not a separate parameter optimization.
 
 The sequence above follows the article's Method IV text and Table 2 pseudocode (PDF pages 3–6). The moving-average equations are centered windows. The block width is counted inclusively as end - start + 1.
 
