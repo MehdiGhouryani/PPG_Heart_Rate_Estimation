@@ -24,7 +24,8 @@
 
 - Dataset import: [commit a048110](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/commit/a048110789fa2bfd5a5a8f5d361a57368921f519), 132/132 matching source hashes.
 - HUSM code: [commit 689f77b](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/commit/689f77b64533cb82614fb9ea39ef3e69b8c23093).
-- Real HUSM analysis: [CI run 50079901799](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50079901799), outcome not yet verified.
+- First HUSM CI run 50079901799 found a source annotation file with nonchronological rows. Fixed by sorting labels and paired amplitudes in memory (commit 920fea2); raw CSVs remain unchanged.
+- Current HUSM analysis: [CI run 50080461316](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50080461316), in progress; no verified numerical result yet.
 
 ## Next steps
 
