@@ -11,10 +11,8 @@ on:
     branches: [main]
     paths-ignore:
       - 'README.md'
-      - 'PROJECT_MASTER.md'
       - 'docs/**'
       - 'data/README.md'
-      - 'matlab/README.md'
   workflow_dispatch:
 
 permissions:
