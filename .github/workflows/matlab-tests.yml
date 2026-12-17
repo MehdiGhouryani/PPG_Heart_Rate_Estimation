@@ -59,3 +59,28 @@ jobs:
           name: ppg-analysis-results
           path: results/
           if-no-files-found: error
+
+      - name: Set up report generator
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Create Persian Word report
+        run: |
+          python -m pip install --disable-pip-version-check python-docx
+          python .github/scripts/create_report.py
+
+      - name: Prepare hand-in package
+        run: |
+          mkdir -p hand-in
+          cp -a data docs matlab results hand-in/
+          cp "گزارش_خلاصه_پروژه_PPG.docx" hand-in/
+          (cd hand-in && zip -qr ../PPG_Heart_Rate_Estimation_Delivery.zip .)
+
+      - name: Upload hand-in package
+        uses: actions/upload-artifact@v6
+        with:
+          name: PPG_Heart_Rate_Estimation_Delivery
+          path: PPG_Heart_Rate_Estimation_Delivery.zip
+          if-no-files-found: error
+          retention-days: 30
