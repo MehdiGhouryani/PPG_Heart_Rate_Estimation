@@ -22,18 +22,20 @@ if N < 3*Fs
 end
 x = beats.peakx;
 if ~isnumeric(x) || isempty(x) || any(~isfinite(x)) || ...
-        any(x ~= round(x)) || any(x < 0) || any(x >= N) || any(diff(x) <= 0)
+        any(x ~= round(x)) || any(x < 0) || any(x >= N) || numel(unique(x)) ~= numel(x)
     error('Invalid zero-based HUSM peak labels: %s',recordDir);
 end
 if ~isnumeric(beats.peaky) || any(~isfinite(beats.peaky))
     error('Invalid HUSM peak amplitudes: %s',recordDir);
 end
+% Sort annotations without changing labels or source files.
+[x,order] = sort(x(:));
 [subjectDir,phase] = fileparts(recordDir);
 [groupDir,subject] = fileparts(subjectDir);
 [~,group] = fileparts(groupDir);
 record = struct('Fs',Fs,'sampleCount',N,'timeSec',(0:N-1)'/Fs, ...
     'durationSec',(N-1)/Fs,'redRaw',raw(:,1),'irRaw',raw(:,2), ...
     'ppg',1-raw(:,2),'referenceIndices',double(x(:))+1, ...
-    'referenceAmplitude',beats.peaky(:),'group',string(group), ...
+    'referenceAmplitude',beats.peaky(order),'group',string(group), ...
     'subject',string(subject),'phase',string(phase));
 end

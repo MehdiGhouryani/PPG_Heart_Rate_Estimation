@@ -17,7 +17,7 @@ The 132 CSVs in raw/husm were imported byte-for-byte from that pinned author rep
 - 66 records, approximately 60 seconds each, sampled at 200 Hz.
 - Published total: 6572 manual systolic peak annotations, annotated by one researcher and audited by another.
 - Each record directory contains ppg.csv (REDsignal, IRsignal) and beats.csv (peakx, peaky).
-- The author's read_datasets.py uses 1 - IRsignal as the detector input. peakx is a zero-based sample position; MATLAB uses peakx + 1. Plot time as (index - 1)/200. peaky is preserved but not used to recalculate ground-truth positions.
+- The author's read_datasets.py uses 1 - IRsignal as the detector input. peakx is a zero-based sample position; MATLAB uses peakx + 1. Plot time as (index - 1)/200. peaky is preserved but not used to recalculate ground-truth positions. The loader sorts out-of-order annotation rows by peakx, preserving the paired amplitudes; duplicate or out-of-range indices are rejected. At least one upstream record has unsorted rows. No raw CSV is edited.
 
 No ground-truth label is derived from our algorithm. No record is removed on the basis of its score.
 
