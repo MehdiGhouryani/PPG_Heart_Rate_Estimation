@@ -63,6 +63,41 @@ assert(isempty(noLabelAudit.annotationPaths) && ...
     isempty(noLabelAudit.candidatePeakOrBeatPaths), ...
     'MAT inspector must handle files without a labels structure.');
 
+% CapnoBase loader keeps PPG labels separate from ECG labels.
+capnoMat = [tempname '.mat'];
+cleanupCapno = onCleanup(@() deleteIfPresent(capnoMat)); %#ok<NASGU>
+signal = struct('pleth',struct('y',sin((1:1200)'/20)));
+param = struct('samplingrate',struct('pleth',300));
+labels = struct('pleth',struct( ...
+    'peak',struct('x',[11;101;201]), ...
+    'artif',struct('x',[0;50;400;500])));
+save(capnoMat,'signal','param','labels');
+capnoRecord = loadCapnoBaseRecord(capnoMat);
+assert(capnoRecord.Fs == 300 && capnoRecord.sampleCount == 1200 && ...
+    isequal(capnoRecord.ppgSystolicPeakIndices,[11;101;201]) && ...
+    isequal(capnoRecord.ppgArtifactIntervals,[1 50;400 500]), ...
+    'CapnoBase loader did not preserve PPG peak or artifact annotations.');
+assert(capnoRecord.artifactAnnotationsAvailable && ...
+    abs(capnoRecord.durationSec-1199/300) < 1e-12, ...
+    'CapnoBase loader metadata or artifact availability is incorrect.');
+
+labels.pleth.artif.x = {[0;20],[40;60]};
+save(capnoMat,'signal','param','labels');
+cellArtifactRecord = loadCapnoBaseRecord(capnoMat);
+assert(isequal(cellArtifactRecord.ppgArtifactIntervals,[1 20;40 60]), ...
+    'CapnoBase cell-array artifact intervals were not parsed correctly.');
+
+labels.pleth.peak.x = [11;1201];
+save(capnoMat,'signal','param','labels');
+invalidCapnoLabelsRejected = false;
+try
+    loadCapnoBaseRecord(capnoMat);
+catch
+    invalidCapnoLabelsRejected = true;
+end
+assert(invalidCapnoLabelsRejected, ...
+    'CapnoBase PPG peak indices outside the signal must be rejected.');
+
 % Synthetic train includes beats close to both alpha-segment boundaries.
 t = (0:1/Fs:25-1/Fs)';
 syntheticPpg = zeros(size(t));

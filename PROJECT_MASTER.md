@@ -18,7 +18,7 @@ Build a compact MATLAB workflow for PPG visualization, systolic-peak detection, 
 | BPM and ECG-based HR comparison | Complete; HR-level only |
 | Figures and CSV/MAT export | Complete |
 | Synthetic regression tests | MAT-inspector regression passed in CI run 49437013381; cleanup adds a no-label MAT regression |
-| External PPG peak validation | MAT schema inspector ready; authorized data and rights pending |
+| External PPG peak validation | CapnoBase field-path loader and synthetic schema tests ready; official rights and real-file audit pending |
 | Final report | Pending external validation decision and final results |
 
 ## Starter dataset
@@ -59,9 +59,9 @@ The last verified full run on the configured illustrative channel `pleth_2` repo
 
 - Candidate: [CapnoBase IEEE TBME RR Benchmark](https://doi.org/10.5683/SP2/NLB8IT); 42 eight-minute records with expert PPG pulse-peak labels.
 - The benchmark description says it is for testing/comparison and must not be used for training or tuning.
-- The NLM catalog lists no rights information and directs users to contact the repository owner. The CC BY 4.0 notice on the PPG-beats documentation site applies to that documentation, not necessarily to the dataset. Confirm the official Borealis terms before downloading or redistributing files.
+- The NLM catalog lists no rights information and directs users to contact the repository owner. The CC BY 4.0 notice on the PPG-beats documentation site applies to that documentation, not necessarily to the dataset. Confirm the official Borealis terms before downloading or redistributing files. The University of Ulm identifies CapnoBase as actively maintained by its biomedical engineering group; Prof. Walter Karlen is listed at walter.karlen@uni-ulm.de.
 - Published sources describe original PPG acquisition at 100 Hz and upsampling to 300 Hz. Read each MAT file's `param.samplingrate.pleth`; never hardcode the rate.
-- A public MATLAB collator reads `signal.pleth.y` and `param.samplingrate.pleth`, maps ECG R peaks from `labels.ecg.peak.x`, and explicitly says PPG peak annotations are additional variables it does not import. The PPG annotation field path remains unverified. `matlab/functions/inspectCapnoBaseFile.m` now inventories nested fields and per-record metadata without assuming annotation semantics.
+- A public MATLAB collator reads `signal.pleth.y` and `param.samplingrate.pleth`, maps ECG R peaks from `labels.ecg.peak.x`, and notes that PPG peak annotations are additional variables it does not import. An independent public MATLAB loader reads `labels.pleth.peak.x`; a separate public Python loader reports 1-based PPG peak indices and `labels.pleth.artif.x` artifact intervals. `matlab/functions/loadCapnoBaseRecord.m` now validates these expected fields without treating ECG peaks as PPG labels. The actual 42 authorized files still require a schema audit before scoring.
 
 **Locked evaluation protocol:** freeze the paper parameters; use the 42 records as test-only; define independent 20-second windows before scoring; report pooled and per-record TP/FP/FN, Sensitivity, Positive Predictivity, mean absolute timing error, and the paper score (mean of Sensitivity and Positive Predictivity). Report all 42 records and the 13-adult subset separately. Do not tune on benchmark results. This is external validation, not exact reproduction of the paper's original cohort.
 
@@ -77,6 +77,7 @@ docs/
   ALGORITHM.md
   PAPER_REFERENCE_GUIDE.md
   PROJECT_WORKFLOW.md
+  DATASET_SELECTION.md
 matlab/
   README.md
   main.m
@@ -88,20 +89,22 @@ matlab/
     compareHeartRate.m
     evaluatePeakDetection.m
     plotProjectResults.m
+    loadCapnoBaseRecord.m
 tests/run_tests.m
 ```
 
-Last successful full verification: [MATLAB Actions run 49437013381](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/49437013381) — passed on MATLAB R2021a and included the CapnoBase MAT-inspector regression. The current cleanup adds a no-label MAT regression and optional PPG-reference plotting/evaluation; its CI run must pass before these changes are considered verified. The last verified starter metrics remain 613 detected peaks on `pleth_2`, median HR 72.29 BPM, 51 valid windows, MAE 0.300 BPM, and RMSE 0.398 BPM.
+Last successful full verification: [MATLAB Actions run 50037466122](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50037466122) — passed on MATLAB R2021a after the repository cleanup and annotation-gating changes. The next code change adds a CapnoBase loader and synthetic schema tests; its CI run must pass before those changes are considered verified. The current cleanup adds a no-label MAT regression and optional PPG-reference plotting/evaluation; its CI run must pass before these changes are considered verified. The last verified starter metrics remain 613 detected peaks on `pleth_2`, median HR 72.29 BPM, 51 valid windows, MAE 0.300 BPM, and RMSE 0.398 BPM.
 
 Generated outputs are written to `results/` and are not committed.
 
 ## Next actions
 
-1. Confirm CapnoBase access and usage terms with the official repository owner.
-2. If authorized, inspect the original MAT fields, sample rates, annotation format, index base, units, and artifact conventions.
-3. Only then implement a minimal CapnoBase importer and validate it against the file metadata.
-4. Run the locked test-only protocol; do not tune parameters on CapnoBase.
-5. Consolidate the final university report after valid peak-level results are available.
+1. Confirm CapnoBase access and usage terms with the official repository owner (Prof. Walter Karlen: walter.karlen@uni-ulm.de).
+2. Request the original Elgendi PPG-CBR cohort from the corresponding author if exact reproduction is required (Mohamed Elgendi: moe.elgendi@gmail.com).
+3. If CapnoBase access is authorized, audit all 42 original MAT files, including PPG sample rates, PPG peak labels, artifact intervals, and index conventions.
+4. Implement the 20-second independent-window benchmark runner and report both all-data and artifact-clean results.
+5. Run the locked test-only protocol; do not tune parameters on CapnoBase.
+6. Consolidate the final university report after valid peak-level results are available.
 
 ## Run
 

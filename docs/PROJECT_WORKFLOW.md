@@ -17,6 +17,10 @@ This repository is a MATLAB research workflow, not a GUI or medical device.
    - If only ECG R-peak annotations exist, keep them on the ECG trace and compare PPG-derived and ECG-derived heart rate only. Do not report PPG peak-detection metrics.
 6. **Export:** save diagnostic figures, CSV summaries, and MATLAB results under results/.
 
+## Dataset decision
+
+See [DATASET_SELECTION.md](DATASET_SELECTION.md) for the distinction between exact reproduction on the original PPG-CBR cohort and external validation on CapnoBase. CapnoBase data must not be downloaded or redistributed until official access and usage terms are confirmed.
+
 ## Current dataset and limits
 
 The committed starter record is data/raw/s1_sit.csv from the PhysioNet Pulse Transit Time PPG Dataset. It contains six PPG channels, ECG, and an annotation column named peaks.
@@ -41,6 +45,7 @@ The current long-record alpha segmentation is a documented adaptation for the 50
 | matlab/functions/evaluatePeakDetection.m | PPG peak-level scoring when true reference labels exist |
 | matlab/functions/plotProjectResults.m | Time-based plots, detections, optional PPG reference markers, ECG annotations |
 | matlab/functions/inspectCapnoBaseFile.m | Read-only MAT metadata and nested-field inventory |
+| matlab/functions/loadCapnoBaseRecord.m | Strict PPG signal, sample-rate, peak-label, and artifact-interval loader |
 | tests/run_tests.m | Synthetic regression and input-validation tests |
 | .github/workflows/matlab-tests.yml | CI tests and full starter-record analysis |
 

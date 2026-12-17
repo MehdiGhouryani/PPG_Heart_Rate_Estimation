@@ -43,3 +43,15 @@ audit.candidatePeakOrBeatPaths
 ~~~
 
 The helper reports metadata and nested field paths. Candidate names are clues only; verify annotation meaning, units, index base, signal association, and artifact conventions before scoring.
+
+
+## CapnoBase MAT loader
+
+`loadCapnoBaseRecord(filePath)` reads one authorized `*_8min.mat` file and validates:
+
+- `signal.pleth.y`
+- `param.samplingrate.pleth`
+- `labels.pleth.peak.x`
+- optional `labels.pleth.artif.x`
+
+The loader preserves the PPG peak labels as 1-based MATLAB sample indices and reports artifact intervals separately. The current synthetic tests validate the expected schema; actual CapnoBase files still need to be inspected after access terms are confirmed. Do not commit the benchmark files to this repository.

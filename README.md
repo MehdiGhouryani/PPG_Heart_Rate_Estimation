@@ -41,10 +41,11 @@ When verified PPG systolic-peak annotations are supplied, the detailed PPG plot 
 
 - PROJECT_MASTER.md — current status, decisions, blockers, and next actions.
 - docs/PROJECT_WORKFLOW.md — project sequence, architecture, validation levels, and report outline.
+- docs/DATASET_SELECTION.md — exact-reproduction versus external-validation dataset decision and access gate.
 - docs/ALGORITHM.md — detailed algorithm steps, parameters, and source-text ambiguities.
 - docs/PAPER_REFERENCE_GUIDE.md — exact paper sections and figures to highlight for supervisor review.
 - data/README.md — dataset provenance, structure, and annotation limitations.
-- matlab/ — executable MATLAB pipeline and functions.
+- matlab/ — executable MATLAB pipeline and functions, including the CapnoBase MAT loader.
 - tests/ — synthetic regression tests.
 
 ## Validation integrity
