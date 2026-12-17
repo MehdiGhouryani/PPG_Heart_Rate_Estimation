@@ -27,7 +27,7 @@ jobs:
           test "$(find data/raw/husm -name ppg.csv | wc -l)" -eq 66
           test "$(find data/raw/husm -name beats.csv | wc -l)" -eq 66
           git show FETCH_HEAD:LICENSE > data/raw/husm/LICENSE
-          git add data/raw/husm/LICENSE
+          git add -f data/raw/husm/LICENSE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: vendor published HUSM waveform and peak annotations"
