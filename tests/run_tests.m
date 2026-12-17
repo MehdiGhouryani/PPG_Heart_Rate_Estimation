@@ -3,6 +3,23 @@ function run_tests()
 
 Fs = 500;
 
+% HUSM zero-based annotations, polarity, and exact timing boundary.
+husmTestDir = tempname;
+mkdir(husmTestDir);
+cleanupHusm = onCleanup(@() deleteDirsIfPresent(husmTestDir)); %#ok<NASGU>
+writetable(table(0.5*ones(600,1),0.7*ones(600,1), ...
+    'VariableNames',{'REDsignal','IRsignal'}),fullfile(husmTestDir,'ppg.csv'));
+writetable(table([0;200;599],[0.1;0.2;0.3], ...
+    'VariableNames',{'peakx','peaky'}),fullfile(husmTestDir,'beats.csv'));
+husm = loadHUSMRecord(husmTestDir);
+assert(husm.Fs == 200 && isequal(husm.referenceIndices,[1;201;600]) && ...
+    abs(husm.ppg(1)-0.3) < 1e-12 && husm.timeSec(201) == 1, ...
+    'HUSM index, polarity, or time conversion failed.');
+assert(evaluatePeakDetection(10010,10000,200,0.05).TP == 1, ...
+    'Exact 50 ms tolerance must be inclusive.');
+assert(evaluatePeakDetection(10011,10000,200,0.05).TP == 0, ...
+    'Beyond-tolerance match was accepted.');
+
 % Known interval arithmetic.
 knownPeaks = [1; 501; 1001];
 knownHR = estimateHeartRate(knownPeaks, Fs);

@@ -11,8 +11,8 @@ end
 
 detectedIndices = validateIndices(detectedIndices,'detectedIndices');
 referenceIndices = validateIndices(referenceIndices,'referenceIndices');
-detectedTimes = (detectedIndices-1)/Fs;
-referenceTimes = (referenceIndices-1)/Fs;
+toleranceSamples = toleranceSec*Fs;
+margin = 4*eps(max(1,toleranceSamples));
 
 i = 1;
 j = 1;
@@ -21,16 +21,16 @@ matchedReference = zeros(0,1);
 timingErrorSec = zeros(0,1);
 
 % Sorted two-pointer matching guarantees that each peak is used at most once.
-while i <= numel(detectedTimes) && j <= numel(referenceTimes)
-    delta = detectedTimes(i)-referenceTimes(j);
-    if delta < -toleranceSec
+while i <= numel(detectedIndices) && j <= numel(referenceIndices)
+    delta = detectedIndices(i)-referenceIndices(j);
+    if delta < -toleranceSamples-margin
         i = i+1;
-    elseif delta > toleranceSec
+    elseif delta > toleranceSamples+margin
         j = j+1;
     else
         matchedDetected(end+1,1) = detectedIndices(i); %#ok<AGROW>
         matchedReference(end+1,1) = referenceIndices(j); %#ok<AGROW>
-        timingErrorSec(end+1,1) = delta; %#ok<AGROW>
+        timingErrorSec(end+1,1) = delta/Fs; %#ok<AGROW>
         i = i+1;
         j = j+1;
     end

@@ -47,7 +47,7 @@ jobs:
           Xvfb :99 -screen 0 1920x1080x24 &
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
 
-      - name: Run full six-channel analysis and tests
+      - name: Run all 66 HUSM records and tests
         uses: matlab-actions/run-command@v3
         with:
           command: set(0,'DefaultFigureVisible','off'); run('matlab/main.m');
