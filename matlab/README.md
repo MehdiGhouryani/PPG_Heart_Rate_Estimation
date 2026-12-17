@@ -55,3 +55,16 @@ The helper reports metadata and nested field paths. Candidate names are clues on
 - optional `labels.pleth.artif.x`
 
 The loader preserves the PPG peak labels as 1-based MATLAB sample indices and reports artifact intervals separately. The current synthetic tests validate the expected schema; actual CapnoBase files still need to be inspected after access terms are confirmed. Do not commit the benchmark files to this repository.
+
+
+## CapnoBase benchmark runner
+
+After the official data terms are confirmed and all 42 original files are placed in a local directory outside the repository, run:
+
+```matlab
+options = struct('expectedRecordCount',42);
+results = runCapnoBaseBenchmark('path/to/capnobase', ...
+    'results/capnobase',options);
+```
+
+The runner uses frozen Elgendi parameters and independent 20-second windows. It writes per-record and pooled cohort summaries. The all-data score includes artifact windows; the clean score conservatively excludes every window intersecting a PPG artifact interval. Incomplete final windows and windows with non-finite PPG samples are reported, not silently scored. It also reports all records, adults (age >= 18), and children separately. Do not tune parameters on CapnoBase.

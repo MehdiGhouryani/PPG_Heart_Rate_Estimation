@@ -45,7 +45,8 @@ The current long-record alpha segmentation is a documented adaptation for the 50
 | matlab/functions/evaluatePeakDetection.m | PPG peak-level scoring when true reference labels exist |
 | matlab/functions/plotProjectResults.m | Time-based plots, detections, optional PPG reference markers, ECG annotations |
 | matlab/functions/inspectCapnoBaseFile.m | Read-only MAT metadata and nested-field inventory |
-| matlab/functions/loadCapnoBaseRecord.m | Strict PPG signal, sample-rate, peak-label, and artifact-interval loader |
+| matlab/functions/loadCapnoBaseRecord.m | Strict PPG signal, sample-rate, peak-label, age, and artifact-interval loader |
+| matlab/functions/runCapnoBaseBenchmark.m | Frozen 20-second CapnoBase evaluation, artifact-clean subset, and pooled/per-record exports |
 | tests/run_tests.m | Synthetic regression and input-validation tests |
 | .github/workflows/matlab-tests.yml | CI tests and full starter-record analysis |
 
@@ -57,7 +58,7 @@ Keep these evidence levels separate in reports:
 2. **Starter-record diagnostics:** verifies loading, plotting, detection execution, and indirect HR-level comparison; it is not independent PPG peak validation.
 3. **External PPG peak validation:** requires authorized records with verified PPG systolic-peak annotations. Freeze parameters before testing and do not tune on the held-out benchmark.
 
-CapnoBase is only a candidate external benchmark. Confirm official access and usage terms and inspect the actual MAT annotation fields before downloading, importing, or scoring it.
+CapnoBase is the preferred external benchmark candidate. The single-record MAT loader and fixed-window benchmark runner are implemented and covered by synthetic tests. Confirm official access and usage terms and inspect the actual MAT annotation fields before downloading, importing, or scoring real records.
 
 ## Report outline
 

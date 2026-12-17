@@ -98,6 +98,45 @@ end
 assert(invalidCapnoLabelsRejected, ...
     'CapnoBase PPG peak indices outside the signal must be rejected.');
 
+% Synthetic CapnoBase benchmark exercises fixed windows and artifact exclusion.
+benchmarkDir = tempname;
+benchmarkResultsDir = tempname;
+mkdir(benchmarkDir);
+mkdir(benchmarkResultsDir);
+cleanupBenchmark = onCleanup(@() deleteDirsIfPresent( ...
+    benchmarkDir,benchmarkResultsDir)); %#ok<NASGU>
+benchmarkFs = 300;
+benchmarkTime = (0:1/benchmarkFs:40-1/benchmarkFs)';
+benchmarkPulseTimes = 0.5:1:39.5;
+benchmarkPpg = zeros(size(benchmarkTime));
+for k = 1:numel(benchmarkPulseTimes)
+    benchmarkPpg = benchmarkPpg + exp(-0.5 * ...
+        ((benchmarkTime-benchmarkPulseTimes(k))/0.06).^2);
+end
+signal = struct('pleth',struct('y',benchmarkPpg));
+param = struct('samplingrate',struct('pleth',benchmarkFs));
+labels = struct('pleth',struct( ...
+    'peak',struct('x',round(benchmarkPulseTimes(:)*benchmarkFs)+1), ...
+    'artif',struct('x',[3000;3100])));
+meta = struct('subject',struct('age',30));
+save(fullfile(benchmarkDir,'0001_8min.mat'), ...
+    'signal','param','labels','meta');
+benchmarkOptions = struct('expectedRecordCount',1);
+benchmarkResult = runCapnoBaseBenchmark( ...
+    benchmarkDir,benchmarkResultsDir,benchmarkOptions);
+assert(height(benchmarkResult.perRecord) == 1 && ...
+    height(benchmarkResult.cohortSummary) == 3, ...
+    'CapnoBase benchmark did not produce per-record and cohort summaries.');
+assert(benchmarkResult.perRecord.AgeYears(1) == 30 && ...
+    benchmarkResult.perRecord.AllProcessedWindows(1) == 2 && ...
+    benchmarkResult.perRecord.CleanProcessedWindows(1) == 1 && ...
+    benchmarkResult.perRecord.CleanArtifactExcludedWindows(1) == 1, ...
+    'CapnoBase benchmark did not apply age grouping or artifact-window exclusion.');
+assert(isfile(fullfile(benchmarkResultsDir,'capnobase_per_record.csv')) && ...
+    isfile(fullfile(benchmarkResultsDir,'capnobase_cohort_summary.csv')) && ...
+    isfile(fullfile(benchmarkResultsDir,'capnobase_benchmark.mat')), ...
+    'CapnoBase benchmark outputs were not written.');
+
 % Synthetic train includes beats close to both alpha-segment boundaries.
 t = (0:1/Fs:25-1/Fs)';
 syntheticPpg = zeros(size(t));
@@ -277,5 +316,13 @@ end
 function deleteIfPresent(filePath)
 if isfile(filePath)
     delete(filePath);
+end
+end
+
+function deleteDirsIfPresent(varargin)
+for k = 1:nargin
+    if isfolder(varargin{k})
+        rmdir(varargin{k},'s');
+    end
 end
 end

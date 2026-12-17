@@ -9,7 +9,7 @@ if ~isfile(filePath)
     error('CapnoBase MAT file not found: %s',filePath);
 end
 
-loaded = load(filePath,'signal','param','labels');
+loaded = load(filePath,'signal','param','labels','meta');
 requirePath(loaded,{'signal','pleth','y'},'signal.pleth.y');
 requirePath(loaded,{'param','samplingrate','pleth'}, ...
     'param.samplingrate.pleth');
@@ -22,9 +22,7 @@ if ~isnumeric(ppg) || ~isreal(ppg) || ~isvector(ppg) || isempty(ppg)
     error('signal.pleth.y must be a non-empty real numeric vector.');
 end
 ppg = double(ppg(:));
-if any(~isfinite(ppg))
-    error('PPG signal contains non-finite samples; inspect artifacts before analysis.');
-end
+nonFinitePpgSamples = sum(~isfinite(ppg));
 if ~isnumeric(Fs) || ~isreal(Fs) || ~isscalar(Fs) || ...
         ~isfinite(Fs) || Fs <= 0
     error('param.samplingrate.pleth must be a positive finite scalar.');
@@ -34,9 +32,14 @@ Fs = double(Fs);
 peakIndices = validateSampleIndices( ...
     loaded.labels.pleth.peak.x,numel(ppg),'labels.pleth.peak.x',false);
 
-artifactAvailable = isfield(loaded.labels.pleth,'artif') && ...
-    isstruct(loaded.labels.pleth.artif) && ...
-    isfield(loaded.labels.pleth.artif,'x');
+artifactAvailable = false;
+if isfield(loaded.labels.pleth,'artif')
+    if ~isstruct(loaded.labels.pleth.artif) || ...
+            ~isfield(loaded.labels.pleth.artif,'x')
+        error('labels.pleth.artif must contain an x field when present.');
+    end
+    artifactAvailable = true;
+end
 if artifactAvailable
     artifactIntervals = parseArtifactIntervals( ...
         loaded.labels.pleth.artif.x,numel(ppg));
@@ -53,8 +56,24 @@ record.durationSec = record.timeSec(end);
 record.ppgSystolicPeakIndices = peakIndices;
 record.ppgArtifactIntervals = artifactIntervals;
 record.artifactAnnotationsAvailable = artifactAvailable;
+ageYears = NaN;
+if isfield(loaded,'meta') && isstruct(loaded.meta) && ...
+        isfield(loaded.meta,'subject') && isstruct(loaded.meta.subject) && ...
+        isfield(loaded.meta.subject,'age')
+    ageValue = loaded.meta.subject.age;
+    if ~isnumeric(ageValue) || ~isreal(ageValue) || ...
+            ~isscalar(ageValue) || ~isfinite(ageValue) || ageValue < 0
+        error('meta.subject.age must be a non-negative finite numeric scalar.');
+    end
+    ageYears = double(ageValue);
+end
+[~,caseId] = fileparts(filePath);
+
 record.metadata = struct( ...
     'file',filePath, ...
+    'caseId',caseId, ...
+    'ageYears',ageYears, ...
+    'nonFinitePpgSamples',nonFinitePpgSamples, ...
     'samplingFrequencyHz',Fs, ...
     'sampleCount',numel(ppg), ...
     'durationSec',record.durationSec, ...

@@ -18,7 +18,7 @@ Build a compact MATLAB workflow for PPG visualization, systolic-peak detection, 
 | BPM and ECG-based HR comparison | Complete; HR-level only |
 | Figures and CSV/MAT export | Complete |
 | Synthetic regression tests | Detector, MAT-inspector, no-label MAT, and CapnoBase loader schema tests passed in CI run 50042344660 |
-| External PPG peak validation | CapnoBase field-path loader implemented; synthetic schema tests pass; official rights and real-file audit pending |
+| External PPG peak validation | CapnoBase MAT loader and fixed-window benchmark runner implemented; synthetic tests pass; official rights and real-file audit pending |
 | Final report | Pending external validation decision and final results |
 
 ## Starter dataset
@@ -90,6 +90,7 @@ matlab/
     evaluatePeakDetection.m
     plotProjectResults.m
     loadCapnoBaseRecord.m
+    runCapnoBaseBenchmark.m
 tests/run_tests.m
 ```
 
@@ -102,7 +103,7 @@ Generated outputs are written to `results/` and are not committed.
 1. Confirm CapnoBase access and usage terms with the official repository owner (Prof. Walter Karlen: walter.karlen@uni-ulm.de).
 2. Request the original Elgendi PPG-CBR cohort from the corresponding author if exact reproduction is required (Mohamed Elgendi: moe.elgendi@gmail.com).
 3. If CapnoBase access is authorized, audit all 42 original MAT files, including PPG sample rates, PPG peak labels, artifact intervals, and index conventions.
-4. Implement the 20-second independent-window benchmark runner and report both all-data and artifact-clean results.
+4. After access is authorized, audit all files and run the implemented 20-second benchmark; review skipped windows and artifact-clean coverage.
 5. Run the locked test-only protocol; do not tune parameters on CapnoBase.
 6. Consolidate the final university report after valid peak-level results are available.
 
