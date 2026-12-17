@@ -4,7 +4,7 @@ MATLAB implementation of the Elgendi et al. (2013) systolic-peak detector, evalu
 
 ## Run
 
-Requirements: MATLAB R2021a or newer and Signal Processing Toolbox.
+Requirements: MATLAB R2021a or newer and Signal Processing Toolbox. CI uses MATLAB R2025a on Ubuntu 24.04.
 
 From the repository root:
 
@@ -13,6 +13,29 @@ run('matlab/main.m')
 ~~~
 
 The script processes all 66 records and saves figures, per-record metrics, summary metrics, and a MAT results file under `results/husm/`. Change `cfg.recordIndex` and `cfg.viewWindowSec` in `matlab/main.m` to select the displayed record and time window.
+
+## Verified HUSM baseline
+
+The latest successful full run (December 17, 2026) processed all 66 records and 6,572 manual annotations.
+
+| Metric | Result |
+|---|---:|
+| TP / FP / FN | 6,258 / 177 / 314 |
+| Sensitivity | 95.22% |
+| Positive predictivity | 97.25% |
+| Paper score (mean of SE and +P) | 96.24% |
+| Mean absolute peak timing error | 13.01 ms |
+| Record-level pulse-rate MAE | 1.37 BPM |
+
+| Protocol phase | Sensitivity | Positive predictivity | Paper score |
+|---|---:|---:|---:|
+| Rest | 92.07% | 92.90% | 92.49% |
+| Treadmill | 95.62% | 98.70% | 97.16% |
+| Recovery | 97.35% | 99.15% | 98.25% |
+
+The pooled result does not hide record-level failures: two recordings have paper scores below 50%. The record-level pulse-rate MAE can also be small despite poor peak detection, so TP/FP/FN and per-record scores are the primary evaluation. Pulse-rate MAE compares mean BPM derived from detected PPG peaks with mean BPM derived from manual PPG annotations; it is not an ECG-based clinical validation.
+
+The HUSM dataset paper also presents the SRMAC detector. This project uses its waveform and annotation files only; the implemented detector is Elgendi et al. (2013), Method IV. Parameters are fixed from that paper and are not tuned on HUSM. This is external validation on a different dataset, not exact reproduction of the original study.
 
 ## Tests
 
@@ -36,6 +59,8 @@ run_tests();
 - `docs/ALGORITHM.md` — algorithm, parameters, and flowchart.
 - `docs/PAPER_REFERENCE_GUIDE.md` — sections and figures to review in the original paper.
 - `.github/workflows/matlab-tests.yml` — automated MATLAB tests and full-dataset run.
+
+[Latest MATLAB CI runs](../../actions/workflows/matlab-tests.yml).
 
 ## Dataset
 

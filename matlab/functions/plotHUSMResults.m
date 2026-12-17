@@ -38,16 +38,23 @@ sgtitle('Elgendi detector — intermediate stages');
 print(fig,fullfile(outDir,'ppg_processing.png'),'-dpng','-r150'); close(fig);
 
 fig = figure('Color','w','Position',[100 100 1100 650]);
-subplot(2,1,1); plot(t,r.ppg,'k'); hold on;
+subplot(2,1,1); hSignal = plot(t,r.ppg,'k'); hold on;
 p = ev.matchedReferenceIndices; q = ev.matchedDetectedIndices;
 fp = setdiff(d.peakIndices,q); fn = setdiff(r.referenceIndices,p);
-plot(t(p),r.ppg(p),'bo','MarkerSize',7);
-plot(t(q),r.ppg(q),'gx','MarkerSize',7,'LineWidth',1.2);
-plot(t(fp),r.ppg(fp),'rv','MarkerSize',7,'MarkerFaceColor','r');
-plot(t(fn),r.ppg(fn),'ms','MarkerSize',7,'LineWidth',1.2);
+hReference = plot(nan,nan,'bo','MarkerSize',7);
+hTrue = plot(nan,nan,'gx','MarkerSize',7,'LineWidth',1.2);
+hFalsePositive = plot(nan,nan,'rv','MarkerSize',7,'MarkerFaceColor','r');
+hFalseNegative = plot(nan,nan,'ms','MarkerSize',7,'LineWidth',1.2);
+if ~isempty(p), set(hReference,'XData',t(p),'YData',r.ppg(p)); end
+if ~isempty(q), set(hTrue,'XData',t(q),'YData',r.ppg(q)); end
+if ~isempty(fp), set(hFalsePositive,'XData',t(fp),'YData',r.ppg(fp)); end
+if ~isempty(fn), set(hFalseNegative,'XData',t(fn),'YData',r.ppg(fn)); end
 xlim(lim); xlabel('Time (s)'); ylabel('IR (1 - raw IR)'); grid on;
-legend('PPG','Matched reference','TP detection','FP detection','FN reference','Location','best');
-title(sprintf('Detection: TP %d | FP %d | FN %d (full record)',ev.TP,ev.FP,ev.FN));
+legend([hSignal,hReference,hTrue,hFalsePositive,hFalseNegative], ...
+    {'PPG','Matched reference','TP detection','FP detection','FN reference'}, ...
+    'Location','best');
+title(sprintf('Detection: %.1f–%.1f s shown | Full-record TP %d | FP %d | FN %d', ...
+    lim(1),lim(2),ev.TP,ev.FP,ev.FN));
 subplot(2,1,2);
 plot(refHR.intervalTimesSec,refHR.bpm,'b-o','MarkerSize',3); hold on;
 plot(hr.intervalTimesSec,hr.bpm,'r-x','MarkerSize',3);

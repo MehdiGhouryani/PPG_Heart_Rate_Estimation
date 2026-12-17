@@ -25,6 +25,15 @@ catch
     rejected = true;
 end
 assert(rejected,'Out-of-range HUSM labels must be rejected.');
+writetable(table([0;0],[0.1;0.2], ...
+    'VariableNames',{'peakx','peaky'}),fullfile(husmTestDir,'beats.csv'));
+duplicateRejected = false;
+try
+    loadHUSMRecord(husmTestDir);
+catch
+    duplicateRejected = true;
+end
+assert(duplicateRejected,'Duplicate HUSM labels must be rejected.');
 assert(evaluatePeakDetection(10010,10000,200,0.05).TP == 1, ...
     'Exact 50 ms tolerance must be inclusive.');
 assert(evaluatePeakDetection(10011,10000,200,0.05).TP == 0, ...
@@ -169,6 +178,11 @@ assert(isnan(emptyHR.meanBpm) && isnan(emptyHR.medianBpm), ...
 [~,d200] = detectSystolicPeaks(zeros(600,1),200,params);
 assert(d200.window1Samples == 23 && d200.window2Samples == 133, ...
     'Incorrect HUSM moving-average sample counts.');
+tieParams = params;
+tieParams.w1Sec = 0.1125; % 22.5 samples at 200 Hz.
+[~,tieDiagnostics] = detectSystolicPeaks(zeros(600,1),200,tieParams);
+assert(tieDiagnostics.window1Samples == 21, ...
+    'Exact odd-window ties must resolve to the lower odd integer.');
 
 fprintf('Core loader, detector, heart-rate, and peak-evaluation tests passed.\n');
 end

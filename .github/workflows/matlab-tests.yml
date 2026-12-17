@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   full-analysis:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
@@ -33,7 +33,7 @@ jobs:
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v3
         with:
-          release: R2021a
+          release: R2025a
           products: Signal_Processing_Toolbox
 
       - name: Start virtual display

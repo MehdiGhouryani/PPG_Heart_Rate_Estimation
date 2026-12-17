@@ -108,15 +108,12 @@ out.bandpassHz = [params.lowHz params.highHz];
 end
 
 function W = nearestOddWindow(sampleCount)
-% Resolve exact half-sample ties toward the lower odd integer.
-W = max(1, round(sampleCount));
-if mod(W,2) == 0
-    lowerOdd = W - 1;
-    upperOdd = W + 1;
-    if abs(sampleCount - lowerOdd) <= abs(upperOdd - sampleCount)
-        W = lowerOdd;
-    else
-        W = upperOdd;
-    end
+% Resolve ties toward the lower odd integer.
+lowerOdd = max(1, 2*floor((sampleCount-1)/2)+1);
+upperOdd = lowerOdd+2;
+if abs(sampleCount-lowerOdd) <= abs(upperOdd-sampleCount)
+    W = lowerOdd;
+else
+    W = upperOdd;
 end
 end
