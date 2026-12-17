@@ -1,4 +1,4 @@
-name: MATLAB Tests
+name: MATLAB CI — Tests and HUSM benchmark
 
 on:
   push:
@@ -48,7 +48,7 @@ jobs:
         with:
           command: addpath('matlab/functions','tests'); run_tests();
 
-      - name: Run all 66 HUSM records
+      - name: Run full HUSM benchmark
         uses: matlab-actions/run-command@v3
         with:
           command: set(0,'DefaultFigureVisible','off'); run('matlab/main.m');
