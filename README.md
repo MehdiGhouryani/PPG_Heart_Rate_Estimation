@@ -16,7 +16,7 @@ The script processes all 66 records and saves figures, per-record metrics, summa
 
 ## Verified HUSM baseline
 
-The previous verified baseline, from [MATLAB CI run 50086452166](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50086452166), processed all 66 records and 6,572 manual annotations. The current R2025a/Ubuntu 24.04 verification is in progress.
+The latest verified full run is [MATLAB CI run 50105323575](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50105323575), using MATLAB R2025a on Ubuntu 24.04. It processed all 66 records and 6,572 manual annotations; unit tests, full analysis, and output upload all passed.
 
 | Metric | Result |
 |---|---:|
