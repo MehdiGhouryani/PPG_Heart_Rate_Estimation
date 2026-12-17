@@ -1,43 +1,26 @@
-# Dataset
+# Data
 
-## Source
+## Primary: HUSM & GMicro PPG Peak Detection
 
-Pulse Transit Time PPG Dataset, PhysioNet v1.1.0: https://physionet.org/content/pulse-transit-time-ppg/1.1.0/
+Abascal Machado, C., O. Costa, V., Augusto Prior, C., Ramos Rodrigues, C., de Albuquerque, I. M., & Schmidt Pasqualoto, A. (2023). HUSM and GMicro: PPG Peak detection. Zenodo. https://doi.org/10.5281/zenodo.8280127
 
-Citation: Mehrgardt, P., Khushi, M., Poon, S., & Withana, A. (2022). *Pulse Transit Time PPG Dataset* (version 1.1.0). https://doi.org/10.13026/jpan-6n92
+Dataset paper: https://arxiv.org/abs/2312.10013 (Section II).
 
-License: Open Data Commons Open Database License (ODbL) v1.0. Retain attribution and comply with the dataset terms.
+Source mirror: https://github.com/GMicro-uPPG/SRMAC_peak_detector/tree/dbb5157e16e1494b7f50fa14f686284b137a262d/ppg-dataset_husm
 
-## Selected starter record
+The 132 CSVs in raw/husm were imported byte-for-byte from that pinned author repository (30,277,524 bytes). The upstream MIT license notice is retained at raw/husm/LICENSE. The author paper describes the dataset as openly available for research; the separate Zenodo data-specific license text was not independently visible during verification. Retain the original attribution and do not infer a separate Zenodo license.
 
-- File: data/raw/s1_sit.csv
-- Subject/activity: subject 1, sitting
-- Samples: 254,026
-- Original CSV columns: 20
-- Sampling frequency: 500 Hz
-- Signals: six PPG channels (pleth_1–pleth_6), ECG, and auxiliary sensor channels
-- Annotation column: peaks, containing ECG R-peak markers
-- Observed missing values: none in the supplied record
-- Sample-derived duration: approximately 508.05 seconds
+## Structure
 
-## Sampling-rate note
+- 22 participants: 11 healthy (health) and 11 with cardiopulmonary conditions (dpoc).
+- Three phases per participant: rest, balke (treadmill), recovery.
+- 66 records, approximately 60 seconds each, sampled at 200 Hz.
+- Published total: 6572 manual systolic peak annotations, annotated by one researcher and audited by another.
+- Each record directory contains ppg.csv (REDsignal, IRsignal) and beats.csv (peakx, peaky).
+- The author's read_datasets.py uses 1 - IRsignal as the detector input. peakx is a zero-based sample position; MATLAB uses peakx + 1. Plot time as (index - 1)/200. peaky is preserved but not used to recalculate ground-truth positions.
 
-The PhysioNet hardware overview states 1000 Hz for the MAX30101 multi-LED configuration, while the CSV channel specification lists the PPG channels at 500 Hz. The `s1_sit` WFDB header also reports 500 Hz and 254,026 samples. This MATLAB workflow uses 500 Hz for the distributed CSV record; retain this source discrepancy in the report rather than describing the sensor's hardware rate as the CSV sampling rate.
+No ground-truth label is derived from our algorithm. No record is removed on the basis of its score.
 
-## Important interpretation
+## Legacy starter
 
-The peaks column marks **ECG R peaks**, not PPG systolic peaks. It is plotted on the ECG trace only. ECG R-R intervals can be used for a preliminary HR-level comparison, but not as PPG peak-detection ground truth.
-
-Direct PPG peak evaluation requires PPG systolic-peak annotations or a separately justified reference-labeling procedure.
-
-The CSV time field is date-shifted and contains a backward jump in the supplied record. MATLAB therefore derives relative time from sample index: t=(0:N-1)'/Fs.
-
-The PhysioNet v1.1.0 page contains conflicting red/infrared assignments: its hardware description maps infrared to pleth_1/pleth_4 and red to pleth_2/pleth_5, while its channel list reverses those assignments. The project therefore retains neutral channel names and does not infer wavelengths from the page.
-
-## Candidate external peak-validation dataset
-
-See [docs/DATASET_SELECTION.md](../docs/DATASET_SELECTION.md) for the full dataset decision. CapnoBase is the preferred external PPG-peak benchmark, but its official rights information remains unresolved. Do not download, commit, or redistribute its files until the official terms are confirmed. The expected MAT fields are signal.pleth.y, param.samplingrate.pleth, labels.pleth.peak.x, and optional labels.pleth.artif.x. The new loader validates these fields; actual authorized files still need a full audit. CapnoBase is test-only and must not be used to train or tune the detector.
-
-## Local path
-
-Place the record at data/raw/s1_sit.csv. The file is already committed to this repository. The MATLAB loader reads only the six PPG channels, ECG, and ECG R-peak annotations.
+raw/s1_sit.csv is the PhysioNet Pulse Transit Time PPG Dataset v1.1.0, ODbL 1.0: https://doi.org/10.13026/jpan-6n92. It contains six PPG channels and ECG at 500 Hz; its peaks column is ECG R-peak ground truth, not PPG peak ground truth. Kept for the earlier HR-only diagnostic script, not the primary evaluation.
