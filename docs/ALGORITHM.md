@@ -42,6 +42,8 @@ MATLAB doubles the prototype order of a bandpass design. The article does not pu
 
 ## Evaluation
 
+**Matching tolerance:** this project uses ±50 ms, following Elgendi et al. (2013). The HUSM/SRMAC paper uses a 100 ms criterion for its own experiments; its reported metrics are therefore not directly comparable with this project's results.
+
 - TP: one-to-one match within tolerance.
 - FP: unmatched detected peak.
 - FN: unmatched reference peak.
