@@ -1,32 +1,31 @@
 # Project status
 
-**Goal:** detect PPG systolic peaks using Elgendi (2013), estimate pulse rate, and evaluate against manual PPG annotations. Keep the MATLAB project simple and aligned with the supervisor's three stages: data, algorithm, evaluation.
+**Goal:** implement Elgendi (2013) in MATLAB and validate PPG systolic-peak detection and pulse-rate estimation on HUSM.
 
-| Stage | Status |
-|---|---|
-| HUSM selection and source audit | Complete |
-| Dataset transfer | 66 signal CSVs + 66 annotation CSVs; all 132 Git blob hashes match the pinned upstream |
-| Data loader, time axis, selectable record | Implemented |
-| Elgendi detector and reference matching | Implemented; fixed paper parameters |
-| Batch evaluation and annotated plots | Implemented; real-data CI pending |
-| Supervisor report | Pending verified real-data results |
+## Verified baseline
 
-## Decisions
+[MATLAB R2021a CI run 50080461316](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50080461316) successfully processed all 66 HUSM recordings and 6572 reference peaks.
 
-- HUSM is the primary dataset: 22 subjects, 66 approximately 60-second records, 200 Hz, published 6572 manual PPG peak labels. See data/README.md.
-- Use the author's IR polarity convention (1 - IRsignal) and convert zero-based peakx to MATLAB indices.
-- Process each complete HUSM record independently with one alpha calculated from that record. The original paper used 20-second records; this is an external validation on longer records, not an exact reproduction.
-- Keep all peaks in scoring, including record edges; do not tune parameters or exclude noisy records based on results.
-- ECG is not used as PPG reference. CapnoBase is optional legacy work, not a dependency.
-- Keep the original PhysioNet starter dataset and script for reproducibility.
+| Metric | Baseline |
+|---|---:|
+| TP | 6258 |
+| FP | 177 |
+| FN | 314 |
+| Sensitivity | 95.22% |
+| Positive predictivity | 97.25% |
+| Pulse-rate MAE (record mean BPM) | 1.37 BPM |
 
-## Verification
+This is external validation on HUSM, not reproduction of the original cohort. All records and edge annotations are scored. No parameter tuning or score-based exclusions. Raw files match the author repository (132/132 blob hashes). The Zenodo data-specific license text could not be independently retrieved; the upstream MIT notice and source attribution are retained.
 
-- Dataset import: [commit a048110](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/commit/a048110789fa2bfd5a5a8f5d361a57368921f519), 132/132 matching source hashes.
-- HUSM code: [commit 689f77b](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/commit/689f77b64533cb82614fb9ea39ef3e69b8c23093).
-- First HUSM CI run 50079901799 found a source annotation file with nonchronological rows. Fixed by sorting labels and paired amplitudes in memory (commit 920fea2); raw CSVs remain unchanged.
-- Current HUSM analysis: [CI run 50080461316](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50080461316), in progress; no verified numerical result yet.
+## Active workflow
 
-## Next steps
+1. Load and validate HUSM waveform + manual peak CSV; use time in seconds.
+2. Run the fixed Elgendi detector, one alpha per record; derive BPM.
+3. Match detections to manual labels within ±50 ms; export figures and per-record/pooled metrics.
 
-Verify all 66 records in CI, inspect plots and error distribution, then prepare the supervisor's presentation and final report. Do not claim exact paper reproduction or clinical validation.
+The cleanup removes unused PhysioNet and CapnoBase paths from main; the previous tree remains retrievable at [e4a3b7a](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/tree/e4a3b7a6fac71d32081e4efe95dbc4c4f5545e42). It separates CI unit tests from analysis, simplifies alpha calculation, adds traceable RecordID and HR coverage, and distinguishes TP/FP/FN in plots. Re-run CI to verify unchanged baseline counts.
+
+## Remaining
+
+- Confirm cleanup CI results and inspect generated figures.
+- Prepare the supervisor's presentation and report using the verified results and [paper reference guide](docs/PAPER_REFERENCE_GUIDE.md).

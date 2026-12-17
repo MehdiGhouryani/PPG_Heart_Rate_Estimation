@@ -21,6 +21,6 @@ The 132 CSVs in raw/husm were imported byte-for-byte from that pinned author rep
 
 No ground-truth label is derived from our algorithm. No record is removed on the basis of its score.
 
-## Legacy starter
+## Prior experiment
 
-raw/s1_sit.csv is the PhysioNet Pulse Transit Time PPG Dataset v1.1.0, ODbL 1.0: https://doi.org/10.13026/jpan-6n92. It contains six PPG channels and ECG at 500 Hz; its peaks column is ECG R-peak ground truth, not PPG peak ground truth. Kept for the earlier HR-only diagnostic script, not the primary evaluation.
+The PhysioNet starter record and its ECG-only diagnostic workflow remain available in [Git history](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/tree/e4a3b7a6fac71d32081e4efe95dbc4c4f5545e42). They are not required for HUSM evaluation.

@@ -29,6 +29,8 @@ In results/husm (generated, not committed): ppg_annotations.png, ppg_processing.
 - [Algorithm and detailed flowchart](docs/ALGORITHM.md)
 - [Paper sections to highlight](docs/PAPER_REFERENCE_GUIDE.md)
 
-The earlier PhysioNet/ECG workflow is retained in matlab/legacy_physionet.m as a diagnostic only. CapnoBase is not required. HUSM validation is not exact reproduction of the original Elgendi cohort.
+HUSM is the only active dataset. Earlier PhysioNet and CapnoBase work is preserved in [Git history](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/tree/e4a3b7a6fac71d32081e4efe95dbc4c4f5545e42), not in the active implementation. HUSM validation is not exact reproduction of the original Elgendi cohort.
+
+To run unit tests separately: `addpath('matlab/functions','tests'); run_tests();`
 
 [MATLAB CI](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions).

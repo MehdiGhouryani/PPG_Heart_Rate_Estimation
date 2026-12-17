@@ -1,7 +1,8 @@
 function plotHUSMResults(examples,r,d,ev,hr,refHR,viewSec,outDir)
 %PLOTHUSMRESULTS Save time-based reference, processing, and evaluation figures.
 if numel(viewSec) ~= 2 || any(~isfinite(viewSec)) || viewSec(1) < 0 || ...
-        viewSec(2) <= viewSec(1) || viewSec(1) >= r.durationSec
+        viewSec(2) <= viewSec(1) || ...
+        any(cellfun(@(x) viewSec(1) >= x.durationSec,examples))
     error('Invalid display window in seconds.');
 end
 phases = ["rest","balke","recovery"];
@@ -38,11 +39,14 @@ print(fig,fullfile(outDir,'ppg_processing.png'),'-dpng','-r150'); close(fig);
 
 fig = figure('Color','w','Position',[100 100 1100 650]);
 subplot(2,1,1); plot(t,r.ppg,'k'); hold on;
-p = r.referenceIndices; q = d.peakIndices;
+p = ev.matchedReferenceIndices; q = ev.matchedDetectedIndices;
+fp = setdiff(d.peakIndices,q); fn = setdiff(r.referenceIndices,p);
 plot(t(p),r.ppg(p),'bo','MarkerSize',7);
-plot(t(q),r.ppg(q),'rx','MarkerSize',7,'LineWidth',1.2);
+plot(t(q),r.ppg(q),'gx','MarkerSize',7,'LineWidth',1.2);
+plot(t(fp),r.ppg(fp),'rv','MarkerSize',7,'MarkerFaceColor','r');
+plot(t(fn),r.ppg(fn),'ms','MarkerSize',7,'LineWidth',1.2);
 xlim(lim); xlabel('Time (s)'); ylabel('IR (1 - raw IR)'); grid on;
-legend('PPG','Manual annotation','Detected peak','Location','best');
+legend('PPG','Matched reference','TP detection','FP detection','FN reference','Location','best');
 title(sprintf('Detection: TP %d | FP %d | FN %d (full record)',ev.TP,ev.FP,ev.FN));
 subplot(2,1,2);
 plot(refHR.intervalTimesSec,refHR.bpm,'b-o','MarkerSize',3); hold on;

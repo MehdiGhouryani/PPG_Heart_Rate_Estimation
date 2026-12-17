@@ -13,8 +13,6 @@ codegen/
 
 # Local datasets and generated results
 data/raw/*
-!data/raw/.gitkeep
-!data/raw/s1_sit.csv
 !data/raw/husm/
 !data/raw/husm/**
 data/processed/*

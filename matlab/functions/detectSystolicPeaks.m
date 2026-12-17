@@ -1,12 +1,11 @@
 function [peakIndices, out] = detectSystolicPeaks(ppg, Fs, params)
 %DETECTSYSTOLICPEAKS Elgendi event-related moving-average detector.
-% Moving averages and candidate blocks are computed across the full record.
-% The offset alpha is estimated independently in near-equal core segments.
+% Use a single mean-squared offset for each independent recording.
 
 if ~isstruct(params) || ~isscalar(params)
     error('params must be a scalar struct.');
 end
-required = {'lowHz','highHz','filterOrder','w1Sec','w2Sec','beta','segmentSec'};
+required = {'lowHz','highHz','filterOrder','w1Sec','w2Sec','beta'};
 for k = 1:numel(required)
     if ~isfield(params, required{k})
         error('Missing detector parameter: %s', required{k});
@@ -25,8 +24,7 @@ if ~isvector(ppg) || isempty(ppg) || ~isnumeric(ppg) || ...
 end
 if params.lowHz <= 0 || params.highHz >= Fs/2 || ...
         params.lowHz >= params.highHz || params.w1Sec <= 0 || ...
-        params.w2Sec < params.w1Sec || params.beta < 0 || ...
-        params.segmentSec <= 0
+        params.w2Sec < params.w1Sec || params.beta < 0
     error('Invalid detector parameter values.');
 end
 if params.filterOrder ~= 2
@@ -68,24 +66,10 @@ halfW2 = floor(W2/2);
 maPeak = movmean(squared, [halfW1 halfW1], 'Endpoints', 'fill');
 maBeat = movmean(squared, [halfW2 halfW2], 'Endpoints', 'fill');
 
-% The source study used 20-second records. Estimate alpha locally for the
-% longer starter record, but keep moving averages and blocks continuous.
-segmentSamples = max(1, round(params.segmentSec * Fs));
-nSegments = ceil(N / segmentSamples);
-segmentEdges = round(linspace(1,N+1,nSegments+1));
-threshold1 = zeros(N,1);
-segmentAlpha = zeros(nSegments,3);
+% Dynamic threshold from the complete recording.
+alpha = params.beta * mean(squared);
+threshold1 = maBeat + alpha;
 
-for segmentIndex = 1:nSegments
-    coreStart = segmentEdges(segmentIndex);
-    coreEnd = segmentEdges(segmentIndex+1)-1;
-    alpha = params.beta * mean(squared(coreStart:coreEnd));
-    threshold1(coreStart:coreEnd) = maBeat(coreStart:coreEnd) + alpha;
-    segmentAlpha(segmentIndex,:) = [coreStart coreEnd alpha];
-end
-
-% Build candidate blocks globally so no pulse is split or duplicated at
-% alpha-segment boundaries.
 candidateMask = maPeak > threshold1;
 edges = diff([0; double(candidateMask); 0]);
 blockStarts = find(edges == 1);
@@ -117,8 +101,7 @@ out.acceptedBlocks = acceptedBlocks;
 out.peakIndices = peakIndices;
 out.window1Samples = W1;
 out.window2Samples = W2;
-out.alphaBySegment = segmentAlpha;
-out.segmentDurationSec = params.segmentSec;
+out.alpha = alpha;
 out.filterOrder = params.filterOrder;
 out.realizedFilterOrder = numel(a)-1;
 out.bandpassHz = [params.lowHz params.highHz];
