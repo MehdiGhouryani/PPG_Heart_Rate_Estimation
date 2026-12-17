@@ -1,24 +1,19 @@
-# MATLAB generated files
+# MATLAB
 *.asv
 *.m~
 *.mat~
 *.mex*
-slprj/
-codegen/
 *.slxc
-
-# MATLAB editor / workspace files
 *.mlappinstall
 *.mldatx
+slprj/
+codegen/
 
-# Local datasets and generated results
+# Keep the committed HUSM dataset; ignore other local data and outputs.
 data/raw/*
 !data/raw/husm/
 !data/raw/husm/**
-data/processed/*
-!data/processed/.gitkeep
-results/*
-!results/.gitkeep
+results/
 
 # OS and editor files
 .DS_Store

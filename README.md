@@ -1,36 +1,44 @@
 # PPG Heart Rate Estimation
 
-MATLAB implementation of the Elgendi et al. (2013) systolic-peak detector with external validation on the manually annotated HUSM dataset.
+MATLAB implementation of the Elgendi et al. (2013) systolic-peak detector, evaluated against manual PPG annotations in the HUSM dataset.
 
 ## Run
 
-MATLAB R2021a (verified CI environment) and Signal Processing Toolbox. From the repository root:
+Requirements: MATLAB R2021a or newer and Signal Processing Toolbox.
+
+From the repository root:
 
 ~~~matlab
 run('matlab/main.m')
 ~~~
 
-The complete HUSM dataset is already tracked in data/raw/husm. No separate download is required. Edit cfg.recordIndex (1–66) and cfg.viewWindowSec in main.m to change the plotted record and interval.
+The script processes all 66 records and saves figures, per-record metrics, summary metrics, and a MAT results file under `results/husm/`. Change `cfg.recordIndex` and `cfg.viewWindowSec` in `matlab/main.m` to select the displayed record and time window.
 
-## Three project stages
+## Tests
 
-1. **Data:** read 66 paired PPG and annotation CSVs; plot PPG against seconds.
-2. **Algorithm:** fixed Elgendi parameters; detect systolic peaks and estimate pulse rate.
-3. **Evaluation:** one-to-one matching against manual PPG labels within 50 ms; report TP, FP, FN, sensitivity, positive predictivity, paper score and timing error.
+~~~matlab
+addpath('matlab/functions','tests');
+run_tests();
+~~~
 
-## Outputs
+## Workflow
 
-In results/husm (generated, not committed): ppg_annotations.png, ppg_processing.png, ppg_detection.png, per_record.csv, summary.csv and analysis_results.mat.
+1. **Data:** load PPG signals and manual systolic-peak annotations; plot time in seconds.
+2. **Algorithm:** apply the fixed Elgendi detector and estimate pulse rate from consecutive peaks.
+3. **Evaluation:** match detected peaks to manual annotations within ±50 ms; calculate TP, FP, FN, sensitivity, positive predictivity, paper score, timing error, and pulse-rate error.
 
-## Guides
+## Project structure
 
-- [Current project status](PROJECT_MASTER.md)
-- [Dataset provenance](data/README.md)
-- [Algorithm and detailed flowchart](docs/ALGORITHM.md)
-- [Paper sections to highlight](docs/PAPER_REFERENCE_GUIDE.md)
+- `data/raw/husm/` — source PPG signals and manual annotations.
+- `matlab/main.m` — complete analysis entry point.
+- `matlab/functions/` — data loader, detector, heart-rate, evaluation, and plotting functions.
+- `tests/run_tests.m` — focused MATLAB tests.
+- `docs/ALGORITHM.md` — algorithm, parameters, and flowchart.
+- `docs/PAPER_REFERENCE_GUIDE.md` — sections and figures to review in the original paper.
+- `.github/workflows/matlab-tests.yml` — automated MATLAB tests and full-dataset run.
 
-HUSM is the only active dataset. Earlier PhysioNet and CapnoBase work is preserved in [Git history](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/tree/e4a3b7a6fac71d32081e4efe95dbc4c4f5545e42), not in the active implementation. HUSM validation is not exact reproduction of the original Elgendi cohort.
+## Dataset
 
-To run unit tests separately: `addpath('matlab/functions','tests'); run_tests();`
+HUSM contains 22 participants, 66 recordings, 200 Hz PPG, and 6,572 manually annotated systolic peaks. See [data/README.md](data/README.md) for provenance, structure, and attribution.
 
-[MATLAB CI](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions).
+This is external validation on HUSM, not an exact reproduction of the original Elgendi study cohort. The original paper used different recordings and a different recording duration.
