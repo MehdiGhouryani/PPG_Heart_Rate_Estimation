@@ -1,6 +1,6 @@
 function record = loadPPGRecord(filePath, Fs)
 %LOADPPGRECORD Load six PPG channels and ECG reference data.
-% The peaks column contains ECG R-peak annotations only.
+% The CSV peaks column contains ECG R-peak annotations, not PPG labels.
 
 if nargin < 2 || ~isnumeric(Fs) || ~isreal(Fs) || ...
         ~isscalar(Fs) || ~isfinite(Fs) || Fs <= 0
@@ -22,7 +22,6 @@ if ~isempty(missing)
     error('Dataset is missing required columns: %s', strjoin(missing, ', '));
 end
 
-% Read only the signals needed by this project.
 opts.SelectedVariableNames = required;
 T = readtable(filePath, opts);
 
@@ -50,6 +49,7 @@ record.ppg = ppg;
 record.ppgChannels = ppgChannels;
 record.ecg = ecg(:);
 record.ecgRPeakIndices = find(peakLabels == 1);
+record.ppgSystolicPeakIndices = zeros(0,1); % No PPG labels in this starter record.
 record.Fs = Fs;
 record.sampleCount = N;
 record.timeSec = (0:N-1)' / Fs;

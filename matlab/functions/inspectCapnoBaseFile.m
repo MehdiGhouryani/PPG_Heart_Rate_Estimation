@@ -24,9 +24,9 @@ inventory = struct('FieldPath',{{}},'Class',{{}},'Size',{{}});
 inventory = collectFields(loaded,'',inventory);
 fieldInventory = table(inventory.FieldPath,inventory.Class,inventory.Size, ...
     'VariableNames',{'FieldPath','Class','Size'});
+allPaths = fieldInventory.FieldPath;
 annotationPaths = {};
 if isfield(loaded,'labels')
-    allPaths = fieldInventory.FieldPath;
     isLabel = cellfun(@(p) strncmp(p,'labels.',7),allPaths);
     annotationPaths = allPaths(isLabel);
 end

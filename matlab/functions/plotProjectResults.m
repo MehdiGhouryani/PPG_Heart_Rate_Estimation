@@ -1,6 +1,21 @@
-function plotProjectResults(record, channelIndex, detector, comparison, viewWindowSec, outputDir)
-%PLOTPROJECTRESULTS Save channel, detection, and HR comparison plots.
+function plotProjectResults(record, channelIndex, detector, comparison, viewWindowSec, outputDir, referencePpgPeakIndices)
+%PLOTPROJECTRESULTS Save PPG, annotation, detection, and HR comparison plots.
 
+if nargin < 7
+    referencePpgPeakIndices = zeros(0,1);
+end
+if ~isnumeric(referencePpgPeakIndices) || ~isreal(referencePpgPeakIndices) || ...
+        (~isempty(referencePpgPeakIndices) && ~isvector(referencePpgPeakIndices))
+    error('referencePpgPeakIndices must be a real numeric vector.');
+end
+referencePpgPeakIndices = double(referencePpgPeakIndices(:));
+if any(~isfinite(referencePpgPeakIndices)) || ...
+        any(referencePpgPeakIndices < 1) || ...
+        any(referencePpgPeakIndices > record.sampleCount) || ...
+        any(referencePpgPeakIndices ~= round(referencePpgPeakIndices)) || ...
+        any(diff(referencePpgPeakIndices) <= 0)
+    error('PPG reference annotations must be increasing valid sample indices.');
+end
 if ~isnumeric(viewWindowSec) || ~isreal(viewWindowSec) || ...
         ~isvector(viewWindowSec) || numel(viewWindowSec) ~= 2 || ...
         any(~isfinite(viewWindowSec)) || viewWindowSec(2) <= viewWindowSec(1)
@@ -29,7 +44,6 @@ lastSample = sampleIndices(end);
 time = record.timeSec(sampleMask);
 channel = record.ppg(sampleMask,channelIndex);
 
-% Compare all six channels over the same time segment.
 fig1 = figure('Name','PPG Channel Overview','Color','w');
 for k = 1:numel(record.ppgChannels)
     subplot(6,1,k);
@@ -46,33 +60,55 @@ sgtitle(sprintf('All PPG Channels — %.1f to %.1f seconds',t0,t1));
 print(fig1,fullfile(outputDir,'ppg_channel_overview.png'),'-dpng','-r150');
 close(fig1);
 
-% Keep raw and filtered amplitudes on separate axes.
 peakMask = detector.peakIndices >= firstSample & detector.peakIndices <= lastSample;
 peakTimes = record.timeSec(detector.peakIndices(peakMask));
 peakRaw = record.ppg(detector.peakIndices(peakMask),channelIndex);
 peakFiltered = detector.filteredSignal(detector.peakIndices(peakMask));
+referenceMask = referencePpgPeakIndices >= firstSample & ...
+    referencePpgPeakIndices <= lastSample;
+referenceIndices = referencePpgPeakIndices(referenceMask);
+referenceTimes = record.timeSec(referenceIndices);
+referenceRaw = record.ppg(referenceIndices,channelIndex);
+referenceFiltered = detector.filteredSignal(referenceIndices);
 
 fig2 = figure('Name','PPG Detection Diagnostics','Color','w');
 subplot(4,1,1);
-plot(time,channel,'Color',[0.15 0.35 0.75],'LineWidth',0.8);
+hRaw = plot(time,channel,'Color',[0.15 0.35 0.75],'LineWidth',0.8);
 hold on;
-plot(peakTimes,peakRaw,'rv','MarkerFaceColor','r','MarkerSize',5);
+hDetected = plot(peakTimes,peakRaw,'rv','MarkerFaceColor','r','MarkerSize',5);
+if ~isempty(referencePpgPeakIndices)
+    hReference = plot(referenceTimes,referenceRaw,'bo','MarkerSize',5,'LineWidth',1);
+    legend([hRaw hDetected hReference], ...
+        {'Raw PPG','Detected peaks','Reference PPG annotations'},'Location','best');
+else
+    legend([hRaw hDetected],{'Raw PPG','Detected peaks'},'Location','best');
+end
 hold off;
 grid on;
 ylabel('Raw PPG');
-title(sprintf('%s — raw signal and detected systolic peaks',record.ppgChannels{channelIndex}));
-legend('Raw PPG','Detected peaks','Location','best');
+title(sprintf('%s — detected peaks and PPG reference annotations', ...
+    record.ppgChannels{channelIndex}));
 
 subplot(4,1,2);
-plot(time,detector.filteredSignal(sampleMask), ...
+hFiltered = plot(time,detector.filteredSignal(sampleMask), ...
     'Color',[0.1 0.55 0.25],'LineWidth',0.8);
 hold on;
-plot(peakTimes,peakFiltered,'rv','MarkerFaceColor','r','MarkerSize',5);
+hDetectedFiltered = plot(peakTimes,peakFiltered,'rv', ...
+    'MarkerFaceColor','r','MarkerSize',5);
+if ~isempty(referencePpgPeakIndices)
+    hReferenceFiltered = plot(referenceTimes,referenceFiltered,'bo', ...
+        'MarkerSize',5,'LineWidth',1);
+    legend([hFiltered hDetectedFiltered hReferenceFiltered], ...
+        {'Filtered PPG','Detected peaks','Reference PPG annotations'}, ...
+        'Location','best');
+else
+    legend([hFiltered hDetectedFiltered], ...
+        {'Filtered PPG','Detected peaks'},'Location','best');
+end
 hold off;
 grid on;
 ylabel('Filtered PPG');
-title('Zero-phase bandpass output and selected peak locations');
-legend('Filtered PPG','Detected peaks','Location','best');
+title('Zero-phase bandpass output');
 
 subplot(4,1,3);
 plot(time,detector.maPeak(sampleMask),'LineWidth',0.8);
@@ -83,7 +119,7 @@ grid on;
 ylabel('Squared amplitude');
 title(sprintf('Moving-average threshold (W1=%d, W2=%d samples)', ...
     detector.window1Samples,detector.window2Samples));
-legend('MApeak','THR1','Location','best');
+legend('MApeak','THR1');
 
 subplot(4,1,4);
 rMask = record.ecgRPeakIndices >= firstSample & ...
@@ -102,7 +138,6 @@ legend('ECG','ECG R peaks','Location','best');
 print(fig2,fullfile(outputDir,'ppg_detection_detail.png'),'-dpng','-r150');
 close(fig2);
 
-% Compare PPG- and ECG-derived heart rate by time window.
 fig3 = figure('Name','Heart Rate Comparison','Color','w');
 plot(comparison.windows.WindowCenter_s,comparison.windows.PPG_HR_BPM, ...
     'b-o','LineWidth',1,'MarkerSize',3);
