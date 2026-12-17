@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: matlab-${{ github.workflow }}-${{ github.ref }}
@@ -72,15 +72,32 @@ jobs:
 
       - name: Prepare hand-in package
         run: |
-          mkdir -p hand-in
-          cp -a data docs matlab results hand-in/
-          cp "گزارش_خلاصه_پروژه_PPG.docx" hand-in/
-          (cd hand-in && zip -qr ../PPG_Heart_Rate_Estimation_Delivery.zip .)
+          mkdir -p "$RUNNER_TEMP/hand-in"
+          cp -a data docs matlab results "$RUNNER_TEMP/hand-in/"
+          cp "گزارش_خلاصه_پروژه_PPG.docx" "$RUNNER_TEMP/hand-in/"
+          (cd "$RUNNER_TEMP/hand-in" && zip -qr "$RUNNER_TEMP/PPG_Heart_Rate_Estimation_Delivery.zip" .)
 
       - name: Upload hand-in package
         uses: actions/upload-artifact@v6
         with:
           name: PPG_Heart_Rate_Estimation_Delivery
-          path: PPG_Heart_Rate_Estimation_Delivery.zip
+          path: ${{ runner.temp }}/PPG_Heart_Rate_Estimation_Delivery.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish clean submission branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git branch -D submission-build 2>/dev/null || true
+          git switch --orphan submission-build
+          git rm -rf . >/dev/null 2>&1 || true
+          git clean -fdx
+          cp -a "$RUNNER_TEMP/hand-in/." .
+          git add -A
+          git commit -m "submission: curated project, verified outputs and Word report"
+          git branch -D submission 2>/dev/null || true
+          git branch -m submission
+          git push --force origin submission
