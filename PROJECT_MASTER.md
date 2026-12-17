@@ -17,7 +17,7 @@ Build a compact MATLAB workflow for PPG visualization, systolic-peak detection, 
 | Six-channel MATLAB workflow | Complete |
 | BPM and ECG-based HR comparison | Complete; HR-level only |
 | Figures and CSV/MAT export | Complete |
-| Synthetic regression tests | Detector, MAT-inspector, no-label MAT, and CapnoBase loader schema tests passed in CI run 50042344660 |
+| Synthetic regression tests | Detector, HR, MAT-inspector, CapnoBase loader, and synthetic 20-second benchmark tests passed in CI run 50043120664 |
 | External PPG peak validation | CapnoBase MAT loader and fixed-window benchmark runner implemented; synthetic tests pass; official rights and real-file audit pending |
 | Final report | Pending external validation decision and final results |
 
@@ -94,7 +94,7 @@ matlab/
 tests/run_tests.m
 ```
 
-Last successful full verification: [MATLAB Actions run 50042344660](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50042344660) — passed on MATLAB R2021a. It covers the full six-channel starter analysis, detector and HR regressions, MAT-inspector edge cases, and synthetic CapnoBase loader tests. No real CapnoBase files were used; their access and schema audit remain pending. The current cleanup adds a no-label MAT regression and optional PPG-reference plotting/evaluation; its CI run must pass before these changes are considered verified. The last verified starter metrics remain 613 detected peaks on `pleth_2`, median HR 72.29 BPM, 51 valid windows, MAE 0.300 BPM, and RMSE 0.398 BPM.
+Last successful full verification: [MATLAB Actions run 50043120664](https://github.com/MehdiGhouryani/PPG_Heart_Rate_Estimation/actions/runs/50043120664) — passed on MATLAB R2021a. It covers the full six-channel starter analysis, detector and HR regressions, MAT-inspector edge cases, CapnoBase loader tests, and a synthetic two-window benchmark including artifact exclusion and age grouping. No real CapnoBase files were used; official access and real-file schema audit remain pending. The last verified starter metrics remain 613 detected peaks on `pleth_2`, median HR 72.29 BPM, 51 valid windows, MAE 0.300 BPM, and RMSE 0.398 BPM.
 
 Generated outputs are written to `results/` and are not committed.
 
@@ -102,9 +102,9 @@ Generated outputs are written to `results/` and are not committed.
 
 1. Confirm CapnoBase access and usage terms with the official repository owner (Prof. Walter Karlen: walter.karlen@uni-ulm.de).
 2. Request the original Elgendi PPG-CBR cohort from the corresponding author if exact reproduction is required (Mohamed Elgendi: moe.elgendi@gmail.com).
-3. If CapnoBase access is authorized, audit all 42 original MAT files, including PPG sample rates, PPG peak labels, artifact intervals, and index conventions.
-4. After access is authorized, audit all files and run the implemented 20-second benchmark; review skipped windows and artifact-clean coverage.
-5. Run the locked test-only protocol; do not tune parameters on CapnoBase.
+3. After authorization, audit all 42 MAT files: sample rates, PPG peaks, artifact intervals, ages, and index conventions.
+4. Run the implemented frozen 20-second benchmark; review pooled/per-record metrics, adult/child cohorts, artifact-clean coverage, and skipped/tail samples.
+5. Keep CapnoBase test-only; do not tune detector parameters on it.
 6. Consolidate the final university report after valid peak-level results are available.
 
 ## Run
