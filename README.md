@@ -33,7 +33,7 @@ The previous verified baseline, from [MATLAB CI run 50086452166](https://github.
 | Treadmill | 95.62% | 98.70% | 97.16% |
 | Recovery | 97.35% | 99.15% | 98.25% |
 
-The pooled result does not hide record-level failures: two recordings have paper scores below 50%. The record-level pulse-rate MAE can also be small despite poor peak detection, so TP/FP/FN and per-record scores are the primary evaluation. Pulse-rate MAE compares mean BPM derived from detected PPG peaks with mean BPM derived from manual PPG annotations; it is not an ECG-based clinical validation.
+Two low-scoring records are `dpoc/3715687/rest` (49.14%) and `health/0000007/rest` (17.69%). Their record-level pulse-rate errors are only about 0.05 and 0.02 BPM, showing that average BPM can look correct while many individual peaks are missed or falsely detected. Across records, median pulse-rate error is 0.049 BPM, while the mean is 1.37 BPM because a few records have large errors. TP/FP/FN and per-record peak scores are therefore the primary evaluation. Pulse-rate MAE compares mean BPM derived from detected PPG peaks with mean BPM derived from manual PPG annotations; it is not an ECG-based clinical validation.
 
 This implementation is offline: zero-phase filtering and centered moving averages require future samples. It is not a real-time streaming detector.
 
