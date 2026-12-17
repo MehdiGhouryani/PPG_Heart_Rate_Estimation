@@ -122,8 +122,13 @@ def add_caption(value):
 
 normal = doc.styles["Normal"]
 normal.font.name = "Tahoma"
-normal._element.rPr.rFonts.set(qn("w:eastAsia"), "Tahoma")
-normal._element.rPr.rFonts.set(qn("w:cs"), "Tahoma")
+normal_rpr = normal._element.get_or_add_rPr()
+normal_fonts = normal_rpr.rFonts
+if normal_fonts is None:
+    normal_fonts = OxmlElement("w:rFonts")
+    normal_rpr.insert(0, normal_fonts)
+for font_key in ("ascii", "hAnsi", "eastAsia", "cs"):
+    normal_fonts.set(qn("w:" + font_key), "Tahoma")
 normal.font.size = Pt(10)
 
 p = set_rtl(sec.header.paragraphs[0], after=0)
