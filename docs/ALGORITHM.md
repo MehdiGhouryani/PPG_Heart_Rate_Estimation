@@ -40,6 +40,10 @@ flowchart TD
 
 MATLAB doubles the prototype order of a bandpass design. The article does not publish filter coefficients. Moving average durations are converted to nearest odd samples (ties toward lower odd), with full centered windows only; incomplete edge windows are not candidate blocks. Each complete HUSM record has one mean-squared offset alpha. The paper used 20-second recordings; HUSM is approximately 60 seconds per record. This length difference is documented; no parameter is optimized on HUSM. Edge reference labels remain in scoring.
 
+## Execution scope
+
+This implementation is **offline**, not streaming real-time: zero-phase `filtfilt` and centered moving averages use samples on both sides of each time point. A causal real-time version would be a separate implementation and would require a new evaluation.
+
 ## Evaluation
 
 **Matching tolerance:** this project uses ±50 ms, following Elgendi et al. (2013). The HUSM/SRMAC paper uses a 100 ms criterion for its own experiments; its reported metrics are therefore not directly comparable with this project's results.

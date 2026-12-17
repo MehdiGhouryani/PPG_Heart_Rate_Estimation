@@ -35,6 +35,8 @@ The previous verified baseline, from [MATLAB CI run 50086452166](https://github.
 
 The pooled result does not hide record-level failures: two recordings have paper scores below 50%. The record-level pulse-rate MAE can also be small despite poor peak detection, so TP/FP/FN and per-record scores are the primary evaluation. Pulse-rate MAE compares mean BPM derived from detected PPG peaks with mean BPM derived from manual PPG annotations; it is not an ECG-based clinical validation.
 
+This implementation is offline: zero-phase filtering and centered moving averages require future samples. It is not a real-time streaming detector.
+
 The HUSM dataset paper also presents the SRMAC detector. This project uses its waveform and annotation files only; the implemented detector is Elgendi et al. (2013), Method IV. Parameters are fixed from that paper and are not tuned on HUSM. We use Elgendi's ±50 ms matching tolerance; the HUSM/SRMAC study used 100 ms, so its reported metrics are not directly comparable. This is external validation on a different dataset, not exact reproduction of the original study.
 
 ## Tests
